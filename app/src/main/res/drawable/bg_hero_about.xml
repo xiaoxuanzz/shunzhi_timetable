@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 关于页 hero：与顶栏同一套渐变语言，圆角 26dp 作为整块色面。
+
+     柔光同样不能给固定宽高（见 bg_header.xml 里的说明）：以前这里是一个
+     240×200dp 的 oval item，layer-list 的固有尺寸被它顶到 200dp，hero 永远
+     至少 200dp 高、看着像空了一大块。改成铺满矩形 + centerX/centerY 定位。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="?attr/kb_hero_mid"
+                android:endColor="?attr/kb_hero_end"
+                android:startColor="?attr/kb_hero_start"
+                android:type="linear" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.85"
+                android:centerY="0.12"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="240dp"
+                android:startColor="#42FFFFFF"
+                android:type="radial" />
+            <corners android:radius="26dp" />
+        </shape>
+    </item>
+</layer-list>
