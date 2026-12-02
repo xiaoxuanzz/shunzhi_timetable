@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自绘进度条。
+
+  ★ 为什么不用 progressTint / progressBackgroundTint：
+    这两个属性只能给 ProgressBar 的内建轨道上**单色**，圆角是设不了的 ——
+    系统 horizontal 轨道是一个直角矩形，10dp 高的直角条放在一张 16dp 圆角卡里
+    非常突兀（这就是"原始风格"的来源之一）。改成自定义 progressDrawable 之后，
+    轨道与进度条本体都能带 10dp 圆角，颜色仍然取自 ?attr/kb_brand / kb_brand_soft_2
+    —— 换肤效果与 progressTint 完全等价，因为两者读的是同一个主题 attr。
+
+  ★ 进度用 ?attr/kb_brand → ?attr/kb_brand_dark 的横向渐变：
+    纯色条在 10dp 高度上像一条"色块"，渐变让推进的那一段有方向感（左浅右深）。
+    clip 会按 progress 从左侧裁剪，所以右端在不足 100% 时是切平的 —— 这是
+    ProgressBar 的既定观感，不必修。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 轨道 -->
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/kb_brand_soft_2" />
+            <corners android:radius="10dp" />
+        </shape>
+    </item>
+
+    <!-- 已下载部分 -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <gradient
+                    android:angle="0"
+                    android:endColor="?attr/kb_brand_dark"
+                    android:startColor="?attr/kb_brand"
+                    android:type="linear" />
+                <corners android:radius="10dp" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
