@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ★ 状态条背景：hero 底部那条半透明白，把「已是最新 / 发现新版本」压成一条可读的带子。
+    不用实色 —— hero 本身是渐变，实色条会像贴上去的补丁；
+    18% 白既能和底下的渐变拉开层次，又不会把白字顶掉（白字压 18% 白 + 深底 ≈ 6:1）。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#2EFFFFFF" />
+    <corners android:radius="12dp" />
+</shape>
