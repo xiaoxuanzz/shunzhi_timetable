@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主题色 attr：把「配色」从静态资源提升成主题属性。
+
+  为什么必须这么做 —— 换配色的最后一公里：
+    @color/brand 这类资源名是编译期常量，一旦 layout/drawable 里写死
+    @color/brand，运行时无论怎么改 SharedPreferences 都刷不出来。
+    唯一的运行时换法是把引用改成 ?attr/kb_brand，再给不同 ThemeOverlay
+    绑不同的值 —— 每次 Activity 重建时读一次主题，颜色就跟着变。
+
+  ★ attr 名统一加 kb_ 前缀，避免和 Material / 系统 attr 撞名（撞名会
+    解析到别人的值，症状是「一部分颜色变了、一部分没变」，极难查）。
+
+  ★ 只覆盖「品牌色系」：brand / brand_dark / brand_soft / brand_soft_2 /
+    header×3 / hero×3 / today×3 / accent_cyan / accent_pink。
+    bg / card / line / text_main / text_muted 这些中性色不参与换肤 ——
+    它们的职责是保证可读性，跟着品牌色漂移只会让对比度失控。
+-->
+<resources>
+    <!-- 主色（按钮、选中态、强调文字、进度条） -->
+    <attr name="kb_brand" format="color" />
+    <attr name="kb_brand_dark" format="color" />
+    <attr name="kb_brand_soft" format="color" />
+    <attr name="kb_brand_soft_2" format="color" />
+
+    <!-- 顶栏三色渐变 -->
+    <attr name="kb_header_start" format="color" />
+    <attr name="kb_header_mid" format="color" />
+    <attr name="kb_header_end" format="color" />
+
+    <!-- 关于页封面渐变 -->
+    <attr name="kb_hero_start" format="color" />
+    <attr name="kb_hero_mid" format="color" />
+    <attr name="kb_hero_end" format="color" />
+
+    <!-- 「今天」高亮：底色 / 描边 / 文字 -->
+    <attr name="kb_today_bg" format="color" />
+    <attr name="kb_today_line" format="color" />
+    <attr name="kb_today_text" format="color" />
+
+    <!-- 点缀色 -->
+    <attr name="kb_accent_cyan" format="color" />
+    <attr name="kb_accent_pink" format="color" />
+</resources>
