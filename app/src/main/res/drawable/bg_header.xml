@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  顶栏背景：三色柔和渐变（靛蓝 → 柔蓝 → 淡紫）+ 两团柔光斑。
+  底部两角收圆，让顶栏像一块浮在页面上的柔光面板，而不是一条硬边色带。
+
+  ★ 柔光的写法有讲究（踩过的坑）：
+    以前两团柔光是「固定 260×220dp 的 oval + gravity 定位」的独立 item ——
+    layer-list 的固有尺寸会取所有 item 的最大值，于是整个背景的最小高度变成
+    220dp，把 header 强行撑到 220dp。表现就是「padding 怎么调都压不下去，
+    内容只占上半截、下面空一大块」。
+    现在改成「一张铺满的矩形 + radial gradient 的 centerX/centerY 定位」，
+    不含任何固定尺寸，高度完全由内容决定。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 底色：三色线性渐变，底部两角收圆 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="?attr/kb_header_mid"
+                android:endColor="?attr/kb_header_end"
+                android:startColor="?attr/kb_header_start"
+                android:type="linear" />
+            <corners
+                android:bottomLeftRadius="26dp"
+                android:bottomRightRadius="26dp" />
+        </shape>
+    </item>
+
+    <!-- 右上角柔光：铺满 + 中心点定在 (0.88, 0.10) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.88"
+                android:centerY="0.10"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="260dp"
+                android:startColor="#3DFFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 左下角青调补光：铺满 + 中心点定在 (0.06, 0.95)，冷暖过渡不发闷 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.06"
+                android:centerY="0.95"
+                android:endColor="#00F0B67F"
+                android:gradientRadius="230dp"
+                android:startColor="#2EF0B67F"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
