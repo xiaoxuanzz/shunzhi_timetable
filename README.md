@@ -32,15 +32,23 @@
 
 ## 截图
 
-图片放在 `docs/screenshots/` 目录下，文件名与下表对应：
+真机截屏（Redmi Note 12 Turbo，Android 13）。图都放在 `docs/screenshots/` 下。
 
-| 课表周视图 | 按天列表 | 成绩查询 |
-|---|---|---|
-| ![课表周视图](docs/screenshots/schedule-week.png) | ![按天列表](docs/screenshots/schedule-day.png) | ![成绩查询](docs/screenshots/grade.png) |
+| 课表周视图 | 课表按天视图 |
+|---|---|
+| ![课表周视图](docs/screenshots/schedule-week.png) | ![课表按天视图](docs/screenshots/schedule-day.png) |
 
-| 校园地图 | 自选配色 | 深色配色 |
-|---|---|---|
-| ![校园地图](docs/screenshots/campus-map.png) | ![自选配色](docs/screenshots/theme.png) | ![深色配色](docs/screenshots/theme-dark.png) |
+**周视图**按大节排行，周一至周六六列并排；今天那一列用实心胶囊高亮。同一门课跨两个大节时占满整格，课名自动折行，教室与教师用图钉和小人图标区分。
+
+**按天视图**把一周的课摊成一条可上下滑的列表，顶部的星期胶囊标出每天有几门课，左右滑动即可换天。
+
+| 校园地图 | 自选配色 |
+|---|---|
+| ![校园地图](docs/screenshots/campus-map.jpg) | ![自选配色](docs/screenshots/theme.png) |
+
+**校园地图**用 osmdroid 渲染高德瓦片，75 个校内地点以标记点呈现，支持按教学楼 / 实训楼 / 报告厅 / 礼堂体育馆分类筛选与名称搜索。
+
+**自选配色**提供 18 套精选方案，另有 36 色相 × 3 深浅的手调网格；下方的渐变调色板可以拖双色或三色渐变，直接刷到顶栏上。点「预览」会把配色套到整个 App 上试穿，退出即恢复，确认后再点「用这个」才保存。
 
 ---
 
@@ -274,7 +282,6 @@ Copyright (c) 2026 xiaoxuanzz
 - 问题反馈：[Issues](https://github.com/xiaoxuanzz/shunzhi_timetable/issues)
 - GitHub：[@xiaoxuanzz](https://github.com/xiaoxuanzz)
 - B 站：[space.bilibili.com/521205099](https://space.bilibili.com/521205099)
-- 邮箱：zhuoxuan2008@163.com
 
 有问题优先提 Issue（这样别人也能搜到答案）；想法、建议或者想聊聊这个项目，欢迎在 B 站私信或视频下留言。
 
