@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  更新页。
+
+  ★ 整体结构（自上而下）：顶栏 → ScrollView[ hero → 更新说明卡 → 进度卡 → 失败卡
+    → 主按钮 → 次按钮 → 高级设置折叠区 → 底部说明 ]。
+
+  ★ 为什么要重做：旧版是「白卡片 + 灰 chip + 8dp 直角进度条」，一屏全是同一个白面、
+    同一个灰，没有任何层级；进度条还是系统默认直角轨道，在 16dp 圆角卡里很刺眼。
+    这次把信息按「重要度」重新分层：
+      ① hero（深色渐变）只放版本号与状态 —— 进页面第一眼就知道"更不更新"；
+      ② 浅色卡片区放解释性内容（更新说明 / 进度 / 设置），靠 12dp 间距与
+         16dp 圆角分块，不再用框线切割；
+      ③ 每块颜色都走 ?attr/kb_*，Skin.apply() 换肤后整页跟着变。
+
+  ★ 所有品牌色统一走 ?attr/kb_*，不写 @color/brand —— 后者是编译期常量，
+    运行时换肤刷不动（见 values/attrs.xml 的说明）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <!-- ══════════════ 顶栏 ══════════════
+         ★ 结构保持原样（tag=kbHeader / bg_header / id=btnBack 都不动）：
+           HeaderTint 靠 tag="kbHeader" 找顶栏刷自定义渐变，改名会让自定义顶栏失效；
+           UpdateActivity 里 findViewById(R.id.btnBack) 也在用这个 id。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:tag="kbHeader"
+        android:background="@drawable/bg_header"
+        android:paddingStart="6dp"
+        android:paddingEnd="14dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/cd_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="@string/upd_title"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="14dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="32dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ══════════════ hero ══════════════
+                 ★ 深色渐变面，只放"是什么版本 / 要不要更新"这两件事。
+                   圆角 24dp 复用关于页的渐变语言（bg_hero_about 是 26dp，
+                   这里略小一档：更新页的 hero 更矮，圆角太大会显得像按钮）。 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_upd_hero"
+                android:paddingStart="20dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <!-- 左：大号版本号 + 说明小字 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvCurrent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="—"
+                            android:textColor="#FFFFFF"
+                            android:textSize="28sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.01"
+                            android:includeFontPadding="false" />
+
+                        <TextView
+                            android:id="@+id/tvCurLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/upd_cur_label"
+                            android:textColor="@color/upd_on_hero_dim"
+                            android:textSize="12sp"
+                            android:letterSpacing="0.06" />
+                    </LinearLayout>
+
+                    <!-- 右：最新版本胶囊徽标（半透明白 + 1dp 白描边） -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@drawable/bg_upd_ver_pill"
+                        android:paddingStart="16dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/upd_latest_label"
+                            android:textColor="@color/upd_on_hero_dim"
+                            android:textSize="10.5sp"
+                            android:letterSpacing="0.06" />
+
+                        <TextView
+                            android:id="@+id/tvLatest"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="—"
+                            android:textColor="#FFFFFF"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:includeFontPadding="false" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 状态条：白字压半透明白底，颜色由 applyResult 按状态改 -->
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_upd_statusbar"
+                    android:paddingStart="12dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="9dp"
+                    android:text="@string/upd_tap_check"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
+            <!-- ══════════════ 更新说明 ══════════════
+                 ★ 默认 GONE：没有 changelog 时不能留一张只有标题的空卡，
+                   那是旧版"一屏白卡"的观感来源之一。检查回来有内容才显示。 -->
+            <LinearLayout
+                android:id="@+id/changelogBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_upd_card_soft"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvChangelogLabel"
+                    style="@style/Kebiao.SectionLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="更 新 说 明" />
+
+                <TextView
+                    android:id="@+id/tvChangelog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/text_main"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <!-- ══════════════ 进度 ══════════════
+                 ★ 圆角进度条 + 百分比右对齐在同一行视觉基线上：
+                   旧版只有一行"正在下载 37%（1.2 MB / 3.4 MB）"，长短随数字跳动，
+                   扫一眼找不到"还剩多少"。拆成「标题 / 百分比 / 条 / 已下载字节」四层，
+                   每层位置固定，进度再跳版式也不晃。 -->
+            <LinearLayout
+                android:id="@+id/progressBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_upd_card_soft"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/upd_progress_title"
+                        android:textColor="@color/text_main"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvProgressPct"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textColor="?attr/kb_brand"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="10dp"
+                    android:max="1000"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/bg_upd_progress" />
+
+                <TextView
+                    android:id="@+id/tvProgress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/upd_progress_prepare"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ══════════════ 下载失败出口 ══════════════
+                 ★ 强制更新态下失败只有两条路：重试 / 退出应用（没有"稍后"）。
+                   刻意不放「关闭」—— 关掉就回到主页继续用旧版本，等于绕过了强制。 -->
+            <LinearLayout
+                android:id="@+id/failBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_upd_card_soft"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvFailMsg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/upd_force_fail_tip"
+                    android:textColor="@color/err"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <!-- 重试：走主按钮同一套渐变语言，但矮一档，避免和底部主按钮打架 -->
+                    <TextView
+                        android:id="@+id/btnRetry"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_upd_btn"
+                        android:gravity="center"
+                        android:text="@string/upd_retry"
+                        android:textColor="@color/upd_btn_text"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.03"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <TextView
+                        android:id="@+id/btnQuit"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_upd_quit"
+                        android:gravity="center"
+                        android:text="@string/upd_quit"
+                        android:textColor="@color/err"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.03"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════ 主按钮 ══════════════
+                 ★ 用 TextView 自绘而非 MaterialButton：要渐变背景，而
+                   MaterialButton 的 backgroundTint 只吃单色、外部 setBackground 会被
+                   MaterialButtonHelper 覆盖掉（详见 bg_upd_btn.xml 的注释）。 -->
+            <TextView
+                android:id="@+id/btnUpdateNow"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_upd_btn"
+                android:gravity="center"
+                android:text="@string/upd_now"
+                android:textColor="@color/upd_btn_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone" />
+
+            <!-- 次按钮：检查更新 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCheck"
+                style="@style/Kebiao.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:text="@string/upd_check"
+                app:cornerRadius="12dp" />
+
+            <!-- ══════════════ 高级设置（折叠） ══════════════
+                 ★ 为什么折叠：自动检查开关和更新源是"配置项"，不是每次进来都要看的东西。
+                   常显会让一屏里出现三个同等权重的入口（主按钮 / 开关 / 源），
+                   主按钮就不显眼了。
+                 ★ 强制更新时整块 GONE（advHeader + advBox 一起）：
+                   更新源可改意味着可以指向一个"没有新版"的假源绕开强制更新，
+                   所以强制期内不给这个入口。 -->
+            <TextView
+                android:id="@+id/advHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp"
+                android:paddingStart="4dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="4dp"
+                android:drawablePadding="6dp"
+                android:text="@string/upd_adv_open"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+            <LinearLayout
+                android:id="@+id/advBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 自动检查 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_upd_card_soft"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/upd_auto"
+                            android:textColor="@color/text_main"
+                            android:textSize="14.5sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/upd_auto_desc"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swAuto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true" />
+                </LinearLayout>
+
+                <!-- 更新源 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_upd_card_soft"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/Kebiao.SectionLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="更 新 源" />
+
+                    <TextView
+                        android:id="@+id/tvSource"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnSource"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:text="@string/upd_source_edit"
+                        android:textColor="?attr/kb_brand"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:background="?attr/selectableItemBackground" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════════ 底部说明 ══════════════ -->
+            <TextView
+                android:id="@+id/tvNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/upd_note"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
