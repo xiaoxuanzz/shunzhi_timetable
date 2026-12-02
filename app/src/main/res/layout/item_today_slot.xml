@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  今日课程卡里的一行课：行高固定 54dp，6 行正好铺满 324dp 的卡片高度。
+
+  行首有一根竖向色条（slotBar），配色由代码按状态设：
+    已上完 → 浅灰     正在上 → 品牌蓝     下一节 → 品牌蓝（更亮）     待上 → 淡蓝
+  这样即使不看文字，扫一眼左侧颜色就能分出"哪些还没上"。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="54dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingEnd="10dp">
+
+    <View
+        android:id="@+id/slotBar"
+        android:layout_width="3dp"
+        android:layout_height="30dp"
+        android:background="@drawable/bg_today_bar" />
+
+    <TextView
+        android:id="@+id/slotTime"
+        android:layout_width="44dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:textColor="?attr/kb_brand"
+        android:textSize="12.5sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="6dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/slotName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_main"
+            android:textSize="14.5sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/slotRoom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:textColor="@color/text_muted"
+            android:textSize="12sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <!-- 右侧状态角标：正在上 / 下一节 N 分钟后 / 已结束 -->
+    <TextView
+        android:id="@+id/slotBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:maxLines="1"
+        android:textColor="?attr/kb_brand"
+        android:textSize="10.5sp"
+        android:visibility="gone" />
+</LinearLayout>
