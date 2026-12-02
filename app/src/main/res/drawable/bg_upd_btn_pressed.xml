@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主按钮按下态：在渐变上再压一层 8% 黑。
+
+  ★ 不用 android:foreground="?attr/selectableItemBackground" 做水波纹：
+    FrameLayout 的 foreground ripple 会溢出 14dp 圆角，在浅色页面上炸出一个方角涟漪。
+    要么 clipToOutline（selector 背景的 outline 支持不可靠），要么干脆用状态色。
+    状态色更稳，且与顶栏按钮的按压手感一致。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:endColor="?attr/kb_brand_dark"
+                android:startColor="?attr/kb_brand"
+                android:type="linear" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#14000000" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</layer-list>
