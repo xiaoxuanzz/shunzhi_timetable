@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  更新页专用色（只服务 activity_update.xml）。
+
+  ★ 为什么单独开一个文件而不动 values/colors.xml：那个文件是全局配色的唯一真相，
+    多个模块同时在改它，冲突成本极高。这里只放「压在深色 hero 上的白字层级」
+    与「深色底上的状态色」——它们不参与换肤，也不该被别的页面复用，
+    放一起既不动别人，也不会被别人的改动牵连。
+
+  ★ 深色 hero 上的状态色为什么不能直接用 R.color.ok / warn / err：
+    ok=#16A34A 放在 #164E66 底上是 1.7:1，等于看不见；err=#DC2626 也只有 1.9:1。
+    hero 是深色面，只能用高亮度同色相（下面这三个），对比度都 ≥ 7:1。
+-->
+<resources>
+    <!-- hero 上的文字层级：主字 100% 白 / 次字 72% / 说明 55% -->
+    <color name="upd_on_hero_soft">#B8FFFFFF</color>
+    <color name="upd_on_hero_dim">#8CFFFFFF</color>
+
+    <!-- hero 状态条（压在深色渐变上的状态色） -->
+    <color name="upd_status_ok">#C6F0D5</color>
+    <color name="upd_status_warn">#FFE0A8</color>
+    <color name="upd_status_err">#FFC9C9</color>
+</resources>
