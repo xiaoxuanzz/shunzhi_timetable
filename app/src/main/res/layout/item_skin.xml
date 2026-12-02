@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  单个配色方案的预览卡。
+
+  ★ 这整块就是「一个缩小的首页」：
+    上半 = 顶栏渐变（占视觉面积最大，是用户对配色的第一印象）
+    中部 = 两条白色卡片的示意（看主色压在什么底色上）
+    下部 = 一条今日高亮带（黄系底色是最容易翻车的地方，必须能看到）
+    右侧 = 选中勾
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card"
+    android:padding="12dp">
+
+    <!-- 预览区：圆角卡片，内部再画渐变头 -->
+    <FrameLayout
+        android:id="@+id/pvBox"
+        android:layout_width="match_parent"
+        android:layout_height="118dp"
+        android:background="@drawable/bg_skin_preview"
+        android:clipToOutline="true">
+
+        <!-- 渐变顶栏 -->
+        <View
+            android:id="@+id/pvHeader"
+            android:layout_width="match_parent"
+            android:layout_height="54dp" />
+
+        <!-- 顶栏上的「标题」占位，用白色半透明条示意文字位置 -->
+        <View
+            android:id="@+id/pvTitleBar"
+            android:layout_width="96dp"
+            android:layout_height="7dp"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_skin_bar_white" />
+
+        <!-- 两张卡片示意 -->
+        <View
+            android:id="@+id/pvCard1"
+            android:layout_width="match_parent"
+            android:layout_height="26dp"
+            android:layout_gravity="top"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="62dp"
+            android:background="@drawable/bg_skin_card" />
+
+        <!-- 今日高亮带 -->
+        <View
+            android:id="@+id/pvToday"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_gravity="top"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="94dp"
+            android:background="@drawable/bg_skin_today" />
+
+        <!-- 主色小圆点（示意按钮/选中态） -->
+        <View
+            android:id="@+id/pvDot"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_gravity="top|end"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_skin_dot" />
+    </FrameLayout>
+
+    <!-- 下方文字行：名称 + 描述 + 选中状态 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_main"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvPick"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+</LinearLayout>
