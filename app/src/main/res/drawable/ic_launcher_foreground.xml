@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标前景：108x108，图形集中在中间 72x72 安全区 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="30" android:translateY="30">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M38,6h-4V2h-4v4H14V2h-4v4H6C3.8,6 2,7.8 2,10v28c0,2.2 1.8,4 4,4h32c2.2,0 4,-1.8 4,-4V10C42,7.8 40.2,6 38,6zM38,38H6V16h32V38z"/>
+        <path android:fillColor="#7FD3EE" android:pathData="M10,20h10v10H10z"/>
+        <path android:fillColor="#DCEEFB" android:pathData="M24,20h10v6H24zM24,30h10v4H24z"/>
+    </group>
+</vector>
