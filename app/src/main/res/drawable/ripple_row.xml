@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 行级点击水波纹：无明显底色，仅按下时浮出一层蓝灰 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#142E86AB" />
