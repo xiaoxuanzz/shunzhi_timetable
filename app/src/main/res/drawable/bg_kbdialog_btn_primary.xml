@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  弹窗主按钮：品牌色到深品牌的线性渐变 + 圆角。
+
+  ★ 为什么主按钮要渐变而不是纯色：弹窗里只有一个"该按的"按钮，
+    纯色块在浅色卡片上像一块贴纸；加一点纵向明暗过渡，
+    它才像"凸起来的一层"，和整个 App 顶栏的渐变语言也对得上。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="?attr/kb_brand"
+        android:endColor="?attr/kb_brand_dark"
+        android:type="linear" />
+    <corners android:radius="14dp" />
+</shape>
