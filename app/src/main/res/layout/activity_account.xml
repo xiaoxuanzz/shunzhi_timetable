@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:tag="kbHeader"
+        android:background="@drawable/bg_header" android:paddingStart="6dp" android:paddingEnd="14dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_back"
+            android:contentDescription="@string/cd_back" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="@string/acc_title"
+            android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:padding="14dp" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
+                <TextView android:id="@+id/accUser" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:textColor="@color/text_main"
+                    android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/accState" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                    android:textColor="@color/text_muted" android:textSize="13sp" />
+                <TextView android:id="@+id/accToken" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="3dp"
+                    android:textColor="@color/text_muted" android:textSize="12.5sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="14dp">
+                    <TextView android:id="@+id/btnRelogin" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="@string/acc_login"
+                        android:textColor="?attr/kb_brand" android:textSize="13.5sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/btnRenew" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:layout_marginStart="22dp"
+                        android:text="@string/acc_renew" android:textColor="?attr/kb_brand"
+                        android:textSize="13.5sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:text="@string/acc_forever_desc"
+                android:textColor="@color/text_muted" android:textSize="12.5sp" android:lineSpacingExtra="4dp" />
+
+            <TextView style="@style/Kebiao.SectionLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="18dp"
+                android:layout_marginBottom="8dp" android:text="安 全 说 明" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/login_sec_body" android:textColor="@color/text_muted"
+                    android:textSize="12.5sp" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/btnLogout" android:layout_width="match_parent"
+                android:layout_height="48dp" android:layout_marginTop="18dp"
+                android:gravity="center" android:background="@drawable/bg_card"
+                android:text="@string/acc_logout" android:textColor="@color/err"
+                android:textSize="14sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="@string/acc_logout_desc"
+                android:textColor="@color/text_muted" android:textSize="11.5sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
