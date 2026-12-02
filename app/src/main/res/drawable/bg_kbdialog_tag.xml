@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 弹窗顶部小标签：极淡的品牌底 + 品牌字，像一枚小徽章 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/kb_brand_soft" />
+    <corners android:radius="999dp" />
+</shape>
