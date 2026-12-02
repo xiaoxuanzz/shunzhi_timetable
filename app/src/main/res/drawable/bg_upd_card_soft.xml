@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  浅色卡片（更新说明 / 进度 / 高级设置共用）。
+
+  ★ 与 bg_card 的区别只有一处：描边更浅、圆角更小、没有 1dp 硬边。
+    更新页里这一屏有 4 张卡，全用 bg_card 会变成"一圈框套一圈框"，
+    视觉上像表格。这里用 16dp 圆角 + 极浅描边，靠间距分层而不是靠框。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <corners android:radius="16dp" />
+    <stroke android:width="1dp" android:color="@color/line" />
+</shape>
