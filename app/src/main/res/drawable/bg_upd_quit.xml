@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  「退出应用」按钮：白底 + 错误色描边（不做红底）。
+
+  ★ 为什么不用满红实心：退出是"最后退路"而不是主操作，红底会和真正的主按钮
+    （渐变品牌色）抢注意力，而且红底白字在浅色页面上显得像报错横幅。
+    白底 + 红字 + 红描边已经足够说明"这是破坏性出口"，同时保持页面整体是浅色的。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <stroke android:width="1dp" android:color="@color/err" />
+    <corners android:radius="14dp" />
+</shape>
