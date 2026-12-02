@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主按钮「立即更新」的可点态背景：渐变 ?attr/kb_brand → ?attr/kb_brand_dark，圆角 14dp。
+
+  ★ 为什么不用 MaterialButton 的 backgroundTint：backgroundTint 只能上**单色**
+    （ColorStateList 里每个状态一个颜色），做不出 UI 要求的那条渐变。
+    硬要渐变只能自己给 background 塞 GradientDrawable，但 MaterialButton 会
+    接管 background（MaterialButtonHelper 持有 RippleDrawable），外部 setBackground
+    在 1.11.0 上会被覆盖、甚至把圆角与内边距一起吃掉。
+    所以这个按钮用 FrameLayout + TextView 自绘：形状完全由本文件控制，
+    按下反馈用 foreground 的 ripple（在 layout 里挂 ?attr/selectableItemBackground）。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 渐变主体 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:endColor="?attr/kb_brand_dark"
+                android:startColor="?attr/kb_brand"
+                android:type="linear" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+
+    <!-- 顶部高光：让平面渐变有一点"玻璃厚度"，纯色块在浅色页面里会显得很廉价。
+         ★ angle=90 是「bottom → top」：startColor 在底部、endColor 在顶部，
+           所以"顶部高光"要写在 endColor 上。写反了会变成底部发亮，
+           按钮看起来像被压凹进去。 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="90"
+                android:endColor="#1FFFFFFF"
+                android:startColor="#00FFFFFF"
+                android:type="linear" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</layer-list>
