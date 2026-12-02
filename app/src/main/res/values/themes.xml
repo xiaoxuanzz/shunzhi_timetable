@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      ★ 品牌色系全部走 kb_* attr（默认值 = 晴空书影，见 values/attrs.xml 与
+        values/themes_skin.xml）。这样 Skin.apply() 在 setContentView 之前
+        叠一层 ThemeOverlay 就能整页换色，不需要重建任何 View。
+        layout / drawable 里凡是品牌色都写 ?attr/kb_xxx，不要写 @color/brand
+        —— 后者是编译期常量，运行时改不动。
+    -->
+    <style name="Theme.Kebiao" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">?attr/kb_brand</item>
+        <item name="colorPrimaryVariant">?attr/kb_brand_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">?attr/kb_brand</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">?attr/kb_header_start</item>
+        <item name="android:navigationBarColor">@color/card</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/text_main</item>
+        <item name="android:textColorSecondary">@color/text_muted</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialCardViewStyle">@style/Widget.Kebiao.Card</item>
+
+        <!-- 默认配色（晴空书影）。必须在这里给默认值，否则用到 ?attr/kb_xxx
+             的 layout 在主题没绑定时会取到 0（透明）。 -->
+        <item name="kb_brand">@color/brand</item>
+        <item name="kb_brand_dark">@color/brand_dark</item>
+        <item name="kb_brand_soft">@color/brand_soft</item>
+        <item name="kb_brand_soft_2">@color/brand_soft_2</item>
+        <item name="kb_header_start">@color/header_start</item>
+        <item name="kb_header_mid">@color/header_mid</item>
+        <item name="kb_header_end">@color/header_end</item>
+        <item name="kb_hero_start">@color/hero_start</item>
+        <item name="kb_hero_mid">@color/hero_mid</item>
+        <item name="kb_hero_end">@color/hero_end</item>
+        <item name="kb_today_bg">@color/today_bg</item>
+        <item name="kb_today_line">@color/today_line</item>
+        <item name="kb_today_text">@color/today_text</item>
+        <item name="kb_accent_cyan">@color/accent_cyan</item>
+        <item name="kb_accent_pink">@color/accent_pink</item>
+    </style>
+
+    <style name="Widget.Kebiao.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">@color/card</item>
+        <item name="strokeColor">@color/line</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- 点号命名的样式会隐式继承前缀样式，这里显式声明一个空基类 -->
+    <style name="Kebiao" />
+
+    <style name="Kebiao.CardTitle">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_main</item>
+    </style>
+
+    <style name="Kebiao.CardDesc">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="Kebiao.SectionLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Kebiao.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:textSize">15sp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="backgroundTint">@color/brand</item>
+    </style>
+
+    <style name="Kebiao.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textSize">14sp</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="strokeColor">@color/line</item>
+        <item name="android:textColor">@color/brand</item>
+    </style>
+</resources>
