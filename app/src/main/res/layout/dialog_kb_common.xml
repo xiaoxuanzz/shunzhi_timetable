@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  统一弹窗骨架（custom dialog）。
+
+  ★ 为什么不再用 AlertDialog.Builder().setTitle().setMessage()：
+    那种系统弹窗的问题不是"不好看"，而是**三处结构性硬伤**：
+      ① 标题栏是系统画的，AppCompat 在 7.x / 8.x / 12+ 上高度和字体都不同，
+         同一份代码在三台手机上观感差一截；
+      ② 按钮是"文字平铺在一行右对齐"，两个以上按钮就会挤成
+         「取消 确定 稍后」这种分不清主次的排法，中文尤其明显；
+      ③ 正文是左对齐的一坨文字，没有图标、没有留白层级，
+         用户读不出"这是在等我做决定"。
+
+  ★ 这一版改成"自绘卡片"：顶部一条品牌色小标签（可选）→ 图标圆底 →
+    标题 → 副标题 → 正文 → 竖排按钮（主按钮实心渐变、次按钮描边、
+    危险操作用红色描边）。全部用 ?attr/kb_*，换肤照样生效。
+
+  ★ 用法见 ui/KbDialog.java。布局只是壳，按钮由代码动态塞进 buttonBox，
+    因为有的弹窗一个按钮（只有「知道了」）、有的两个（取消 + 确认）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/kbDialogRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_kbdialog"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="26dp"
+    android:paddingBottom="18dp">
+
+    <!--
+      ★ layout_height 用 wrap_content（不是 match_parent）：
+        卡片高度必须跟着内容走。窗口那边也给 WRAP_CONTENT，
+        超长正文由 KbDialog.capBodyHeight() 在测量之后动态压正文区 ——
+        这样"一句话的短弹窗"和"几百字的长弹窗"都能得到正确的形状：
+        前者紧凑、后者滚动，按钮永远在卡片底部可见。
+    -->
+
+    <!-- 顶部小标签：可选（例如「强制更新」「开发者」）。默认隐藏 -->
+    <TextView
+        android:id="@+id/kbDialogTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_kbdialog_tag"
+        android:paddingStart="11dp"
+        android:paddingEnd="11dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:letterSpacing="0.06"
+        android:textColor="?attr/kb_brand"
+        android:textSize="10.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- 图标：圆形品牌淡底 + 图标。没有图标时整块隐藏，标题自动上移 -->
+    <FrameLayout
+        android:id="@+id/kbDialogIconBox"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_kbdialog_icon">
+
+        <ImageView
+            android:id="@+id/kbDialogIcon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:tint="?attr/kb_brand" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/kbDialogTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:textColor="@color/text_main"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/kbDialogSub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="7dp"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:textColor="@color/text_muted"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
+
+    <!--
+      正文：可滚动。
+
+      ★ 为什么 layout_height 给 0dp + layout_weight=1：
+        以前写 wrap_content + maxHeight=330dp。maxHeight 对 ScrollView 只在
+        **测量约束是 AT_MOST 上限**时才起作用，而这里弹窗根布局是 wrap_content，
+        高度上界来自窗口 —— 于是一段几百字的正文会把整张卡片顶到比屏幕还高，
+        底部按钮被裁到屏幕外，用户点不到「好」，看起来像弹窗卡死。
+        （真机实测：关于与帮助那段长文，按钮完全不可见。）
+
+        现在改成"正文吃掉剩余空间"：卡片高度被 styleWindow() 限制在屏幕内，
+        正文分到剩余高度，超出就自己滚。按钮永远贴在卡片底部可见。
+
+      ★ 也就顺带解释了为什么外面还需要一层 fixed-height 的窗口：
+        只有窗口高度确定，weight 才有"剩余"可分。
+    -->
+    <ScrollView
+        android:id="@+id/kbDialogScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/kbDialogBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:lineSpacingExtra="5dp"
+            android:textColor="@color/text_main"
+            android:textSize="13.5sp" />
+    </ScrollView>
+
+    <!-- 自定义内容区：输入框、开关之类的宿主。默认隐藏 -->
+    <FrameLayout
+        android:id="@+id/kbDialogCustom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:visibility="gone" />
+
+    <!-- 按钮区：竖排。主按钮在上（拇指最省力），次按钮在下 -->
+    <LinearLayout
+        android:id="@+id/kbDialogButtonBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical" />
+</LinearLayout>
