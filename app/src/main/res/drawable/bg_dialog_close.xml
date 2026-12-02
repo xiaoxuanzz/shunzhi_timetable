@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 圆形浅灰底，给关闭按钮做点击热区：24dp 图标 + 8dp padding = 40dp 触控区 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#F2F6FA" />
+</shape>
