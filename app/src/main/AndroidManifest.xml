@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- 应用内更新：拉起系统安装器安装新版本 APK（Android 8+ 按应用授权） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- 学工桥：WebView 需要挂到不可见窗口才能保证 evaluateJavascript 回调送达。
+         ★ 2026-11-11 第二十轮起 CampusApi.USE_XG_BRIDGE = false，桥不再进热路径，
+         这条权限也就不再需要——留着会让用户在系统里看到一个毫无用途的
+         「显示在其他应用上层」权限。若以后要恢复桥，把这一行和 XgBridge 的
+         HostActivity 注册一起放回来。 -->
+    <!-- 校园地图 osmdroid：瓦片缓存写入应用外部私有目录 -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!--
+      ★ 开源版删掉了四条蓝牙权限与 ACCESS_FINE_LOCATION（原注释：「热水控制：
+        蓝牙扫描与连接宿舍热水器」）。热水模块已整体移出开源版，留着这些权限
+        等于在安装页面上向用户索要一批没有用途的敏感权限 —— 蓝牙扫描权限
+        在国内应用市场审核里是重点项，没有任何理由保留。
+
+        如果将来要加回蓝牙类功能，把下面五行放回来（Android 12+ 需要
+        BLUETOOTH_SCAN / BLUETOOTH_CONNECT，12 以下才用 BLUETOOTH / ADMIN）：
+        <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+        <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+        <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+        <uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+            android:usesPermissionFlags="neverForLocation" />
+        <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+      ★ 注意：注释掉的 <uses-permission> 不会被解析，放在 <manifest> 里是安全的。
+    -->
+
+    <application
+        android:name=".KebiaoApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Kebiao">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Kebiao" />
+
+        <activity
+            android:name=".ui.ScheduleActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.ReminderActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.CampusActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.CampusMapActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.AccountActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- 配色方案选择页。previewTheme 不设：预览走 Skin 的静态字段 + recreate，
+             不依赖系统主题，所以不需要为它单独开一个 windowBackground 动画。 -->
+        <activity
+            android:name=".ui.ThemeActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.SettingsActivity" />
+
+        <activity
+            android:name=".ui.UpdateActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- 日志导出分享用：只暴露 cache/export 目录，一次性读权限 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <receiver
+            android:name=".notify.BootReceiver"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".notify.ClassAlarmReceiver"
+            android:exported="false" />
+        <!--
+          ★ 必须挂 @style/Theme.Kebiao，不能改回 Theme.AppCompat 一类系统主题。
+            本页布局 activity_permission.xml 用了顶栏 @drawable/bg_header
+            （内含 ?attr/kb_header_start/mid/end）、四个按钮的
+            android:textColor="?attr/kb_brand"、按钮底 @drawable/bg_chip
+            （内含 ?attr/kb_brand_soft）。这些 kb_* attr 的默认值只定义在
+            values/themes.xml 的 Theme.Kebiao 里，系统 AppCompat 主题根本
+            没有它们 → inflate / drawable inflate 时解析失败 → 闪退。
+            而 Skin.apply() 在出厂配色（effective()==0）下直接 return、不叠
+            overlay，所以默认配色下必崩，换过配色才可能碰巧不崩——根因同一个。
+        -->
+        <activity
+            android:name=".ui.PermissionCheckActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Kebiao" />
+
+        <!--
+          ★ 开源版裁剪说明（2026-12）：
+            这里原来还有两个 Activity —— 开发者调试模式（.ui.DevDebugActivity）
+            与宿舍热水器控制（.ui.HotWaterActivity），已随源码一起移除。
+            原因不是"懒得维护"，而是它们的实现依赖逆向得到的厂商私有协议
+            （热水器 BLE 帧格式）与一个内置开发者口令，公开之后会让口令形同虚设、
+            协议细节也处于灰色地带。开源版只保留课表核心能力。
+
+            若你自己要加回类似功能：.ui 包下已无这两个类，hotwater/ 包也已整体删除。
+        -->
+
+        <!-- ================= 新增业务页 ================= -->
+
+        <!-- 学业中心：成绩 / 分析 / 教学计划 / 统计 -->
+        <activity
+            android:name=".ui.GradeActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- 活动报名：列表 / 详情 / 我的报名记录 -->
+        <activity
+            android:name=".ui.ActivityListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
+            android:name=".ui.ActivityDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.ActivityListActivity" />
+        <activity
+            android:name=".ui.MyActivityActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- 综合测评 -->
+        <activity
+            android:name=".ui.EvaluationActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- 学生公告：列表 / 详情 -->
+        <activity
+            android:name=".ui.NoticeListActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+        <activity
+            android:name=".ui.NoticeDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.NoticeListActivity" />
+
+        <!-- 学工桥的宿主壳：全透明、1×1、不可交互，只给 WebView 提供一个窗口。
+             没有它，裸 WebView 的 evaluateJavascript 回调可能永远不送达。
+             三级降级挂载链的最后一级，见 XgBridge.WebViewHolder。
+
+             ★ 2026-11-11 第二十轮起 USE_XG_BRIDGE = false，这条注册也随之停用；
+             恢复桥时必须同时恢复它，否则 attachToOwnActivity 会抛
+             ActivityNotFoundException（被 catch 吞掉，只会在日志里看到挂载失败）。 -->
+        <!--
+        <activity
+            android:name=".data.XgBridge$HostActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        -->
+
+    </application>
+</manifest>
+
+
