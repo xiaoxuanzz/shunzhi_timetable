@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  更新页 hero：与「关于页」同一套渐变语言（bg_hero_about），圆角 24dp。
+
+  ★ 图层顺序（从下到上）：
+    ① 三色线性渐变 ?attr/kb_hero_start → mid → end（换肤自动生效）
+    ② 右上角柔光（铺满矩形 + radial 的 centerX/centerY 定位，**不放固定尺寸**）
+       —— 固定宽高的 oval 会把 layer-list 的固有尺寸顶大，hero 被迫撑高，
+          表现是「padding 压不下去，下面空一大块」，bg_header.xml 里踩过。
+    ③ 左下角杏色补光（冷暖过渡，避免整块发闷）
+    ④ 底部压暗条：部分皮肤（例如樱粉、朱红）hero_end 偏亮，纯白 13sp 小字
+       在上面只有 3.0:1 左右。底部一条 26% 黑的渐变把状态条所在区域压到
+       ≥ 4.6:1，同时让 hero 与下方浅色卡片区之间有明确的收边。
+
+  ★ 全部颜色走 ?attr/kb_*，唯一的写死色是白系柔光与黑系压暗 ——
+    它们表达的是「往白里提亮 / 往黑里压暗」这个物理关系，不表达品牌色。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ① 主渐变 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="?attr/kb_hero_mid"
+                android:endColor="?attr/kb_hero_end"
+                android:startColor="?attr/kb_hero_start"
+                android:type="linear" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- ② 右上角柔光 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.86"
+                android:centerY="0.08"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="220dp"
+                android:startColor="#40FFFFFF"
+                android:type="radial" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- ③ 左下角杏色补光 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.05"
+                android:centerY="0.98"
+                android:endColor="#00F0B67F"
+                android:gradientRadius="190dp"
+                android:startColor="#26F0B67F"
+                android:type="radial" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- ④ 底部压暗：保证状态条白字在浅色皮肤上也读得清。
+         ★ angle=90 是「bottom → top」：startColor 落在**底部**、endColor 落在顶部。
+           要"底部暗"，就必须把 26% 黑写进 startColor（写反的症状是顶边发灰、
+           底部依然亮，状态条白字照样糊）。 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="90"
+                android:endColor="#00000000"
+                android:startColor="#42000000"
+                android:type="linear" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+</layer-list>
