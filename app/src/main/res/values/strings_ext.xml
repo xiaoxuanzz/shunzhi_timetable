@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 新增模块文案 -->
+<resources>
+    <string name="nav_about">关于</string>
+    <string name="nav_more_new">更多功能</string>
+
+    <!-- 首页快捷入口 -->
+    <string name="quick_schedule">课表</string>
+    <string name="quick_grade">成绩</string>
+    <string name="quick_activity">活动</string>
+    <string name="quick_notice">公告</string>
+
+    <!-- 分组标题 -->
+    <string name="grp_study">教务教学</string>
+    <string name="grp_life">智慧学工</string>
+    <string name="grp_notice">学校通知</string>
+    <string name="grp_campus">校园服务</string>
+    <string name="grp_sys">系统与账号</string>
+
+    <!-- 功能瓦片 -->
+    <string name="tile_grade">学业中心</string>
+    <string name="tile_grade_desc">成绩、绩点、教学计划</string>
+    <string name="tile_activity">活动报名</string>
+    <string name="tile_activity_desc">第二课堂活动报名</string>
+    <string name="tile_my_activity">我的活动</string>
+    <string name="tile_my_activity_desc">报名记录与审核状态</string>
+    <string name="tile_evaluation">综合测评</string>
+    <string name="tile_evaluation_desc">总分与班级 / 专业排名</string>
+    <string name="tile_notice">学生公告</string>
+    <string name="tile_notice_desc">学工与教务通知</string>
+    <string name="tile_map">校园地图</string>
+    <string name="tile_map_desc">75 个校内地点导航</string>
+    <string name="tile_campus">校区功能指引</string>
+    <string name="tile_campus_desc">课室编号对照</string>
+    <string name="tile_remind">上课提醒</string>
+    <string name="tile_remind_desc">课前 1 小时通知</string>
+
+    <!-- 学业中心 -->
+    <string name="grade_title">学业中心</string>
+    <string name="grade_tab_list">成绩列表</string>
+    <string name="grade_tab_analysis">成绩分析</string>
+    <string name="grade_tab_plan">教学计划</string>
+    <string name="grade_tab_stat">学业统计</string>
+    <string name="grade_loading">正在获取成绩数据…</string>
+    <string name="grade_empty">本学期暂无成绩</string>
+    <string name="grade_avg_gpa">平均绩点</string>
+    <string name="grade_credits">已修学分</string>
+    <string name="grade_count">课程数量</string>
+    <string name="grade_summary">成绩摘要</string>
+    <string name="grade_pass">及格</string>
+    <string name="grade_fail">挂科</string>
+    <string name="grade_plan_empty">暂无教学计划数据</string>
+    <string name="grade_stat_empty">暂无学业统计数据</string>
+    <string name="grade_stat_hint">待教学计划同步成功后可查看统计结果</string>
+    <string name="grade_analysis_empty">暂无成绩数据可分析</string>
+    <string name="grade_dist">学期成绩分布</string>
+    <string name="grade_trend">GPA 变化趋势</string>
+    <string name="grade_trend_sub">全程记录</string>
+    <string name="grade_excellent">优秀</string>
+    <string name="grade_good">良好</string>
+    <string name="grade_mid">及格</string>
+    <string name="grade_low">挂科</string>
+    <string name="grade_detail_gpa">绩点</string>
+    <string name="grade_detail_type">考核方式</string>
+    <string name="grade_detail_exam">课程性质</string>
+    <string name="grade_term_all">全部学期</string>
+    <string name="grade_credit_unit">%1$s 学分</string>
+    <string name="grade_studied">已修 %1$d 门 · %2$s 学分</string>
+    <string name="grade_dist_hint">优秀 ≥90 · 良好 80–89 · 及格 60–79 · 挂科 &lt;60</string>
+    <string name="grade_stat_term">各学期学分</string>
+    <string name="grade_stat_type">课程性质分布</string>
+    <string name="grade_stat_exam">考核方式分布</string>
+    <string name="grade_plan_credit">学期学分</string>
+    <string name="grade_plan_major">专业课数量</string>
+    <string name="grade_plan_exam">考试课程</string>
+    <string name="grade_plan_hint">教学计划来自教务处，可能滞后于最新培养方案</string>
+    <string name="grade_plan_required">必修</string>
+    <string name="grade_plan_elective">选修</string>
+
+    <!-- 活动 -->
+    <string name="act_title">活动报名</string>
+    <string name="act_my_title">我的活动</string>
+    <string name="act_records">报名记录</string>
+    <string name="act_search_hint">搜索活动名称…</string>
+    <string name="act_joined">已报名</string>
+    <string name="act_cap">限额</string>
+    <string name="act_no_cap">不限人数</string>
+    <string name="act_apply">立即报名</string>
+    <string name="act_applied">已报名</string>
+    <string name="act_closed">不可报名</string>
+    <string name="act_deadline">已截止</string>
+    <string name="act_empty">暂无活动</string>
+    <string name="act_no_more">没有更多活动了</string>
+    <!-- ★ 2026-11-25：列表页脚以前在「还没到底」时无条件显示「加载中…」，
+         用户滚到底看到它就以为卡死了。实际它只是个「点击加载下一页」的按钮，
+         从来没做过自动加载。这句文案把这个按钮的用途说清楚。 -->
+    <string name="act_load_more">点击加载更多</string>
+    <string name="act_detail">活动详情</string>
+    <string name="act_start">开始时间</string>
+    <string name="act_end">结束时间</string>
+    <string name="act_place">活动地点</string>
+    <string name="act_body">活动详情</string>
+    <string name="act_apply_ok">报名成功！</string>
+    <string name="act_role_title">选择报名身份</string>
+    <string name="act_applying">正在提交报名…</string>
+    <string name="act_my_empty">暂无报名记录</string>
+    <string name="act_apply_time">申请时间: %1$s</string>
+    <string name="act_hot">近期热门</string>
+    <string name="act_today">今日活动</string>
+    <string name="act_date">日期筛选</string>
+    <string name="act_scope_hint">搜索范围为近三个月发布的活动</string>
+    <string name="act_level_school">校级活动</string>
+    <string name="act_level_college">院级活动</string>
+    <string name="act_level_other">其他活动</string>
+    <string name="act_status_open">可报名</string>
+    <string name="act_status_audit">审核中</string>
+    <string name="act_status_pass">已通过</string>
+    <string name="act_status_fail">未通过</string>
+    <string name="act_capacity">已报名 %1$d</string>
+    <string name="act_capacity_full">限额 %1$d</string>
+    <string name="act_choose_role">选择身份后提交报名</string>
+    <string name="act_role_student">学生</string>
+    <string name="act_submit">确认报名</string>
+    <string name="act_apply_fail">报名失败：%1$s</string>
+    <string name="act_pull_hint">下拉或点击重试后会重新请求最新数据</string>
+
+    <!-- 综测 -->
+    <string name="eval_title">综合测评</string>
+    <string name="eval_total">总分</string>
+    <string name="eval_point">分</string>
+    <string name="eval_class_rank">班级排名</string>
+    <string name="eval_major_rank">专业排名</string>
+    <string name="eval_pick">请选择学期</string>
+    <string name="eval_empty">暂无综测数据</string>
+    <string name="eval_none">未查询到该学期综测成绩</string>
+
+    <!-- 公告 -->
+    <string name="notice_title">学生公告</string>
+    <string name="notice_detail">公告详情</string>
+    <string name="notice_empty">暂无公告</string>
+    <string name="notice_body">正文</string>
+    <string name="notice_views">%1$s 次浏览</string>
+    <string name="notice_pub">发布时间</string>
+
+    <!-- 通用状态 -->
+    <string name="net_unavailable">校园网服务暂不可用，请稍后重试</string>
+    <string name="net_unavailable_hint">请连接校园 WiFi 或 VPN 后重试</string>
+    <string name="loading">加载中…</string>
+    <string name="load_failed">加载失败</string>
+
+    <!-- 关于页 -->
+    <string name="about_version">版本 %1$s（%2$d）</string>
+    <string name="about_slogan">顺职院课表 · 一站式校园助手</string>
+    <string name="about_src_title">数据来源</string>
+    <string name="about_src_body">课程、教师与教室来自学校移动教务（ydjw.sdpt.edu.cn）；成绩、教学计划来自教务处；活动、综测与公告来自智慧学工与融合门户。登录统一走学校统一认证（authserver.sdpt.edu.cn）。本应用不存储、不上传任何数据到第三方服务器。</string>
+    <string name="about_sec_title">隐私与安全</string>
+    <string name="about_sec_body">· 令牌使用 Android Keystore 硬件级密钥（AES-256-GCM）加密，密钥不可导出\n· 访问学校接口锁定证书指纹，抓包工具无法中间人截取\n· 不写日志、不做云备份、不申请与功能无关的权限\n· 所有数据仅保存在本机，卸载即彻底清除</string>
+    <string name="about_help">关于与帮助</string>
+    <string name="about_help_desc">数据来源、常见问题、隐私说明</string>
+    <string name="about_update">检查更新</string>
+    <string name="about_update_desc">查看当前版本，有新版本时一键安装</string>
+    <string name="about_dev_hint">数据仅保存在本机，卸载即清除</string>
+    <string name="about_perm">权限检查</string>
+    <string name="about_perm_desc">通知、精确闹钟、电池优化状态</string>
+    <string name="about_gh_title">开源代码</string>
+    <string name="about_gh_badge">MIT</string>
+    <!--
+      ★ 这里要写"整个应用用了什么框架"，不是"调用了哪些库"。
+
+        之前写的是 OkHttp · WorkManager —— 错了。那两个是被调用的依赖库，
+        但凡做了网络/后台任务的应用都会出现，写上去等于没回答"这个 App 是什么做的"。
+
+        真正的框架级答案（已核对工程事实）：
+          · 平台：Android 原生    —— minSdk 26 / targetSdk 34
+          · 语言：Java 17         —— 全工程 0 个 .kt，没有 Kotlin
+          · UI  ：Material Design —— 不是 Jetpack Compose、不是 Flutter/RN
+        这三条才是"换个技术选型就不成立"的东西。
+
+      ★ 为什么不带版本号与 AndroidX：卡片只有一行宽度，
+        带上版本号必然折行/截断（上一版就是这样被截成「WorkManag…」的）。
+        版本号属于 build.gradle 的信息，不该挤进关于页的一行小字里。
+    -->
+    <string name="about_gh_frameworks">Android 原生 · Java 17 · Material Design</string>
+    <string name="about_gh_url">github.com/xiaoxuanzz/shunzhi_timetable</string>
+    <string name="about_gh_no_browser">没有可用浏览器</string>
+
+    <!-- 首页学校公告 -->
+    <string name="home_notice_title">学校公告</string>
+    <string name="home_notice_more">全部</string>
+    <string name="home_notice_empty">暂时没有新公告</string>
+    <string name="home_notice_fail">校园网不可用，点击重试</string>
+    <string name="home_notice_loading">正在获取公告…</string>
+    <string name="more_subtitle">课表以外的校园服务，都在这里</string>
+    <string name="grade_empty_newbie">本学期还没有成绩\n成绩公布后会自动出现在这里</string>
+    <string name="net_need_campus">当前网络连不上校园服务\n请连接校园 Wi-Fi 或校园 VPN 后重试</string>
+
+    <string name="notice_body_missing">这条公告没有文字正文，内容在下面的附件里</string>
+    <string name="notice_attachments">附件</string>
+    <string name="notice_downloading">正在下载附件…</string>
+    <string name="notice_download_fail">附件下载失败</string>
+    <string name="notice_no_viewer">没有能打开这个文件的应用</string>
+    <string name="grade_plan_terms">%1$d 个学期 · %2$d 门课程</string>
+
+    <!-- 清除缓存 -->
+    <string name="set_cache_desc">清掉已下载的课表、公告附件和更新包。登录状态和提醒设置会保留，回到首页下拉一次即可重新拉取。</string>
+    <string name="set_cache_clear">清除缓存</string>
+    <string name="set_cache_clearing">正在清除…</string>
+    <string name="set_cache_done">已清除 %1$s 缓存</string>
+    <string name="set_cache_none">当前没有可清除的缓存</string>
+    <string name="set_cache_used">已占用 %1$s</string>
+    <string name="set_cache_dialog_msg">将删除本机已缓存的课表和临时文件（%1$s）。\n\n登录状态、提醒设置不受影响；清除后首次打开需要联网重新拉取。</string>
+
+    <string name="act_sign_in">签到</string>
+    <string name="act_sign_out">签退</string>
+    <string name="act_cancel_apply">取消报名</string>
+    <string name="act_sign_in_confirm">请确认您已到达活动现场，\n是否立即进行签到？</string>
+    <string name="act_sign_out_confirm">活动即将结束或您需提前离开，\n是否确认签退？</string>
+    <string name="act_sign_ok">签到成功</string>
+    <string name="act_sign_out_ok">签退成功</string>
+    <string name="act_signed">已签到</string>
+    <string name="act_sign_time">签到时间: %1$s</string>
+    <string name="act_sign_failed">签到失败</string>
+    <string name="act_signed_out">已签退</string>
+    <string name="act_sign_out_time">签退时间: %1$s</string>
+    <string name="act_unsigned">未签到</string>
+    <string name="act_cancel_confirm">确定取消这条活动的报名？</string>
+    <string name="act_cancel_ok">已取消报名</string>
+    <string name="act_date_pick_begin">选择开始日期</string>
+    <string name="confirm">确定</string>
+
+    <!-- ===== 自选配色 ===== -->
+    <string name="skin_title">配色方案</string>
+    <string name="skin_entry">配色方案</string>
+    <string name="skin_entry_desc">换一套喜欢的颜色，先看预览再决定</string>
+    <string name="skin_hint">点「预览」可以先套到整个 App 上试看，不满意直接退出就恢复，不会保存。确认喜欢再点「用这个」。</string>
+    <string name="skin_note">只改品牌色（顶栏、按钮、今日高亮、点缀色）。页面底色、卡片、正文灰阶不跟着变 —— 那是为了保证任何一套配色下字都看得清。</string>
+    <string name="skin_preview">预览</string>
+    <string name="skin_apply">用这个</string>
+    <string name="skin_in_use">使用中</string>
+    <string name="skin_previewing">正在预览：%1$s</string>
+    <string name="skin_applied">已换成「%1$s」</string>
+    <string name="skin_preview_hint">当前是预览，没有保存。返回即恢复原配色。</string>
+    <string name="skin_preview_bar">正在预览「%1$s」，切换页面看效果，满意就保存</string>
+    <string name="skin_preview_apply">保存</string>
+    <string name="skin_preview_cancel">退出</string>
+    <string name="skin_custom_title">自己调一个</string>
+    <string name="skin_custom_desc">色相 %1$d° · %2$s</string>
+    <string name="skin_hue">色相</string>
+    <string name="skin_depth">深浅</string>
+    <string name="skin_curated">精选 %1$d 套</string>
+    <string name="skin_custom_pick">自定义 %1$d° · %2$s</string>
+
+    <!-- ===== 渐变调色板（顶栏渐变，滑块拖动） ===== -->
+    <string name="palette_title">渐变调色板</string>
+    <string name="palette_desc">拖动滑块调顶栏渐变</string>
+    <string name="palette_mode_two">双色</string>
+    <string name="palette_mode_three">三色</string>
+    <string name="palette_mode_now">%1$s渐变 · 正在调色标 %2$d</string>
+    <string name="palette_stop">色标 %1$d</string>
+    <string name="palette_hue">色相</string>
+    <string name="palette_sat">饱和度</string>
+    <string name="palette_light">明度</string>
+    <string name="palette_hue_val">%1$d°</string>
+    <string name="palette_pct_val">%1$d%%</string>
+    <string name="palette_preview">预览效果</string>
+    <string name="palette_apply">用这个渐变</string>
+    <string name="palette_reset">恢复主题色</string>
+    <string name="palette_applied">已换成自定义渐变</string>
+    <string name="palette_reset_done">已恢复主题色</string>
+    <string name="palette_note">渐变只作用在顶栏（那是全 App 最显眼的一层，能随便改）。按钮、选中态会跟着自动挑一套最接近的配色 —— 主题在 Android 里必须编译期定死，运行时塞不进任意颜色。</string>
+    <string name="palette_preview_bar">正在预览自定义渐变，切换页面看效果，满意就保存</string>
+</resources>
