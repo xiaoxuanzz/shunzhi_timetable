@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:tag="kbHeader"
+        android:background="@drawable/bg_header" android:paddingStart="6dp" android:paddingEnd="10dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_back"
+            android:contentDescription="@string/cd_back" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="@string/map_title"
+            android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+        <ImageButton android:id="@+id/btnLayer" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_grid"
+            android:contentDescription="@string/map_layer" />
+        <ImageButton android:id="@+id/btnLocate" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_pin"
+            android:contentDescription="@string/map_locate" />
+    </LinearLayout>
+
+    <!-- 搜索框 -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_search" android:layout_margin="10dp"
+        android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/ic_search" android:contentDescription="@null" />
+        <EditText android:id="@+id/searchBox" android:layout_width="0dp" android:layout_height="40dp"
+            android:layout_weight="1" android:layout_marginStart="8dp"
+            android:background="@null" android:hint="@string/map_search_hint"
+            android:imeOptions="actionSearch" android:inputType="text"
+            android:maxLines="1" android:textSize="14sp" android:textColor="@color/text_main"
+            android:textColorHint="@color/text_muted" />
+    </LinearLayout>
+
+    <!-- 分类筛选 chips（横向滚动） -->
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none" android:paddingStart="10dp" android:paddingEnd="10dp"
+        android:clipToPadding="false" android:overScrollMode="never">
+        <LinearLayout android:id="@+id/chipBox" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- 地图 -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:layout_marginTop="8dp">
+        <org.osmdroid.views.MapView
+            android:id="@+id/map" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <TextView android:id="@+id/mapHint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start" android:layout_margin="10dp"
+            android:background="@drawable/bg_chip" android:paddingStart="10dp" android:paddingEnd="10dp"
+            android:paddingTop="5dp" android:paddingBottom="5dp"
+            android:textColor="?attr/kb_brand_dark" android:textSize="12sp"
+            android:text="@string/map_hint" />
+    </FrameLayout>
+</LinearLayout>
