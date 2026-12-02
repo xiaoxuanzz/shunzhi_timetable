@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 顶栏地图钮：玻璃圆片，比之前更亮一点，高光更明确 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#3DFFFFFF" />
+    <stroke android:width="1dp" android:color="#7AFFFFFF" />
+</shape>
