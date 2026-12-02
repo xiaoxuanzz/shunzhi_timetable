@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  「关于」页里的开源信息卡。
+
+  ★ 位置：直接长在关于大界面的滚动列表里（版本头卡与操作卡之间）。
+    用户要求"github 链接直接放在关于这个大界面"。
+
+  ★ 为什么整块可点而不是只让网址可点：卡片上就那么几行字，
+    让用户去命中其中 11sp 的一行是交互设计的反面教材。
+    整块给 ripple，点哪儿都跳 —— 反正目标只有一个。
+
+  ★ 1.11.17 第三版（用户："跟顶上的顺职课表有一定距离，不是让你做的很大一块"）：
+    上一版做过头了 —— 高 433px，比上面的版本头卡（约 270px）大出一大截，
+    视觉上像是这一页真正的主角，反而把"关于"本身压下去了。
+    现在：
+      ① 高度压到与上面版本卡同一量级（约 210px），只留
+         图标 + 标题 + 一行框架清单，不再是三行文字堆出来的大块；
+      ② 地址那行**整行删掉** —— 既然整块可点跳转，"跳去哪"用不着写出来，
+         一行 11sp 的小字既占高度又抢不到重点；
+      ③ 框架清单只留两个真正体现这个项目技术选择的（见 strings_ext.xml），
+         不再把五个依赖全列一遍 —— 那不是"开源信息"，是 build.gradle 抄本；
+      ④ 与上面版本卡的间距拉到 24dp，让两块各自成立，不粘成一片。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/aboutGithubCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="24dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/bg_about_github"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="15dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp">
+
+    <!-- GitHub 图标：白圆 + 品牌色 octocat -->
+    <FrameLayout
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_about_github_icon">
+
+        <ImageView
+            android:id="@+id/aboutGithubIcon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_github"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <!-- 第一行：标题 + 「MIT」小徽章，同一行才显紧凑 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/about_gh_title"
+                android:textColor="@color/text_main"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_kbdialog_tag"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="1dp"
+                android:paddingBottom="1dp"
+                android:letterSpacing="0.05"
+                android:text="@string/about_gh_badge"
+                android:textColor="?attr/kb_brand"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 框架清单：只两行之内的两个重点，一行放得下 -->
+        <TextView
+            android:id="@+id/aboutGithubFrameworks"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_muted"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <!-- 右侧箭头：淡底圆形，把"可以进去"这件事画出来 -->
+    <FrameLayout
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_about_github_arrow">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:includeFontPadding="false"
+            android:text="›"
+            android:textColor="?attr/kb_brand"
+            android:textSize="16sp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>
