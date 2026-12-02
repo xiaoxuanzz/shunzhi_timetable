@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主按钮文字色：启用时纯白，禁用时退回品牌深色。
+
+  ★ 禁用态如果还是白字，压在 kb_brand_soft 浅底上只有 1.4:1，等于一片空白；
+    换 kb_brand_dark 在浅底上有 6.4:1，既读得清又明确是"不可点"。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="?attr/kb_brand_dark" />
+    <item android:color="#FFFFFF" />
+</selector>
