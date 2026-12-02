@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FileProvider 路径白名单。
+
+  · log_export：日志导出分享用（cache/export）
+  · update    ：应用内更新下载的 APK（cache/update）——
+                拉起系统安装器时，安装器是另一个进程，必须靠 FileProvider
+                给一次性读权限才能读到我们的 cache，否则会报"解析包出错"。
+-->
+<paths>
+    <cache-path name="log_export" path="export/" />
+    <cache-path name="update" path="update/" />
+    <!-- 门户公告附件（PDF/ZIP），下载后交系统应用打开 -->
+    <cache-path name="notice" path="notice/" />
+</paths>
