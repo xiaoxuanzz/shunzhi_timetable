@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1.11.17 弹窗统一重做所新增的文案。
+
+  ★ 为什么单开一个文件：values/strings.xml 体量已经很大且多人改过，
+    这里只放"这一轮新出现的 key"，前缀统一，避免与既有 key 撞名。
+
+  ★ 已有文案继续复用：dev_pwd_*、upd_*、cancel / ok / confirm 等
+    都在原文件里，这里不重复定义（重复定义会编译报 duplicate resource）。
+-->
+<resources>
+
+    <!-- ── 关于弹窗（KbDialog 版）────────────────────────── -->
+    <string name="about_dlg_title">关于顺职课表</string>
+    <string name="about_dlg_sub">数据仅保存在本机 · 卸载即清除</string>
+
+    <!-- ── 开发者弹窗 ──────────────────────────────────── -->
+
+    <!-- ── 通用弹窗按钮 ─────────────────────────────────── -->
+    <string name="kbdialog_got_it">知道了</string>
+    <string name="kbdialog_later">稍后</string>
+    <string name="kbdialog_retry">重试</string>
+
+    <!-- ── 登录过期弹窗（课表页用）───────────────────────── -->
+    <!-- ★ 原来这个弹窗的标题和「去登录」都是硬编码在 ScheduleActivity 里的，
+         没进 strings。补上 key 之后既统一了措辞，也让多语言有机会覆盖到。 -->
+    <string name="kbdialog_auth_title">需要重新登录</string>
+    <!-- %1$s = 底层错误原因 -->
+    <string name="kbdialog_auth_body">%1$s\n\n重新登录一次即可恢复课表和提醒。</string>
+    <string name="kbdialog_auth_reason_unknown">登录状态已失效</string>
+    <string name="kbdialog_go_login">去登录</string>
+
+    <!-- ── 通知权限门禁 ─────────────────────────────────── -->
+    <string name="gate_tag">需要授权</string>
+
+    <!-- ── 更新源编辑弹窗 ───────────────────────────────── -->
+    <!-- ★ 原来徽章和标题都取 upd_source_edit（=「修改更新地址」），
+         卡片顶部会出现两行完全一样的字。拆成"徽章用短词、标题用完整说法"。 -->
+    <string name="upd_source_tag">更新源</string>
+    <string name="upd_source_sub">粘贴后台给出的整条链接，项目标识会自动解析</string>
+    <!-- 第二栏的字段名。原来这里复用了弹窗标题，导致同一句话在卡片上出现三次 -->
+    <string name="upd_field_base_label">更新地址</string>
+
+</resources>
