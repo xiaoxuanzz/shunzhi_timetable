@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  统一弹窗的卡片底。
+
+  ★ 为什么不用 MaterialCardView：弹窗宿主是 Dialog，MaterialCardView 的
+    elevation 在这里会画出一圈灰边（Dialog 窗口没有 Activity 的阴影层），
+    看起来像"卡片没对齐"。用 shape 手画更干净。
+
+  ★ 圆角给到 26dp，比普通卡片（16dp）大一圈：弹窗是"浮在最上面的一层"，
+    圆角更大才显得它是独立的一叠，而不是页面里又长出来一个块。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <corners android:radius="26dp" />
+</shape>
