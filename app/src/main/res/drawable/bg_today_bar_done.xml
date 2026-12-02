@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 已上完的课：整行淡出，左侧色条变浅灰 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#E7EDF4" />
+    <corners android:radius="2dp" />
+</shape>
