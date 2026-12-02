@@ -1,0 +1,168 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'cn.edu.sdpt.kebiao'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "cn.edu.sdpt.kebiao"
+        minSdk 26          // Android 8.0 Oreo 起
+        targetSdk 34
+
+        // ── 版本号：语义化 主.次.修订，每发一次包必须递增 ──
+        //
+        // 为什么必须递增：安卓覆盖安装会校验 versionCode，**不允许降级**。
+        // 新包的 versionCode 小于或等于已装的包，系统直接回
+        // INSTALL_FAILED_VERSION_DOWNGRADE / INSTALL_FAILED_ALREADY_EXISTS，
+        // 用户看到的只是"应用未安装"，更新永远装不上去。
+        //
+        // versionCode 由 主.次.修订 自动推导：主*10000 + 次*100 + 修订
+        //   "1.0.8" → 10008      "1.1.0" → 10100      "2.0.0" → 20000
+        // 只改 appVersionName 一个地方即可，杜绝"改了名字忘了改 code"。
+        //
+        // 1.11.0：用于覆盖安装已推送的 1.11.0 测试包。
+        // 电费/宿舍电控功能已整体移除，本版与 1.10.8 功能一致，仅版本号更高。
+        // 1.11.1：修好智慧学工 403（切角色新 _WEU 被旧 cookie 顶掉）+ 关闭 WebView 桥。
+        // 1.11.2：签到功能重做（时间显示 / 已签到态）+ 删掉取消报名 + 签到绑开发者模式。
+        // 1.11.3：热水模块蓝牙扫描重做（扫描期间不连设备 + 静止期收工 + 最短 4.5 秒）。
+        // 1.11.4：扫描提速（静止期 1.2 秒 / 最短 2.2 秒 / 扫到 1 台就走）
+        //         + 修「启用的有些不扫描」：启停查状态后一律断开，不让设备因被连着而停止广播。
+        // 1.11.5：扫描结果缓存（hw_known），扫过就记住、每次扫描更新，直连失败不再删设备。
+        // 1.11.6：去掉「详情」按钮（只留启动/停止）+ 停止不再弹详细框
+        //         + 状态检测不走 autoConnect 兜底（检测快）+ 名字解析独立线程池（扫到即显示多少栋）
+        //         + 启动复用扫描拿到的参数（少一次 HTTP）
+        // 1.11.7：扫描收工不再逐台串行查状态（10 台要 46 秒，只自动查自己用过的那台）
+        //         + 房号（26栋 26-606-1）写进 hw_known 缓存，杀进程重进直接显示中文房号
+        //         + 进页面只直连上次设备不自动扫描，扫描交给按钮（扫描与连接抢 BLE 控制器）
+        // 1.11.8：列表按蓝牙信号强度排序（RSSI 强的在上，6dBm 一档防抖）
+        //         + 进页面只预填最近用过的 3 台缓存设备，其余等点「扫描设备」再出现
+        // 1.11.9：智慧学工「我的活动」加签退（studentSignOut.do），签到入口下线
+        //         签退状态服务端不记（QDZT 签退后仍是 1），改存本地 kb_signout
+        // 1.11.10：签到 / 签退 / 热水统一收进开发者模式，普通用户一个都看不到
+        //          （用户要求「热水、签到签退都是开发者才能用的」）
+        // 1.11.11：自选配色 —— 六套方案，可预览（能带出配色页全局试穿）、可保存、存本地
+        // 1.11.12：配色扩到 18 套精选 + 108 档自定义（36 色相 x 3 深浅）；
+        //          综合测评排名格/学期胶囊不再挤压；课表查询概率闪退修复
+        //          （recreate 后旧实例仍在跑回调 → BadTokenException）
+        // 1.11.13：自定义渐变调色板 —— 双色 / 三色渐变，三个滑块拖色相/饱和度/明度，
+        //          顶栏真自由（运行时 GradientDrawable），其余控件自动挑最近的预生成配色
+        // 1.11.14：签到/签退状态显示纠正 ——
+        //          ① 签到按钮从来画不出来的 bug（`withBtn && !none` 让按钮块永远不执行）
+        //          ② 三种徽标（未签到/已签到/已签退）默认对所有人显示，按钮不再跟开发者模式挂钩
+        //          ③ 服务端 QDZT 有延迟，刚签完的那几秒会被判成「未签到」→ 用本地 kb_sign 兜底
+        // 1.11.16：智慧学工「第一次进去打不开、第二次正常」修掉 ——
+        //   ① ensureXgSession 加全局互斥锁 + 10 分钟时间窗快路径，不再每次进页面
+        //      都重跑一遍四步握手，也不会多个接口线程同时握手互相把对方会话顶掉；
+        //   ② 新增 xgPostRetry：首次被网关拒绝就自动重建会话再打一次
+        //      （等于把用户手动「退出去再进一次」自动化）；
+        //   ③ 活动列表页脚不再永远显示「加载中…」—— 到底显示「没有更多活动了」，
+        //      没到底显示「点击加载更多」，并新增滚到底自动翻页。
+        // 1.11.15：更新通道的证书错误不再说谎 ——
+        //          证书过期抛的是 SSLHandshakeException（不是 SSLPeerUnverifiedException），
+        //          以前落到兜底 catch 里变成「无法连接更新服务器」，用户只会去查 WiFi。
+        //          现在顺着 cause 链摸到 CertificateExpiredException，直接报「证书已过期 + 到期时间」
+        // 1.11.17：① 开源信息卡片直接做进「关于」大界面（不再塞进弹窗），
+        //             含框架清单与仓库地址，点击整块跳 GitHub
+        //          ② 全 App 弹窗统一重做：自绘卡片（顶部徽章 + 圆形图标 + 标题 +
+        //             副标题 + 可滚动正文 + 竖排按钮），不再用系统 AlertDialog 那种
+        //             标题栏平铺、按钮右对齐挤成一片的老样式。见 ui/KbDialog.java
+        //          ③ 签到/签退按钮收回开发者模式 —— 未激活时「我的活动」只剩状态徽标，
+        //             不再出现任何可点的签到/签退入口（1.11.14 那轮是全部放开，本轮收回）
+        //          ④ 课表查询加回星期六列（周一~周六六个 tab/六列；周日仍收起，
+        //             但数据一条不删，只在 weekMeta 里提示「周日另有 N 门」）
+        //          ⑤ 更新页整体重做：深色 hero 区 + 渐变主按钮 + 折叠式高级设置
+        //          ⑥ 更新改为强制：删掉「暂不更新」与延后菜单；弹窗关闭、返回键、
+        //             下载失败后的退出全部走 finishAffinity + killProcess ——
+        //             关掉就是退出软件，不是退回桌面留个还能用的旧版本
+        //          ⑦ 修「关于 → 权限检查」必崩：该页在 Manifest 里挂的是裸
+        //             Theme.AppCompat.Light.NoActionBar，而它的布局引用了
+        //             kb_brand / bg_header（kb_header_*）等品牌 attr，这套主题里没有，
+        //             inflate 时解析不到直接抛异常。改挂 Theme.Kebiao，
+        //             并给四项权限探测各加 try/catch 兜底（诊断页不该整页崩）
+        def appVersionName = "1.11.17"
+        def _vn = appVersionName.split("\\.")
+        def _major = _vn[0].toInteger()
+        def _minor = _vn.length > 1 ? _vn[1].toInteger() : 0
+        def _patch = _vn.length > 2 ? _vn[2].toInteger() : 0
+        versionName appVersionName
+        versionCode _major * 10000 + _minor * 100 + _patch
+        resourceConfigurations += ['zh-rCN']
+    }
+
+    // 签名：debug 用默认调试密钥；release 若存在 keystore.properties 则启用，
+    // 否则 release 退回调试签名（方便自测），CI 上不会因此断链。
+    signingConfigs {
+        release {
+            def p = new Properties()
+            def f = rootProject.file('keystore.properties')
+            if (f.exists()) {
+                f.withInputStream { p.load(it) }
+                storeFile rootProject.file(p.getProperty('storeFile'))
+                storePassword p.getProperty('storePassword')
+                keyAlias p.getProperty('keyAlias')
+                keyPassword p.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // 调试包不混淆，便于 logcat 定位
+            minifyEnabled false
+        }
+        release {
+            // 反逆向：R8 全模式混淆 + 资源收缩。
+            // 注意：token 的安全不依赖混淆（密钥在 Keystore 硬件层），
+            // 混淆只是提高"拆包改包"的门槛。
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+                    'proguard-rules.pro'
+            def ks = rootProject.file('keystore.properties')
+            signingConfig ks.exists()
+                    ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packagingOptions {
+        resources.excludes += ['META-INF/*.version', 'DebugProbesKt.bin',
+                               'kotlin-tooling-metadata.json']
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.activity:activity:1.8.2'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.work:work-runtime:2.9.1'
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // ★ 以下四个是历史遗留、全工程零引用（2026-10-19 用 grep 逐个核过）：
+    //   androidx.viewpager2       —— 0 处
+    //   androidx.constraintlayout —— 0 处（所有布局都是 LinearLayout/FrameLayout）
+    //   androidx.cardview         —— 0 处（用的是 material 的 MaterialCardView）
+    //   androidx.fragment         —— 只在注释里出现过 "fragment" 这个词
+    //   删掉它们能少一批 dex 类和一串传递依赖，运行时也少加载若干类。
+    //   注意 androidx.activity 不要删：AppCompatActivity 依赖它（虽然源码里不直接 import）。
+
+    // 网络：OkHttp 提供 CertificatePinner（防抓包核心）
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // 地图：osmdroid（开源、免 key），配高德公开瓦片源
+    implementation 'org.osmdroid:osmdroid-android:6.1.18'
+}
+
