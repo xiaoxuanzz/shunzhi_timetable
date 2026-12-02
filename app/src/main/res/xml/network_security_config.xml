@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置：防抓包的策略层。
+
+  · 全局禁明文（cleartextTrafficPermitted=false）
+  · 只信任系统内置 CA —— 用户自己装的 Charles/mitmproxy 证书**不参与校验**
+  · 细粒度 pin 在 Net.java 里用 CertificatePinner 做（Java 层可控降级与日志）
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">authserver.sdpt.edu.cn</domain>
+        <domain includeSubdomains="false">ydjw.sdpt.edu.cn</domain>
+        <domain includeSubdomains="false">xg.sdpt.edu.cn</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- 调试期也不放开抓包：保持一致行为，避免"debug 能抓、release 不能"的误判 -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
