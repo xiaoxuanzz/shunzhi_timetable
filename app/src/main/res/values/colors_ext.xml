@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模块配色：学业 / 学工 / 通知 / 综测 / 状态
+     晴空书影色系（青蓝 #2E86AB / 湖青 #4AABC6 / 薄荷 #2F9E8F / 杏 #C97B4A），无紫。
+     资源名沿用旧名字（lvl_school / ev_purple / acc_study …），避免动几十处 Java 引用；
+     语义按注释理解即可。 -->
+<resources>
+    <!-- 活动级别：校级=深青蓝、院级=薄荷绿、其他=杏色 -->
+    <color name="lvl_school">#2E86AB</color>
+    <color name="lvl_school_bg">#E6F3F8</color>
+    <color name="lvl_college">#2F9E8F</color>
+    <color name="lvl_college_bg">#E4F5F1</color>
+    <color name="lvl_other">#C97B4A</color>
+    <color name="lvl_other_bg">#FBF0E7</color>
+
+    <color name="ok_bg">#E7F6EC</color>
+    <color name="ok_fg">#2E9E4F</color>
+    <color name="wait_bg">#FDF1E6</color>
+    <color name="wait_fg">#C97B4A</color>
+    <color name="fail_bg">#FDECEA</color>
+    <color name="fail_fg">#C4342A</color>
+    <color name="idle_bg">#F1F5F7</color>
+    <color name="idle_fg">#74909C</color>
+
+    <!-- 功能分区强调色：教务=青蓝、通知=赤陶杏、学工=薄荷、校园=灰青、系统=中性 -->
+    <color name="acc_study">#2E86AB</color>
+    <color name="acc_notice">#C97B4A</color>
+    <color name="acc_life">#2F9E8F</color>
+    <color name="acc_social">#6E9AAB</color>
+    <color name="acc_sys">#74909C</color>
+
+    <color name="ev_purple">#2E86AB</color>
+    <color name="ev_orange">#C97B4A</color>
+    <color name="ev_purple_bg">#E6F3F8</color>
+
+    <color name="soft_blue">#E6F3F8</color>
+    <color name="soft_cyan">#E4F5F1</color>
+    <color name="soft_orange">#FDF1E6</color>
+    <color name="soft_green">#EFF7F0</color>
+    <color name="soft_grey">#F7FAFB</color>
+    <color name="soft_red">#FDECEA</color>
+    <color name="soft_pink">#FDEDF3</color>
+
+    <color name="tile_blue_bg">#E6F3F8</color>
+    <color name="tile_indigo_bg">#E4F5F1</color>
+    <color name="tile_orange_bg">#FDF1E6</color>
+    <color name="tile_cyan_bg">#E6F4F8</color>
+    <color name="tile_green_bg">#EFF7F0</color>
+    <color name="tile_grey_bg">#F1F5F7</color>
+    <color name="tile_red_bg">#FDECEA</color>
+
+    <color name="divider_soft">#EBF2F5</color>
+    <color name="text_body">#33474F</color>
+    <color name="text_dim">#8FA6B0</color>
+</resources>
