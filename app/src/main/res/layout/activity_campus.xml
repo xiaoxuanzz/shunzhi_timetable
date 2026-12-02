@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:tag="kbHeader"
+        android:background="@drawable/bg_header" android:paddingStart="6dp" android:paddingEnd="14dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_back"
+            android:contentDescription="@string/cd_back" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="6dp" android:text="@string/campus_title"
+            android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:padding="14dp" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/campus_lead" android:textColor="@color/text_muted"
+                android:textSize="13sp" android:lineSpacingExtra="4dp" android:layout_marginBottom="14dp" />
+
+            <LinearLayout android:id="@+id/btnOpenMap" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:background="@drawable/bg_card" android:padding="14dp"
+                android:gravity="center_vertical" android:layout_marginBottom="14dp">
+                <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                    android:src="@drawable/ic_pin" android:contentDescription="@null" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="10dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/card_campus_map" android:textColor="@color/text_main"
+                        android:textSize="14sp" android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/card_campus_map_desc" android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_chev_r" android:contentDescription="@null" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/areaBox" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+
+            <TextView style="@style/Kebiao.SectionLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp" android:text="@string/campus_special" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/campus_3b" android:textColor="@color/text_main" android:textSize="13.5sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp" android:text="@string/campus_ac"
+                    android:textColor="@color/text_main" android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <TextView style="@style/Kebiao.SectionLabel" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp" android:text="@string/campus_tip_title" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/campus_tip_body" android:textColor="@color/text_muted"
+                    android:textSize="12.5sp" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
