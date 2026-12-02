@@ -1,0 +1,2669 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  配色 overlay 全表 —— ★ 由 tools/gen_skins.py 生成，不要手改。
+
+  结构：
+    0-17   精选 18 套（晴空书影 / 松林 / 赤陶 / 暮云 / 樱杏 / 墨玉 / 藏蓝 …）
+    100+   自定义网格：36 色相（步进 10°）x 3 深浅（标准 / 深 / 柔和）
+           id = 100 + hue_index*3 + depth_index
+
+  ★ 生成时逐套验过两条硬指标，不达标直接不写进文件：
+    1. 顶栏三段 + brand 对白字 >= 4.5:1（顶栏和按钮上全是白字）
+    2. today_text 对 today_bg >= 3.0:1（今日课程那行小字）
+
+  ★ 明度不是固定值：对每个色相二分搜索「白字刚好够的最亮值」。
+    固定明度会让黄色系不可用（白字 2.x）、蓝色系死黑。
+-->
+<resources>
+
+    <!-- ==================== 0-17：精选 ==================== -->
+
+    <!-- 0 · 晴空书影（青蓝 · 出厂配色） -->
+    <style name="ThemeOverlay.Kebiao.Skin0" parent="">
+        <item name="colorPrimary">#2C7097</item>
+        <item name="colorPrimaryVariant">#20516D</item>
+        <item name="kb_brand">#2C7097</item>
+        <item name="kb_brand_dark">#20516D</item>
+        <item name="kb_brand_soft">#E8F3F9</item>
+        <item name="kb_brand_soft_2">#CBE5F3</item>
+        <item name="kb_header_start">#173F57</item>
+        <item name="kb_header_mid">#215877</item>
+        <item name="kb_header_end">#2C7097</item>
+        <item name="kb_hero_start">#173F57</item>
+        <item name="kb_hero_mid">#215877</item>
+        <item name="kb_hero_end">#4E87A8</item>
+        <item name="kb_today_bg">#F9F2EA</item>
+        <item name="kb_today_line">#C57B2A</item>
+        <item name="kb_today_text">#6F4518</item>
+        <item name="kb_accent_cyan">#7184CD</item>
+        <item name="kb_accent_pink">#BCE6E5</item>
+    </style>
+
+    <!-- 1 · 松林（深绿 · 最耐看） -->
+    <style name="ThemeOverlay.Kebiao.Skin1" parent="">
+        <item name="colorPrimary">#2B6E4A</item>
+        <item name="colorPrimaryVariant">#1F4F35</item>
+        <item name="kb_brand">#2B6E4A</item>
+        <item name="kb_brand_dark">#1F4F35</item>
+        <item name="kb_brand_soft">#EAF8F1</item>
+        <item name="kb_brand_soft_2">#CFEFDE</item>
+        <item name="kb_header_start">#173F2A</item>
+        <item name="kb_header_mid">#21563A</item>
+        <item name="kb_header_end">#2B6E4A</item>
+        <item name="kb_hero_start">#173F2A</item>
+        <item name="kb_hero_mid">#21563A</item>
+        <item name="kb_hero_end">#4D8567</item>
+        <item name="kb_today_bg">#F9EFEE</item>
+        <item name="kb_today_line">#C55D55</item>
+        <item name="kb_today_text">#6F342F</item>
+        <item name="kb_accent_cyan">#71CDC4</item>
+        <item name="kb_accent_pink">#BCE6BF</item>
+    </style>
+
+    <!-- 2 · 赤陶（砖红 · 最有辨识度） -->
+    <style name="ThemeOverlay.Kebiao.Skin2" parent="">
+        <item name="colorPrimary">#9F4828</item>
+        <item name="colorPrimaryVariant">#73341D</item>
+        <item name="kb_brand">#9F4828</item>
+        <item name="kb_brand_dark">#73341D</item>
+        <item name="kb_brand_soft">#FAEDE8</item>
+        <item name="kb_brand_soft_2">#F4D5CA</item>
+        <item name="kb_header_start">#5B2714</item>
+        <item name="kb_header_mid">#7D371E</item>
+        <item name="kb_header_end">#9F4828</item>
+        <item name="kb_hero_start">#5B2714</item>
+        <item name="kb_hero_mid">#7D371E</item>
+        <item name="kb_hero_end">#AE654A</item>
+        <item name="kb_today_bg">#F1F5F2</item>
+        <item name="kb_today_line">#76987A</item>
+        <item name="kb_today_text">#425544</item>
+        <item name="kb_accent_cyan">#CDB271</item>
+        <item name="kb_accent_pink">#E6BCC2</item>
+    </style>
+
+    <!-- 3 · 暮云（蓝灰 · 最克制） -->
+    <style name="ThemeOverlay.Kebiao.Skin3" parent="">
+        <item name="colorPrimary">#3C5C6D</item>
+        <item name="colorPrimaryVariant">#2B424E</item>
+        <item name="kb_brand">#3C5C6D</item>
+        <item name="kb_brand_dark">#2B424E</item>
+        <item name="kb_brand_soft">#EDF2F5</item>
+        <item name="kb_brand_soft_2">#D4E3EA</item>
+        <item name="kb_header_start">#21343E</item>
+        <item name="kb_header_mid">#2E4855</item>
+        <item name="kb_header_end">#3C5C6D</item>
+        <item name="kb_hero_start">#21343E</item>
+        <item name="kb_hero_mid">#2E4855</item>
+        <item name="kb_hero_end">#5B7684</item>
+        <item name="kb_today_bg">#F9F2EA</item>
+        <item name="kb_today_line">#C5782A</item>
+        <item name="kb_today_text">#6F4318</item>
+        <item name="kb_accent_cyan">#7187CD</item>
+        <item name="kb_accent_pink">#BCE6E3</item>
+    </style>
+
+    <!-- 4 · 樱杏（莓红 · 偏活泼） -->
+    <style name="ThemeOverlay.Kebiao.Skin4" parent="">
+        <item name="colorPrimary">#9C3D5B</item>
+        <item name="colorPrimaryVariant">#702C41</item>
+        <item name="kb_brand">#9C3D5B</item>
+        <item name="kb_brand_dark">#702C41</item>
+        <item name="kb_brand_soft">#F8EAEE</item>
+        <item name="kb_brand_soft_2">#EFCFD9</item>
+        <item name="kb_header_start">#592032</item>
+        <item name="kb_header_mid">#7A2F47</item>
+        <item name="kb_header_end">#9C3D5B</item>
+        <item name="kb_hero_start">#592032</item>
+        <item name="kb_hero_mid">#7A2F47</item>
+        <item name="kb_hero_end">#AC5C75</item>
+        <item name="kb_today_bg">#F1F7EF</item>
+        <item name="kb_today_line">#76AD61</item>
+        <item name="kb_today_text">#426136</item>
+        <item name="kb_accent_cyan">#CD7C71</item>
+        <item name="kb_accent_pink">#E6BCDA</item>
+    </style>
+
+    <!-- 5 · 墨玉（青瓷 · 深色底最稳） -->
+    <style name="ThemeOverlay.Kebiao.Skin5" parent="">
+        <item name="colorPrimary">#1F6D68</item>
+        <item name="colorPrimaryVariant">#164F4B</item>
+        <item name="kb_brand">#1F6D68</item>
+        <item name="kb_brand_dark">#164F4B</item>
+        <item name="kb_brand_soft">#E8FAF8</item>
+        <item name="kb_brand_soft_2">#CBF4F1</item>
+        <item name="kb_header_start">#103F3B</item>
+        <item name="kb_header_mid">#175652</item>
+        <item name="kb_header_end">#1F6D68</item>
+        <item name="kb_hero_start">#103F3B</item>
+        <item name="kb_hero_mid">#175652</item>
+        <item name="kb_hero_end">#438580</item>
+        <item name="kb_today_bg">#F9EFEA</item>
+        <item name="kb_today_line">#C55D2F</item>
+        <item name="kb_today_text">#6F341B</item>
+        <item name="kb_accent_cyan">#71ABCD</item>
+        <item name="kb_accent_pink">#BCE6D3</item>
+    </style>
+
+    <!-- 6 · 藏蓝（海军蓝 · 最正式） -->
+    <style name="ThemeOverlay.Kebiao.Skin6" parent="">
+        <item name="colorPrimary">#205188</item>
+        <item name="colorPrimaryVariant">#173A62</item>
+        <item name="kb_brand">#205188</item>
+        <item name="kb_brand_dark">#173A62</item>
+        <item name="kb_brand_soft">#E8F0FA</item>
+        <item name="kb_brand_soft_2">#CADEF4</item>
+        <item name="kb_header_start">#102D4E</item>
+        <item name="kb_header_mid">#183F6B</item>
+        <item name="kb_header_end">#205188</item>
+        <item name="kb_hero_start">#102D4E</item>
+        <item name="kb_hero_mid">#183F6B</item>
+        <item name="kb_hero_end">#446D9B</item>
+        <item name="kb_today_bg">#F9F3EA</item>
+        <item name="kb_today_line">#C5882A</item>
+        <item name="kb_today_text">#6F4C18</item>
+        <item name="kb_accent_cyan">#7174CD</item>
+        <item name="kb_accent_pink">#BCE1E6</item>
+    </style>
+
+    <!-- 7 · 橄榄（黄绿 · 不刺眼） -->
+    <style name="ThemeOverlay.Kebiao.Skin7" parent="">
+        <item name="colorPrimary">#647932</item>
+        <item name="colorPrimaryVariant">#485724</item>
+        <item name="kb_brand">#647932</item>
+        <item name="kb_brand_dark">#485724</item>
+        <item name="kb_brand_soft">#F4F7EA</item>
+        <item name="kb_brand_soft_2">#E5EFD0</item>
+        <item name="kb_header_start">#38451B</item>
+        <item name="kb_header_mid">#4E5F26</item>
+        <item name="kb_header_end">#647932</item>
+        <item name="kb_hero_start">#38451B</item>
+        <item name="kb_hero_mid">#4E5F26</item>
+        <item name="kb_hero_end">#7D8F52</item>
+        <item name="kb_today_bg">#F4EFF2</item>
+        <item name="kb_today_line">#8E5D7A</item>
+        <item name="kb_today_text">#4F3444</item>
+        <item name="kb_accent_cyan">#8ACD71</item>
+        <item name="kb_accent_pink">#E6E2BC</item>
+    </style>
+
+    <!-- 8 · 咖啡（深棕 · 暖而不腻） -->
+    <style name="ThemeOverlay.Kebiao.Skin8" parent="">
+        <item name="colorPrimary">#785133</item>
+        <item name="colorPrimaryVariant">#563A25</item>
+        <item name="kb_brand">#785133</item>
+        <item name="kb_brand_dark">#563A25</item>
+        <item name="kb_brand_soft">#F7F0EB</item>
+        <item name="kb_brand_soft_2">#EEDDD0</item>
+        <item name="kb_header_start">#442D1C</item>
+        <item name="kb_header_mid">#5E3F27</item>
+        <item name="kb_header_end">#785133</item>
+        <item name="kb_hero_start">#442D1C</item>
+        <item name="kb_hero_mid">#5E3F27</item>
+        <item name="kb_hero_end">#8D6D54</item>
+        <item name="kb_today_bg">#F1F3F2</item>
+        <item name="kb_today_line">#768B7A</item>
+        <item name="kb_today_text">#424E44</item>
+        <item name="kb_accent_cyan">#CDC171</item>
+        <item name="kb_accent_pink">#E6BDBC</item>
+    </style>
+
+    <!-- 9 · 石墨（中性灰 · 唯一无色相） -->
+    <style name="ThemeOverlay.Kebiao.Skin9" parent="">
+        <item name="colorPrimary">#4A5259</item>
+        <item name="colorPrimaryVariant">#353B40</item>
+        <item name="kb_brand">#4A5259</item>
+        <item name="kb_brand_dark">#353B40</item>
+        <item name="kb_brand_soft">#F0F1F2</item>
+        <item name="kb_brand_soft_2">#DCDFE2</item>
+        <item name="kb_header_start">#292E32</item>
+        <item name="kb_header_mid">#3A4045</item>
+        <item name="kb_header_end">#4A5259</item>
+        <item name="kb_hero_start">#292E32</item>
+        <item name="kb_hero_mid">#3A4045</item>
+        <item name="kb_hero_end">#676D74</item>
+        <item name="kb_today_bg">#FAF3E9</item>
+        <item name="kb_today_line">#CE8622</item>
+        <item name="kb_today_text">#734B13</item>
+        <item name="kb_accent_cyan">#7177CD</item>
+        <item name="kb_accent_pink">#BCE2E6</item>
+    </style>
+
+    <!-- 10 · 朱砂（正红 · 最提神） -->
+    <style name="ThemeOverlay.Kebiao.Skin10" parent="">
+        <item name="colorPrimary">#B23324</item>
+        <item name="colorPrimaryVariant">#80241A</item>
+        <item name="kb_brand">#B23324</item>
+        <item name="kb_brand_dark">#80241A</item>
+        <item name="kb_brand_soft">#FAEAE8</item>
+        <item name="kb_brand_soft_2">#F4CECA</item>
+        <item name="kb_header_start">#661A12</item>
+        <item name="kb_header_mid">#8C271B</item>
+        <item name="kb_header_end">#B23324</item>
+        <item name="kb_hero_start">#661A12</item>
+        <item name="kb_hero_mid">#8C271B</item>
+        <item name="kb_hero_end">#BE5347</item>
+        <item name="kb_today_bg">#F1F6F2</item>
+        <item name="kb_today_line">#76A57A</item>
+        <item name="kb_today_text">#425C44</item>
+        <item name="kb_accent_cyan">#CDA271</item>
+        <item name="kb_accent_pink">#E6BCC9</item>
+    </style>
+
+    <!-- 11 · 竹青（竹绿 · 最清爽） -->
+    <style name="ThemeOverlay.Kebiao.Skin11" parent="">
+        <item name="colorPrimary">#33825D</item>
+        <item name="colorPrimaryVariant">#245E43</item>
+        <item name="kb_brand">#33825D</item>
+        <item name="kb_brand_dark">#245E43</item>
+        <item name="kb_brand_soft">#EAF8F1</item>
+        <item name="kb_brand_soft_2">#CFEFE0</item>
+        <item name="kb_header_start">#1B4A34</item>
+        <item name="kb_header_mid">#276649</item>
+        <item name="kb_header_end">#33825D</item>
+        <item name="kb_hero_start">#1B4A34</item>
+        <item name="kb_hero_mid">#276649</item>
+        <item name="kb_hero_end">#539677</item>
+        <item name="kb_today_bg">#F9EFED</item>
+        <item name="kb_today_line">#C55D4F</item>
+        <item name="kb_today_text">#6F342C</item>
+        <item name="kb_accent_cyan">#71CDCA</item>
+        <item name="kb_accent_pink">#BCE6C2</item>
+    </style>
+
+    <!-- 12 · 芥黄（土黄 · 少见但耐看） -->
+    <style name="ThemeOverlay.Kebiao.Skin12" parent="">
+        <item name="colorPrimary">#706E23</item>
+        <item name="colorPrimaryVariant">#514F1A</item>
+        <item name="kb_brand">#706E23</item>
+        <item name="kb_brand_dark">#514F1A</item>
+        <item name="kb_brand_soft">#F9F8E9</item>
+        <item name="kb_brand_soft_2">#F2F1CC</item>
+        <item name="kb_header_start">#403F13</item>
+        <item name="kb_header_mid">#58561B</item>
+        <item name="kb_header_end">#706E23</item>
+        <item name="kb_hero_start">#403F13</item>
+        <item name="kb_hero_mid">#58561B</item>
+        <item name="kb_hero_end">#878547</item>
+        <item name="kb_today_bg">#F1EFF2</item>
+        <item name="kb_today_line">#76607A</item>
+        <item name="kb_today_text">#423644</item>
+        <item name="kb_accent_cyan">#A8CD71</item>
+        <item name="kb_accent_pink">#E6D4BC</item>
+    </style>
+
+    <!-- 13 · 靛青（蓝绿 · 冷而不冰） -->
+    <style name="ThemeOverlay.Kebiao.Skin13" parent="">
+        <item name="colorPrimary">#227287</item>
+        <item name="colorPrimaryVariant">#185261</item>
+        <item name="kb_brand">#227287</item>
+        <item name="kb_brand_dark">#185261</item>
+        <item name="kb_brand_soft">#E8F6FA</item>
+        <item name="kb_brand_soft_2">#CAECF4</item>
+        <item name="kb_header_start">#11414D</item>
+        <item name="kb_header_mid">#195A6A</item>
+        <item name="kb_header_end">#227287</item>
+        <item name="kb_hero_start">#11414D</item>
+        <item name="kb_hero_mid">#195A6A</item>
+        <item name="kb_hero_end">#45899A</item>
+        <item name="kb_today_bg">#F9F0EA</item>
+        <item name="kb_today_line">#C56D2A</item>
+        <item name="kb_today_text">#6F3D18</item>
+        <item name="kb_accent_cyan">#7193CD</item>
+        <item name="kb_accent_pink">#BCE6DE</item>
+    </style>
+
+    <!-- 14 · 赭石（黄褐 · 像旧书页） -->
+    <style name="ThemeOverlay.Kebiao.Skin14" parent="">
+        <item name="colorPrimary">#8C622C</item>
+        <item name="colorPrimaryVariant">#644720</item>
+        <item name="kb_brand">#8C622C</item>
+        <item name="kb_brand_dark">#644720</item>
+        <item name="kb_brand_soft">#F9F2E9</item>
+        <item name="kb_brand_soft_2">#F2E2CC</item>
+        <item name="kb_header_start">#503717</item>
+        <item name="kb_header_mid">#6E4D22</item>
+        <item name="kb_header_end">#8C622C</item>
+        <item name="kb_hero_start">#503717</item>
+        <item name="kb_hero_mid">#6E4D22</item>
+        <item name="kb_hero_end">#9E7B4E</item>
+        <item name="kb_today_bg">#F1F2F2</item>
+        <item name="kb_today_line">#76807A</item>
+        <item name="kb_today_text">#424844</item>
+        <item name="kb_accent_cyan">#CDCD71</item>
+        <item name="kb_accent_pink">#E6C3BC</item>
+    </style>
+
+    <!-- 15 · 雾松（灰绿 · 低饱和） -->
+    <style name="ThemeOverlay.Kebiao.Skin15" parent="">
+        <item name="colorPrimary">#496E62</item>
+        <item name="colorPrimaryVariant">#354F47</item>
+        <item name="kb_brand">#496E62</item>
+        <item name="kb_brand_dark">#354F47</item>
+        <item name="kb_brand_soft">#EEF4F2</item>
+        <item name="kb_brand_soft_2">#D8E6E2</item>
+        <item name="kb_header_start">#293E37</item>
+        <item name="kb_header_mid">#39564C</item>
+        <item name="kb_header_end">#496E62</item>
+        <item name="kb_hero_start">#293E37</item>
+        <item name="kb_hero_mid">#39564C</item>
+        <item name="kb_hero_end">#66857B</item>
+        <item name="kb_today_bg">#F9EFEC</item>
+        <item name="kb_today_line">#C55D45</item>
+        <item name="kb_today_text">#6F3426</item>
+        <item name="kb_accent_cyan">#71C4CD</item>
+        <item name="kb_accent_pink">#BCE6C7</item>
+    </style>
+
+    <!-- 16 · 夜蓝（近黑蓝 · 最沉） -->
+    <style name="ThemeOverlay.Kebiao.Skin16" parent="">
+        <item name="colorPrimary">#1B315D</item>
+        <item name="colorPrimaryVariant">#132343</item>
+        <item name="kb_brand">#1B315D</item>
+        <item name="kb_brand_dark">#132343</item>
+        <item name="kb_brand_soft">#E8EEF9</item>
+        <item name="kb_brand_soft_2">#CBD8F3</item>
+        <item name="kb_header_start">#0E1B35</item>
+        <item name="kb_header_mid">#152649</item>
+        <item name="kb_header_end">#1B315D</item>
+        <item name="kb_hero_start">#0E1B35</item>
+        <item name="kb_hero_mid">#152649</item>
+        <item name="kb_hero_end">#3F5277</item>
+        <item name="kb_today_bg">#F9F4EA</item>
+        <item name="kb_today_line">#C5932A</item>
+        <item name="kb_today_text">#6F5218</item>
+        <item name="kb_accent_cyan">#7A71CD</item>
+        <item name="kb_accent_pink">#BCDBE6</item>
+    </style>
+
+    <!-- 17 · 暖砂（沙棕 · 柔和） -->
+    <style name="ThemeOverlay.Kebiao.Skin17" parent="">
+        <item name="colorPrimary">#896F43</item>
+        <item name="colorPrimaryVariant">#625030</item>
+        <item name="kb_brand">#896F43</item>
+        <item name="kb_brand_dark">#625030</item>
+        <item name="kb_brand_soft">#F6F2EC</item>
+        <item name="kb_brand_soft_2">#ECE2D3</item>
+        <item name="kb_header_start">#4E3F25</item>
+        <item name="kb_header_mid">#6B5734</item>
+        <item name="kb_header_end">#896F43</item>
+        <item name="kb_hero_start">#4E3F25</item>
+        <item name="kb_hero_mid">#6B5734</item>
+        <item name="kb_hero_end">#9C8661</item>
+        <item name="kb_today_bg">#F1F2F2</item>
+        <item name="kb_today_line">#767B7A</item>
+        <item name="kb_today_text">#424544</item>
+        <item name="kb_accent_cyan">#C7CD71</item>
+        <item name="kb_accent_pink">#E6C6BC</item>
+    </style>
+
+    <!-- ============ 100+：自定义网格 36 色相 x 3 深浅 ============ -->
+
+    <!-- 100 · 色相 0° · 标准 · 色相 0° -->
+    <style name="ThemeOverlay.Kebiao.Skin100" parent="">
+        <item name="colorPrimary">#CA4848</item>
+        <item name="colorPrimaryVariant">#992C2C</item>
+        <item name="kb_brand">#CA4848</item>
+        <item name="kb_brand_dark">#992C2C</item>
+        <item name="kb_brand_soft">#F9E8E8</item>
+        <item name="kb_brand_soft_2">#F3CBCB</item>
+        <item name="kb_header_start">#792020</item>
+        <item name="kb_header_mid">#A62F2F</item>
+        <item name="kb_header_end">#CA4848</item>
+        <item name="kb_hero_start">#792020</item>
+        <item name="kb_hero_mid">#A62F2F</item>
+        <item name="kb_hero_end">#D26565</item>
+        <item name="kb_today_bg">#F1F7F2</item>
+        <item name="kb_today_line">#76AD7A</item>
+        <item name="kb_today_text">#426144</item>
+        <item name="kb_accent_cyan">#CD9971</item>
+        <item name="kb_accent_pink">#E6BCCD</item>
+    </style>
+
+    <!-- 101 · 色相 0° · 深 · 色相 0° -->
+    <style name="ThemeOverlay.Kebiao.Skin101" parent="">
+        <item name="colorPrimary">#AE2E2E</item>
+        <item name="colorPrimaryVariant">#7D2121</item>
+        <item name="kb_brand">#AE2E2E</item>
+        <item name="kb_brand_dark">#7D2121</item>
+        <item name="kb_brand_soft">#FAE8E8</item>
+        <item name="kb_brand_soft_2">#F4CACA</item>
+        <item name="kb_header_start">#641818</item>
+        <item name="kb_header_mid">#892323</item>
+        <item name="kb_header_end">#AE2E2E</item>
+        <item name="kb_hero_start">#641818</item>
+        <item name="kb_hero_mid">#892323</item>
+        <item name="kb_hero_end">#BB5050</item>
+        <item name="kb_today_bg">#F1F7F2</item>
+        <item name="kb_today_line">#76AD7A</item>
+        <item name="kb_today_text">#426144</item>
+        <item name="kb_accent_cyan">#CD9971</item>
+        <item name="kb_accent_pink">#E6BCCD</item>
+    </style>
+
+    <!-- 102 · 色相 0° · 柔和 · 色相 0° -->
+    <style name="ThemeOverlay.Kebiao.Skin102" parent="">
+        <item name="colorPrimary">#B55B5B</item>
+        <item name="colorPrimaryVariant">#873D3D</item>
+        <item name="kb_brand">#B55B5B</item>
+        <item name="kb_brand_dark">#873D3D</item>
+        <item name="kb_brand_soft">#F7EBEB</item>
+        <item name="kb_brand_soft_2">#EDD1D1</item>
+        <item name="kb_header_start">#6B2E2E</item>
+        <item name="kb_header_mid">#934141</item>
+        <item name="kb_header_end">#B55B5B</item>
+        <item name="kb_hero_start">#6B2E2E</item>
+        <item name="kb_hero_mid">#934141</item>
+        <item name="kb_hero_end">#C17575</item>
+        <item name="kb_today_bg">#F1F7F2</item>
+        <item name="kb_today_line">#76AD7A</item>
+        <item name="kb_today_text">#426144</item>
+        <item name="kb_accent_cyan">#CD9971</item>
+        <item name="kb_accent_pink">#E6BCCD</item>
+    </style>
+
+    <!-- 103 · 色相 10° · 标准 · 色相 10° -->
+    <style name="ThemeOverlay.Kebiao.Skin103" parent="">
+        <item name="colorPrimary">#C35039</item>
+        <item name="colorPrimaryVariant">#8C3929</item>
+        <item name="kb_brand">#C35039</item>
+        <item name="kb_brand_dark">#8C3929</item>
+        <item name="kb_brand_soft">#F9EBE8</item>
+        <item name="kb_brand_soft_2">#F3D2CB</item>
+        <item name="kb_header_start">#702B1D</item>
+        <item name="kb_header_mid">#993D2B</item>
+        <item name="kb_header_end">#C35039</item>
+        <item name="kb_hero_start">#702B1D</item>
+        <item name="kb_hero_mid">#993D2B</item>
+        <item name="kb_hero_end">#CD6C58</item>
+        <item name="kb_today_bg">#F1F5F2</item>
+        <item name="kb_today_line">#76A07A</item>
+        <item name="kb_today_text">#425A44</item>
+        <item name="kb_accent_cyan">#CDA871</item>
+        <item name="kb_accent_pink">#E6BCC6</item>
+    </style>
+
+    <!-- 104 · 色相 10° · 深 · 色相 10° -->
+    <style name="ThemeOverlay.Kebiao.Skin104" parent="">
+        <item name="colorPrimary">#A03E2B</item>
+        <item name="colorPrimaryVariant">#732D1F</item>
+        <item name="kb_brand">#A03E2B</item>
+        <item name="kb_brand_dark">#732D1F</item>
+        <item name="kb_brand_soft">#FAEBE8</item>
+        <item name="kb_brand_soft_2">#F4D1CA</item>
+        <item name="kb_header_start">#5C2216</item>
+        <item name="kb_header_mid">#7E3020</item>
+        <item name="kb_header_end">#A03E2B</item>
+        <item name="kb_hero_start">#5C2216</item>
+        <item name="kb_hero_mid">#7E3020</item>
+        <item name="kb_hero_end">#AF5D4D</item>
+        <item name="kb_today_bg">#F1F5F2</item>
+        <item name="kb_today_line">#76A07A</item>
+        <item name="kb_today_text">#425A44</item>
+        <item name="kb_accent_cyan">#CDA871</item>
+        <item name="kb_accent_pink">#E6BCC6</item>
+    </style>
+
+    <!-- 105 · 色相 10° · 柔和 · 色相 10° -->
+    <style name="ThemeOverlay.Kebiao.Skin105" parent="">
+        <item name="colorPrimary">#B05F4F</item>
+        <item name="colorPrimaryVariant">#7F4539</item>
+        <item name="kb_brand">#B05F4F</item>
+        <item name="kb_brand_dark">#7F4539</item>
+        <item name="kb_brand_soft">#F7EDEB</item>
+        <item name="kb_brand_soft_2">#EDD6D1</item>
+        <item name="kb_header_start">#64342B</item>
+        <item name="kb_header_mid">#8A4A3D</item>
+        <item name="kb_header_end">#B05F4F</item>
+        <item name="kb_hero_start">#64342B</item>
+        <item name="kb_hero_mid">#8A4A3D</item>
+        <item name="kb_hero_end">#BD796B</item>
+        <item name="kb_today_bg">#F1F5F2</item>
+        <item name="kb_today_line">#76A07A</item>
+        <item name="kb_today_text">#425A44</item>
+        <item name="kb_accent_cyan">#CDA871</item>
+        <item name="kb_accent_pink">#E6BCC6</item>
+    </style>
+
+    <!-- 106 · 色相 20° · 标准 · 色相 20° -->
+    <style name="ThemeOverlay.Kebiao.Skin106" parent="">
+        <item name="colorPrimary">#B25E34</item>
+        <item name="colorPrimaryVariant">#804325</item>
+        <item name="kb_brand">#B25E34</item>
+        <item name="kb_brand_dark">#804325</item>
+        <item name="kb_brand_soft">#F9EEE8</item>
+        <item name="kb_brand_soft_2">#F3D8CB</item>
+        <item name="kb_header_start">#66341B</item>
+        <item name="kb_header_mid">#8B4927</item>
+        <item name="kb_header_end">#B25E34</item>
+        <item name="kb_hero_start">#66341B</item>
+        <item name="kb_hero_mid">#8B4927</item>
+        <item name="kb_hero_end">#BE7754</item>
+        <item name="kb_today_bg">#F1F4F2</item>
+        <item name="kb_today_line">#76937A</item>
+        <item name="kb_today_text">#425244</item>
+        <item name="kb_accent_cyan">#CDB871</item>
+        <item name="kb_accent_pink">#E6BCBF</item>
+    </style>
+
+    <!-- 107 · 色相 20° · 深 · 色相 20° -->
+    <style name="ThemeOverlay.Kebiao.Skin107" parent="">
+        <item name="colorPrimary">#924A27</item>
+        <item name="colorPrimaryVariant">#69361C</item>
+        <item name="kb_brand">#924A27</item>
+        <item name="kb_brand_dark">#69361C</item>
+        <item name="kb_brand_soft">#FAEEE8</item>
+        <item name="kb_brand_soft_2">#F4D8CA</item>
+        <item name="kb_header_start">#532914</item>
+        <item name="kb_header_mid">#723A1D</item>
+        <item name="kb_header_end">#924A27</item>
+        <item name="kb_hero_start">#532914</item>
+        <item name="kb_hero_mid">#723A1D</item>
+        <item name="kb_hero_end">#A36749</item>
+        <item name="kb_today_bg">#F1F4F2</item>
+        <item name="kb_today_line">#76937A</item>
+        <item name="kb_today_text">#425244</item>
+        <item name="kb_accent_cyan">#CDB871</item>
+        <item name="kb_accent_pink">#E6BCBF</item>
+    </style>
+
+    <!-- 108 · 色相 20° · 柔和 · 色相 20° -->
+    <style name="ThemeOverlay.Kebiao.Skin108" parent="">
+        <item name="colorPrimary">#A36749</item>
+        <item name="colorPrimaryVariant">#764A35</item>
+        <item name="kb_brand">#A36749</item>
+        <item name="kb_brand_dark">#764A35</item>
+        <item name="kb_brand_soft">#F7EFEB</item>
+        <item name="kb_brand_soft_2">#EDDAD1</item>
+        <item name="kb_header_start">#5D3928</item>
+        <item name="kb_header_mid">#805039</item>
+        <item name="kb_header_end">#A36749</item>
+        <item name="kb_hero_start">#5D3928</item>
+        <item name="kb_hero_mid">#805039</item>
+        <item name="kb_hero_end">#B28066</item>
+        <item name="kb_today_bg">#F1F4F2</item>
+        <item name="kb_today_line">#76937A</item>
+        <item name="kb_today_text">#425244</item>
+        <item name="kb_accent_cyan">#CDB871</item>
+        <item name="kb_accent_pink">#E6BCBF</item>
+    </style>
+
+    <!-- 109 · 色相 30° · 标准 · 色相 30° -->
+    <style name="ThemeOverlay.Kebiao.Skin109" parent="">
+        <item name="colorPrimary">#A1682F</item>
+        <item name="colorPrimaryVariant">#744B22</item>
+        <item name="kb_brand">#A1682F</item>
+        <item name="kb_brand_dark">#744B22</item>
+        <item name="kb_brand_soft">#F9F1E8</item>
+        <item name="kb_brand_soft_2">#F3DFCB</item>
+        <item name="kb_header_start">#5C3A18</item>
+        <item name="kb_header_mid">#7E5123</item>
+        <item name="kb_header_end">#A1682F</item>
+        <item name="kb_hero_start">#5C3A18</item>
+        <item name="kb_hero_mid">#7E5123</item>
+        <item name="kb_hero_end">#B08050</item>
+        <item name="kb_today_bg">#F1F3F2</item>
+        <item name="kb_today_line">#76857A</item>
+        <item name="kb_today_text">#424B44</item>
+        <item name="kb_accent_cyan">#CDC771</item>
+        <item name="kb_accent_pink">#E6C0BC</item>
+    </style>
+
+    <!-- 110 · 色相 30° · 深 · 色相 30° -->
+    <style name="ThemeOverlay.Kebiao.Skin110" parent="">
+        <item name="colorPrimary">#835323</item>
+        <item name="colorPrimaryVariant">#5E3C19</item>
+        <item name="kb_brand">#835323</item>
+        <item name="kb_brand_dark">#5E3C19</item>
+        <item name="kb_brand_soft">#FAF1E8</item>
+        <item name="kb_brand_soft_2">#F4DFCA</item>
+        <item name="kb_header_start">#4B2F12</item>
+        <item name="kb_header_mid">#67411A</item>
+        <item name="kb_header_end">#835323</item>
+        <item name="kb_hero_start">#4B2F12</item>
+        <item name="kb_hero_mid">#67411A</item>
+        <item name="kb_hero_end">#976F46</item>
+        <item name="kb_today_bg">#F1F3F2</item>
+        <item name="kb_today_line">#76857A</item>
+        <item name="kb_today_text">#424B44</item>
+        <item name="kb_accent_cyan">#CDC771</item>
+        <item name="kb_accent_pink">#E6C0BC</item>
+    </style>
+
+    <!-- 111 · 色相 30° · 柔和 · 色相 30° -->
+    <style name="ThemeOverlay.Kebiao.Skin111" parent="">
+        <item name="colorPrimary">#976E44</item>
+        <item name="colorPrimaryVariant">#6D4F31</item>
+        <item name="kb_brand">#976E44</item>
+        <item name="kb_brand_dark">#6D4F31</item>
+        <item name="kb_brand_soft">#F7F1EB</item>
+        <item name="kb_brand_soft_2">#EDDFD1</item>
+        <item name="kb_header_start">#563D25</item>
+        <item name="kb_header_mid">#775534</item>
+        <item name="kb_header_end">#976E44</item>
+        <item name="kb_hero_start">#563D25</item>
+        <item name="kb_hero_mid">#775534</item>
+        <item name="kb_hero_end">#A88562</item>
+        <item name="kb_today_bg">#F1F3F2</item>
+        <item name="kb_today_line">#76857A</item>
+        <item name="kb_today_text">#424B44</item>
+        <item name="kb_accent_cyan">#CDC771</item>
+        <item name="kb_accent_pink">#E6C0BC</item>
+    </style>
+
+    <!-- 112 · 色相 40° · 标准 · 色相 40° -->
+    <style name="ThemeOverlay.Kebiao.Skin112" parent="">
+        <item name="colorPrimary">#916F2A</item>
+        <item name="colorPrimaryVariant">#69501E</item>
+        <item name="kb_brand">#916F2A</item>
+        <item name="kb_brand_dark">#69501E</item>
+        <item name="kb_brand_soft">#F9F4E8</item>
+        <item name="kb_brand_soft_2">#F3E6CB</item>
+        <item name="kb_header_start">#533F16</item>
+        <item name="kb_header_mid">#725720</item>
+        <item name="kb_header_end">#916F2A</item>
+        <item name="kb_hero_start">#533F16</item>
+        <item name="kb_hero_mid">#725720</item>
+        <item name="kb_hero_end">#A3864C</item>
+        <item name="kb_today_bg">#F1F2F2</item>
+        <item name="kb_today_line">#76787A</item>
+        <item name="kb_today_text">#424344</item>
+        <item name="kb_accent_cyan">#C4CD71</item>
+        <item name="kb_accent_pink">#E6C7BC</item>
+    </style>
+
+    <!-- 113 · 色相 40° · 深 · 色相 40° -->
+    <style name="ThemeOverlay.Kebiao.Skin113" parent="">
+        <item name="colorPrimary">#76591F</item>
+        <item name="colorPrimaryVariant">#554017</item>
+        <item name="kb_brand">#76591F</item>
+        <item name="kb_brand_dark">#554017</item>
+        <item name="kb_brand_soft">#FAF4E8</item>
+        <item name="kb_brand_soft_2">#F4E6CA</item>
+        <item name="kb_header_start">#443210</item>
+        <item name="kb_header_mid">#5D4618</item>
+        <item name="kb_header_end">#76591F</item>
+        <item name="kb_hero_start">#443210</item>
+        <item name="kb_hero_mid">#5D4618</item>
+        <item name="kb_hero_end">#8C7443</item>
+        <item name="kb_today_bg">#F1F2F2</item>
+        <item name="kb_today_line">#76787A</item>
+        <item name="kb_today_text">#424344</item>
+        <item name="kb_accent_cyan">#C4CD71</item>
+        <item name="kb_accent_pink">#E6C7BC</item>
+    </style>
+
+    <!-- 114 · 色相 40° · 柔和 · 色相 40° -->
+    <style name="ThemeOverlay.Kebiao.Skin114" parent="">
+        <item name="colorPrimary">#8C723F</item>
+        <item name="colorPrimaryVariant">#65522D</item>
+        <item name="kb_brand">#8C723F</item>
+        <item name="kb_brand_dark">#65522D</item>
+        <item name="kb_brand_soft">#F7F3EB</item>
+        <item name="kb_brand_soft_2">#EDE4D1</item>
+        <item name="kb_header_start">#504122</item>
+        <item name="kb_header_mid">#6E5931</item>
+        <item name="kb_header_end">#8C723F</item>
+        <item name="kb_hero_start">#504122</item>
+        <item name="kb_hero_mid">#6E5931</item>
+        <item name="kb_hero_end">#9F895E</item>
+        <item name="kb_today_bg">#F1F2F2</item>
+        <item name="kb_today_line">#76787A</item>
+        <item name="kb_today_text">#424344</item>
+        <item name="kb_accent_cyan">#C4CD71</item>
+        <item name="kb_accent_pink">#E6C7BC</item>
+    </style>
+
+    <!-- 115 · 色相 50° · 标准 · 色相 50° -->
+    <style name="ThemeOverlay.Kebiao.Skin115" parent="">
+        <item name="colorPrimary">#847426</item>
+        <item name="colorPrimaryVariant">#5F541C</item>
+        <item name="kb_brand">#847426</item>
+        <item name="kb_brand_dark">#5F541C</item>
+        <item name="kb_brand_soft">#F9F7E8</item>
+        <item name="kb_brand_soft_2">#F3EDCB</item>
+        <item name="kb_header_start">#4B4214</item>
+        <item name="kb_header_mid">#685B1D</item>
+        <item name="kb_header_end">#847426</item>
+        <item name="kb_hero_start">#4B4214</item>
+        <item name="kb_hero_mid">#685B1D</item>
+        <item name="kb_hero_end">#988A49</item>
+        <item name="kb_today_bg">#F1F0F2</item>
+        <item name="kb_today_line">#766B7A</item>
+        <item name="kb_today_text">#423C44</item>
+        <item name="kb_accent_cyan">#B5CD71</item>
+        <item name="kb_accent_pink">#E6CEBC</item>
+    </style>
+
+    <!-- 116 · 色相 50° · 深 · 色相 50° -->
+    <style name="ThemeOverlay.Kebiao.Skin116" parent="">
+        <item name="colorPrimary">#6B5E1C</item>
+        <item name="colorPrimaryVariant">#4D4314</item>
+        <item name="kb_brand">#6B5E1C</item>
+        <item name="kb_brand_dark">#4D4314</item>
+        <item name="kb_brand_soft">#FAF7E8</item>
+        <item name="kb_brand_soft_2">#F4EDCA</item>
+        <item name="kb_header_start">#3D350F</item>
+        <item name="kb_header_mid">#544A16</item>
+        <item name="kb_header_end">#6B5E1C</item>
+        <item name="kb_hero_start">#3D350F</item>
+        <item name="kb_hero_mid">#544A16</item>
+        <item name="kb_hero_end">#837841</item>
+        <item name="kb_today_bg">#F1F0F2</item>
+        <item name="kb_today_line">#766B7A</item>
+        <item name="kb_today_text">#423C44</item>
+        <item name="kb_accent_cyan">#B5CD71</item>
+        <item name="kb_accent_pink">#E6CEBC</item>
+    </style>
+
+    <!-- 117 · 色相 50° · 柔和 · 色相 50° -->
+    <style name="ThemeOverlay.Kebiao.Skin117" parent="">
+        <item name="colorPrimary">#82763A</item>
+        <item name="colorPrimaryVariant">#5E552A</item>
+        <item name="kb_brand">#82763A</item>
+        <item name="kb_brand_dark">#5E552A</item>
+        <item name="kb_brand_soft">#F7F5EB</item>
+        <item name="kb_brand_soft_2">#EDE8D1</item>
+        <item name="kb_header_start">#4A4320</item>
+        <item name="kb_header_mid">#665D2D</item>
+        <item name="kb_header_end">#82763A</item>
+        <item name="kb_hero_start">#4A4320</item>
+        <item name="kb_hero_mid">#665D2D</item>
+        <item name="kb_hero_end">#968C5A</item>
+        <item name="kb_today_bg">#F1F0F2</item>
+        <item name="kb_today_line">#766B7A</item>
+        <item name="kb_today_text">#423C44</item>
+        <item name="kb_accent_cyan">#B5CD71</item>
+        <item name="kb_accent_pink">#E6CEBC</item>
+    </style>
+
+    <!-- 118 · 色相 60° · 标准 · 色相 60° -->
+    <style name="ThemeOverlay.Kebiao.Skin118" parent="">
+        <item name="colorPrimary">#787823</item>
+        <item name="colorPrimaryVariant">#565619</item>
+        <item name="kb_brand">#787823</item>
+        <item name="kb_brand_dark">#565619</item>
+        <item name="kb_brand_soft">#F9F9E8</item>
+        <item name="kb_brand_soft_2">#F3F3CB</item>
+        <item name="kb_header_start">#454512</item>
+        <item name="kb_header_mid">#5E5E1B</item>
+        <item name="kb_header_end">#787823</item>
+        <item name="kb_hero_start">#454512</item>
+        <item name="kb_hero_mid">#5E5E1B</item>
+        <item name="kb_hero_end">#8E8E46</item>
+        <item name="kb_today_bg">#F1EFF2</item>
+        <item name="kb_today_line">#765D7A</item>
+        <item name="kb_today_text">#423444</item>
+        <item name="kb_accent_cyan">#A5CD71</item>
+        <item name="kb_accent_pink">#E6D5BC</item>
+    </style>
+
+    <!-- 119 · 色相 60° · 深 · 色相 60° -->
+    <style name="ThemeOverlay.Kebiao.Skin119" parent="">
+        <item name="colorPrimary">#61611A</item>
+        <item name="colorPrimaryVariant">#464613</item>
+        <item name="kb_brand">#61611A</item>
+        <item name="kb_brand_dark">#464613</item>
+        <item name="kb_brand_soft">#FAFAE8</item>
+        <item name="kb_brand_soft_2">#F4F4CA</item>
+        <item name="kb_header_start">#37370D</item>
+        <item name="kb_header_mid">#4C4C14</item>
+        <item name="kb_header_end">#61611A</item>
+        <item name="kb_hero_start">#37370D</item>
+        <item name="kb_hero_mid">#4C4C14</item>
+        <item name="kb_hero_end">#7A7A3E</item>
+        <item name="kb_today_bg">#F1EFF2</item>
+        <item name="kb_today_line">#765D7A</item>
+        <item name="kb_today_text">#423444</item>
+        <item name="kb_accent_cyan">#A5CD71</item>
+        <item name="kb_accent_pink">#E6D5BC</item>
+    </style>
+
+    <!-- 120 · 色相 60° · 柔和 · 色相 60° -->
+    <style name="ThemeOverlay.Kebiao.Skin120" parent="">
+        <item name="colorPrimary">#797936</item>
+        <item name="colorPrimaryVariant">#575727</item>
+        <item name="kb_brand">#797936</item>
+        <item name="kb_brand_dark">#575727</item>
+        <item name="kb_brand_soft">#F7F7EB</item>
+        <item name="kb_brand_soft_2">#EDEDD1</item>
+        <item name="kb_header_start">#45451D</item>
+        <item name="kb_header_mid">#5F5F2A</item>
+        <item name="kb_header_end">#797936</item>
+        <item name="kb_hero_start">#45451D</item>
+        <item name="kb_hero_mid">#5F5F2A</item>
+        <item name="kb_hero_end">#8F8F57</item>
+        <item name="kb_today_bg">#F1EFF2</item>
+        <item name="kb_today_line">#765D7A</item>
+        <item name="kb_today_text">#423444</item>
+        <item name="kb_accent_cyan">#A5CD71</item>
+        <item name="kb_accent_pink">#E6D5BC</item>
+    </style>
+
+    <!-- 121 · 色相 70° · 标准 · 色相 70° -->
+    <style name="ThemeOverlay.Kebiao.Skin121" parent="">
+        <item name="colorPrimary">#6D7B24</item>
+        <item name="colorPrimaryVariant">#4E591A</item>
+        <item name="kb_brand">#6D7B24</item>
+        <item name="kb_brand_dark">#4E591A</item>
+        <item name="kb_brand_soft">#F7F9E8</item>
+        <item name="kb_brand_soft_2">#EDF3CB</item>
+        <item name="kb_header_start">#3E4613</item>
+        <item name="kb_header_mid">#55611B</item>
+        <item name="kb_header_end">#6D7B24</item>
+        <item name="kb_hero_start">#3E4613</item>
+        <item name="kb_hero_mid">#55611B</item>
+        <item name="kb_hero_end">#849047</item>
+        <item name="kb_today_bg">#F3EFF2</item>
+        <item name="kb_today_line">#835D7A</item>
+        <item name="kb_today_text">#493444</item>
+        <item name="kb_accent_cyan">#96CD71</item>
+        <item name="kb_accent_pink">#E6DCBC</item>
+    </style>
+
+    <!-- 122 · 色相 70° · 深 · 色相 70° -->
+    <style name="ThemeOverlay.Kebiao.Skin122" parent="">
+        <item name="colorPrimary">#57641A</item>
+        <item name="colorPrimaryVariant">#3F4813</item>
+        <item name="kb_brand">#57641A</item>
+        <item name="kb_brand_dark">#3F4813</item>
+        <item name="kb_brand_soft">#F7FAE8</item>
+        <item name="kb_brand_soft_2">#EDF4CA</item>
+        <item name="kb_header_start">#32390E</item>
+        <item name="kb_header_mid">#454E14</item>
+        <item name="kb_header_end">#57641A</item>
+        <item name="kb_hero_start">#32390E</item>
+        <item name="kb_hero_mid">#454E14</item>
+        <item name="kb_hero_end">#727C3F</item>
+        <item name="kb_today_bg">#F3EFF2</item>
+        <item name="kb_today_line">#835D7A</item>
+        <item name="kb_today_text">#493444</item>
+        <item name="kb_accent_cyan">#96CD71</item>
+        <item name="kb_accent_pink">#E6DCBC</item>
+    </style>
+
+    <!-- 123 · 色相 70° · 柔和 · 色相 70° -->
+    <style name="ThemeOverlay.Kebiao.Skin123" parent="">
+        <item name="colorPrimary">#707C38</item>
+        <item name="colorPrimaryVariant">#515928</item>
+        <item name="kb_brand">#707C38</item>
+        <item name="kb_brand_dark">#515928</item>
+        <item name="kb_brand_soft">#F5F7EB</item>
+        <item name="kb_brand_soft_2">#E8EDD1</item>
+        <item name="kb_header_start">#40461E</item>
+        <item name="kb_header_mid">#58612B</item>
+        <item name="kb_header_end">#707C38</item>
+        <item name="kb_hero_start">#40461E</item>
+        <item name="kb_hero_mid">#58612B</item>
+        <item name="kb_hero_end">#879157</item>
+        <item name="kb_today_bg">#F3EFF2</item>
+        <item name="kb_today_line">#835D7A</item>
+        <item name="kb_today_text">#493444</item>
+        <item name="kb_accent_cyan">#96CD71</item>
+        <item name="kb_accent_pink">#E6DCBC</item>
+    </style>
+
+    <!-- 124 · 色相 80° · 标准 · 色相 80° -->
+    <style name="ThemeOverlay.Kebiao.Skin124" parent="">
+        <item name="colorPrimary">#607E25</item>
+        <item name="colorPrimaryVariant">#455B1A</item>
+        <item name="kb_brand">#607E25</item>
+        <item name="kb_brand_dark">#455B1A</item>
+        <item name="kb_brand_soft">#F4F9E8</item>
+        <item name="kb_brand_soft_2">#E6F3CB</item>
+        <item name="kb_header_start">#364813</item>
+        <item name="kb_header_mid">#4B631C</item>
+        <item name="kb_header_end">#607E25</item>
+        <item name="kb_hero_start">#364813</item>
+        <item name="kb_hero_mid">#4B631C</item>
+        <item name="kb_hero_end">#7A9348</item>
+        <item name="kb_today_bg">#F4EFF2</item>
+        <item name="kb_today_line">#905D7A</item>
+        <item name="kb_today_text">#513444</item>
+        <item name="kb_accent_cyan">#87CD71</item>
+        <item name="kb_accent_pink">#E6E3BC</item>
+    </style>
+
+    <!-- 125 · 色相 80° · 深 · 色相 80° -->
+    <style name="ThemeOverlay.Kebiao.Skin125" parent="">
+        <item name="colorPrimary">#4D661B</item>
+        <item name="colorPrimaryVariant">#374914</item>
+        <item name="kb_brand">#4D661B</item>
+        <item name="kb_brand_dark">#374914</item>
+        <item name="kb_brand_soft">#F4FAE8</item>
+        <item name="kb_brand_soft_2">#E6F4CA</item>
+        <item name="kb_header_start">#2C3A0E</item>
+        <item name="kb_header_mid">#3C5015</item>
+        <item name="kb_header_end">#4D661B</item>
+        <item name="kb_hero_start">#2C3A0E</item>
+        <item name="kb_hero_mid">#3C5015</item>
+        <item name="kb_hero_end">#697E40</item>
+        <item name="kb_today_bg">#F4EFF2</item>
+        <item name="kb_today_line">#905D7A</item>
+        <item name="kb_today_text">#513444</item>
+        <item name="kb_accent_cyan">#87CD71</item>
+        <item name="kb_accent_pink">#E6E3BC</item>
+    </style>
+
+    <!-- 126 · 色相 80° · 柔和 · 色相 80° -->
+    <style name="ThemeOverlay.Kebiao.Skin126" parent="">
+        <item name="colorPrimary">#677E39</item>
+        <item name="colorPrimaryVariant">#4A5B29</item>
+        <item name="kb_brand">#677E39</item>
+        <item name="kb_brand_dark">#4A5B29</item>
+        <item name="kb_brand_soft">#F3F7EB</item>
+        <item name="kb_brand_soft_2">#E4EDD1</item>
+        <item name="kb_header_start">#3A481F</item>
+        <item name="kb_header_mid">#50632C</item>
+        <item name="kb_header_end">#677E39</item>
+        <item name="kb_hero_start">#3A481F</item>
+        <item name="kb_hero_mid">#50632C</item>
+        <item name="kb_hero_end">#7F9358</item>
+        <item name="kb_today_bg">#F4EFF2</item>
+        <item name="kb_today_line">#905D7A</item>
+        <item name="kb_today_text">#513444</item>
+        <item name="kb_accent_cyan">#87CD71</item>
+        <item name="kb_accent_pink">#E6E3BC</item>
+    </style>
+
+    <!-- 127 · 色相 90° · 标准 · 色相 90° -->
+    <style name="ThemeOverlay.Kebiao.Skin127" parent="">
+        <item name="colorPrimary">#538125</item>
+        <item name="colorPrimaryVariant">#3C5D1B</item>
+        <item name="kb_brand">#538125</item>
+        <item name="kb_brand_dark">#3C5D1B</item>
+        <item name="kb_brand_soft">#F1F9E8</item>
+        <item name="kb_brand_soft_2">#DFF3CB</item>
+        <item name="kb_header_start">#2E4A13</item>
+        <item name="kb_header_mid">#41651C</item>
+        <item name="kb_header_end">#538125</item>
+        <item name="kb_hero_start">#2E4A13</item>
+        <item name="kb_hero_mid">#41651C</item>
+        <item name="kb_hero_end">#6F9548</item>
+        <item name="kb_today_bg">#F5EFF2</item>
+        <item name="kb_today_line">#9E5D7A</item>
+        <item name="kb_today_text">#583444</item>
+        <item name="kb_accent_cyan">#77CD71</item>
+        <item name="kb_accent_pink">#E2E6BC</item>
+    </style>
+
+    <!-- 128 · 色相 90° · 深 · 色相 90° -->
+    <style name="ThemeOverlay.Kebiao.Skin128" parent="">
+        <item name="colorPrimary">#42681C</item>
+        <item name="colorPrimaryVariant">#2F4B14</item>
+        <item name="kb_brand">#42681C</item>
+        <item name="kb_brand_dark">#2F4B14</item>
+        <item name="kb_brand_soft">#F1FAE8</item>
+        <item name="kb_brand_soft_2">#DFF4CA</item>
+        <item name="kb_header_start">#253C0E</item>
+        <item name="kb_header_mid">#335215</item>
+        <item name="kb_header_end">#42681C</item>
+        <item name="kb_hero_start">#253C0E</item>
+        <item name="kb_hero_mid">#335215</item>
+        <item name="kb_hero_end">#608040</item>
+        <item name="kb_today_bg">#F5EFF2</item>
+        <item name="kb_today_line">#9E5D7A</item>
+        <item name="kb_today_text">#583444</item>
+        <item name="kb_accent_cyan">#77CD71</item>
+        <item name="kb_accent_pink">#E2E6BC</item>
+    </style>
+
+    <!-- 129 · 色相 90° · 柔和 · 色相 90° -->
+    <style name="ThemeOverlay.Kebiao.Skin129" parent="">
+        <item name="colorPrimary">#5D803A</item>
+        <item name="colorPrimaryVariant">#435C29</item>
+        <item name="kb_brand">#5D803A</item>
+        <item name="kb_brand_dark">#435C29</item>
+        <item name="kb_brand_soft">#F1F7EB</item>
+        <item name="kb_brand_soft_2">#DFEDD1</item>
+        <item name="kb_header_start">#34491F</item>
+        <item name="kb_header_mid">#48642C</item>
+        <item name="kb_header_end">#5D803A</item>
+        <item name="kb_hero_start">#34491F</item>
+        <item name="kb_hero_mid">#48642C</item>
+        <item name="kb_hero_end">#779459</item>
+        <item name="kb_today_bg">#F5EFF2</item>
+        <item name="kb_today_line">#9E5D7A</item>
+        <item name="kb_today_text">#583444</item>
+        <item name="kb_accent_cyan">#77CD71</item>
+        <item name="kb_accent_pink">#E2E6BC</item>
+    </style>
+
+    <!-- 130 · 色相 100° · 标准 · 色相 100° -->
+    <style name="ThemeOverlay.Kebiao.Skin130" parent="">
+        <item name="colorPrimary">#458326</item>
+        <item name="colorPrimaryVariant">#325E1B</item>
+        <item name="kb_brand">#458326</item>
+        <item name="kb_brand_dark">#325E1B</item>
+        <item name="kb_brand_soft">#EEF9E8</item>
+        <item name="kb_brand_soft_2">#D8F3CB</item>
+        <item name="kb_header_start">#264B14</item>
+        <item name="kb_header_mid">#36671D</item>
+        <item name="kb_header_end">#458326</item>
+        <item name="kb_hero_start">#264B14</item>
+        <item name="kb_hero_mid">#36671D</item>
+        <item name="kb_hero_end">#639749</item>
+        <item name="kb_today_bg">#F7EFF2</item>
+        <item name="kb_today_line">#AB5D7A</item>
+        <item name="kb_today_text">#603444</item>
+        <item name="kb_accent_cyan">#71CD7A</item>
+        <item name="kb_accent_pink">#DBE6BC</item>
+    </style>
+
+    <!-- 131 · 色相 100° · 深 · 色相 100° -->
+    <style name="ThemeOverlay.Kebiao.Skin131" parent="">
+        <item name="colorPrimary">#366A1C</item>
+        <item name="colorPrimaryVariant">#274C14</item>
+        <item name="kb_brand">#366A1C</item>
+        <item name="kb_brand_dark">#274C14</item>
+        <item name="kb_brand_soft">#EEFAE8</item>
+        <item name="kb_brand_soft_2">#D8F4CA</item>
+        <item name="kb_header_start">#1E3D0E</item>
+        <item name="kb_header_mid">#2A5315</item>
+        <item name="kb_header_end">#366A1C</item>
+        <item name="kb_hero_start">#1E3D0E</item>
+        <item name="kb_hero_mid">#2A5315</item>
+        <item name="kb_hero_end">#568240</item>
+        <item name="kb_today_bg">#F7EFF2</item>
+        <item name="kb_today_line">#AB5D7A</item>
+        <item name="kb_today_text">#603444</item>
+        <item name="kb_accent_cyan">#71CD7A</item>
+        <item name="kb_accent_pink">#DBE6BC</item>
+    </style>
+
+    <!-- 132 · 色相 100° · 柔和 · 色相 100° -->
+    <style name="ThemeOverlay.Kebiao.Skin132" parent="">
+        <item name="colorPrimary">#52823A</item>
+        <item name="colorPrimaryVariant">#3B5E2A</item>
+        <item name="kb_brand">#52823A</item>
+        <item name="kb_brand_dark">#3B5E2A</item>
+        <item name="kb_brand_soft">#EFF7EB</item>
+        <item name="kb_brand_soft_2">#DAEDD1</item>
+        <item name="kb_header_start">#2E4A20</item>
+        <item name="kb_header_mid">#40662D</item>
+        <item name="kb_header_end">#52823A</item>
+        <item name="kb_hero_start">#2E4A20</item>
+        <item name="kb_hero_mid">#40662D</item>
+        <item name="kb_hero_end">#6E965A</item>
+        <item name="kb_today_bg">#F7EFF2</item>
+        <item name="kb_today_line">#AB5D7A</item>
+        <item name="kb_today_text">#603444</item>
+        <item name="kb_accent_cyan">#71CD7A</item>
+        <item name="kb_accent_pink">#DBE6BC</item>
+    </style>
+
+    <!-- 133 · 色相 110° · 标准 · 色相 110° -->
+    <style name="ThemeOverlay.Kebiao.Skin133" parent="">
+        <item name="colorPrimary">#368526</item>
+        <item name="colorPrimaryVariant">#275F1C</item>
+        <item name="kb_brand">#368526</item>
+        <item name="kb_brand_dark">#275F1C</item>
+        <item name="kb_brand_soft">#EBF9E8</item>
+        <item name="kb_brand_soft_2">#D2F3CB</item>
+        <item name="kb_header_start">#1D4C14</item>
+        <item name="kb_header_mid">#2A681D</item>
+        <item name="kb_header_end">#368526</item>
+        <item name="kb_hero_start">#1D4C14</item>
+        <item name="kb_hero_mid">#2A681D</item>
+        <item name="kb_hero_end">#569849</item>
+        <item name="kb_today_bg">#F8EFF2</item>
+        <item name="kb_today_line">#B85D7A</item>
+        <item name="kb_today_text">#673444</item>
+        <item name="kb_accent_cyan">#71CD8A</item>
+        <item name="kb_accent_pink">#D4E6BC</item>
+    </style>
+
+    <!-- 134 · 色相 110° · 深 · 色相 110° -->
+    <style name="ThemeOverlay.Kebiao.Skin134" parent="">
+        <item name="colorPrimary">#2A6B1D</item>
+        <item name="colorPrimaryVariant">#1E4D15</item>
+        <item name="kb_brand">#2A6B1D</item>
+        <item name="kb_brand_dark">#1E4D15</item>
+        <item name="kb_brand_soft">#EBFAE8</item>
+        <item name="kb_brand_soft_2">#D1F4CA</item>
+        <item name="kb_header_start">#163D0F</item>
+        <item name="kb_header_mid">#205416</item>
+        <item name="kb_header_end">#2A6B1D</item>
+        <item name="kb_hero_start">#163D0F</item>
+        <item name="kb_hero_mid">#205416</item>
+        <item name="kb_hero_end">#4C8341</item>
+        <item name="kb_today_bg">#F8EFF2</item>
+        <item name="kb_today_line">#B85D7A</item>
+        <item name="kb_today_text">#673444</item>
+        <item name="kb_accent_cyan">#71CD8A</item>
+        <item name="kb_accent_pink">#D4E6BC</item>
+    </style>
+
+    <!-- 135 · 色相 110° · 柔和 · 色相 110° -->
+    <style name="ThemeOverlay.Kebiao.Skin135" parent="">
+        <item name="colorPrimary">#47843B</item>
+        <item name="colorPrimaryVariant">#335F2B</item>
+        <item name="kb_brand">#47843B</item>
+        <item name="kb_brand_dark">#335F2B</item>
+        <item name="kb_brand_soft">#EDF7EB</item>
+        <item name="kb_brand_soft_2">#D6EDD1</item>
+        <item name="kb_header_start">#274B20</item>
+        <item name="kb_header_mid">#37672E</item>
+        <item name="kb_header_end">#47843B</item>
+        <item name="kb_hero_start">#274B20</item>
+        <item name="kb_hero_mid">#37672E</item>
+        <item name="kb_hero_end">#65975A</item>
+        <item name="kb_today_bg">#F8EFF2</item>
+        <item name="kb_today_line">#B85D7A</item>
+        <item name="kb_today_text">#673444</item>
+        <item name="kb_accent_cyan">#71CD8A</item>
+        <item name="kb_accent_pink">#D4E6BC</item>
+    </style>
+
+    <!-- 136 · 色相 120° · 标准 · 色相 120° -->
+    <style name="ThemeOverlay.Kebiao.Skin136" parent="">
+        <item name="colorPrimary">#278627</item>
+        <item name="colorPrimaryVariant">#1C601C</item>
+        <item name="kb_brand">#278627</item>
+        <item name="kb_brand_dark">#1C601C</item>
+        <item name="kb_brand_soft">#E8F9E8</item>
+        <item name="kb_brand_soft_2">#CBF3CB</item>
+        <item name="kb_header_start">#144D14</item>
+        <item name="kb_header_mid">#1E691E</item>
+        <item name="kb_header_end">#278627</item>
+        <item name="kb_hero_start">#144D14</item>
+        <item name="kb_hero_mid">#1E691E</item>
+        <item name="kb_hero_end">#499949</item>
+        <item name="kb_today_bg">#F9EFF2</item>
+        <item name="kb_today_line">#C55D7A</item>
+        <item name="kb_today_text">#6F3444</item>
+        <item name="kb_accent_cyan">#71CD99</item>
+        <item name="kb_accent_pink">#CDE6BC</item>
+    </style>
+
+    <!-- 137 · 色相 120° · 深 · 色相 120° -->
+    <style name="ThemeOverlay.Kebiao.Skin137" parent="">
+        <item name="colorPrimary">#1D6C1D</item>
+        <item name="colorPrimaryVariant">#154E15</item>
+        <item name="kb_brand">#1D6C1D</item>
+        <item name="kb_brand_dark">#154E15</item>
+        <item name="kb_brand_soft">#E8FAE8</item>
+        <item name="kb_brand_soft_2">#CAF4CA</item>
+        <item name="kb_header_start">#0F3E0F</item>
+        <item name="kb_header_mid">#165516</item>
+        <item name="kb_header_end">#1D6C1D</item>
+        <item name="kb_hero_start">#0F3E0F</item>
+        <item name="kb_hero_mid">#165516</item>
+        <item name="kb_hero_end">#418441</item>
+        <item name="kb_today_bg">#F9EFF2</item>
+        <item name="kb_today_line">#C55D7A</item>
+        <item name="kb_today_text">#6F3444</item>
+        <item name="kb_accent_cyan">#71CD99</item>
+        <item name="kb_accent_pink">#CDE6BC</item>
+    </style>
+
+    <!-- 138 · 色相 120° · 柔和 · 色相 120° -->
+    <style name="ThemeOverlay.Kebiao.Skin138" parent="">
+        <item name="colorPrimary">#3C853C</item>
+        <item name="colorPrimaryVariant">#2B602B</item>
+        <item name="kb_brand">#3C853C</item>
+        <item name="kb_brand_dark">#2B602B</item>
+        <item name="kb_brand_soft">#EBF7EB</item>
+        <item name="kb_brand_soft_2">#D1EDD1</item>
+        <item name="kb_header_start">#204C20</item>
+        <item name="kb_header_mid">#2E682E</item>
+        <item name="kb_header_end">#3C853C</item>
+        <item name="kb_hero_start">#204C20</item>
+        <item name="kb_hero_mid">#2E682E</item>
+        <item name="kb_hero_end">#5B995B</item>
+        <item name="kb_today_bg">#F9EFF2</item>
+        <item name="kb_today_line">#C55D7A</item>
+        <item name="kb_today_text">#6F3444</item>
+        <item name="kb_accent_cyan">#71CD99</item>
+        <item name="kb_accent_pink">#CDE6BC</item>
+    </style>
+
+    <!-- 139 · 色相 130° · 标准 · 色相 130° -->
+    <style name="ThemeOverlay.Kebiao.Skin139" parent="">
+        <item name="colorPrimary">#278537</item>
+        <item name="colorPrimaryVariant">#1C6027</item>
+        <item name="kb_brand">#278537</item>
+        <item name="kb_brand_dark">#1C6027</item>
+        <item name="kb_brand_soft">#E8F9EB</item>
+        <item name="kb_brand_soft_2">#CBF3D2</item>
+        <item name="kb_header_start">#144C1D</item>
+        <item name="kb_header_mid">#1D692A</item>
+        <item name="kb_header_end">#278537</item>
+        <item name="kb_hero_start">#144C1D</item>
+        <item name="kb_hero_mid">#1D692A</item>
+        <item name="kb_hero_end">#499957</item>
+        <item name="kb_today_bg">#F9EFF0</item>
+        <item name="kb_today_line">#C55D6D</item>
+        <item name="kb_today_text">#6F343D</item>
+        <item name="kb_accent_cyan">#71CDA8</item>
+        <item name="kb_accent_pink">#C6E6BC</item>
+    </style>
+
+    <!-- 140 · 色相 130° · 深 · 色相 130° -->
+    <style name="ThemeOverlay.Kebiao.Skin140" parent="">
+        <item name="colorPrimary">#1D6C2A</item>
+        <item name="colorPrimaryVariant">#154E1E</item>
+        <item name="kb_brand">#1D6C2A</item>
+        <item name="kb_brand_dark">#154E1E</item>
+        <item name="kb_brand_soft">#E8FAEB</item>
+        <item name="kb_brand_soft_2">#CAF4D1</item>
+        <item name="kb_header_start">#0F3E17</item>
+        <item name="kb_header_mid">#165520</item>
+        <item name="kb_header_end">#1D6C2A</item>
+        <item name="kb_hero_start">#0F3E17</item>
+        <item name="kb_hero_mid">#165520</item>
+        <item name="kb_hero_end">#41844C</item>
+        <item name="kb_today_bg">#F9EFF0</item>
+        <item name="kb_today_line">#C55D6D</item>
+        <item name="kb_today_text">#6F343D</item>
+        <item name="kb_accent_cyan">#71CDA8</item>
+        <item name="kb_accent_pink">#C6E6BC</item>
+    </style>
+
+    <!-- 141 · 色相 130° · 柔和 · 色相 130° -->
+    <style name="ThemeOverlay.Kebiao.Skin141" parent="">
+        <item name="colorPrimary">#3C8548</item>
+        <item name="colorPrimaryVariant">#2B5F34</item>
+        <item name="kb_brand">#3C8548</item>
+        <item name="kb_brand_dark">#2B5F34</item>
+        <item name="kb_brand_soft">#EBF7ED</item>
+        <item name="kb_brand_soft_2">#D1EDD6</item>
+        <item name="kb_header_start">#204B27</item>
+        <item name="kb_header_mid">#2E6838</item>
+        <item name="kb_header_end">#3C8548</item>
+        <item name="kb_hero_start">#204B27</item>
+        <item name="kb_hero_mid">#2E6838</item>
+        <item name="kb_hero_end">#5B9865</item>
+        <item name="kb_today_bg">#F9EFF0</item>
+        <item name="kb_today_line">#C55D6D</item>
+        <item name="kb_today_text">#6F343D</item>
+        <item name="kb_accent_cyan">#71CDA8</item>
+        <item name="kb_accent_pink">#C6E6BC</item>
+    </style>
+
+    <!-- 142 · 色相 140° · 标准 · 色相 140° -->
+    <style name="ThemeOverlay.Kebiao.Skin142" parent="">
+        <item name="colorPrimary">#278546</item>
+        <item name="colorPrimaryVariant">#1C6032</item>
+        <item name="kb_brand">#278546</item>
+        <item name="kb_brand_dark">#1C6032</item>
+        <item name="kb_brand_soft">#E8F9EE</item>
+        <item name="kb_brand_soft_2">#CBF3D8</item>
+        <item name="kb_header_start">#144C27</item>
+        <item name="kb_header_mid">#1D6836</item>
+        <item name="kb_header_end">#278546</item>
+        <item name="kb_hero_start">#144C27</item>
+        <item name="kb_hero_mid">#1D6836</item>
+        <item name="kb_hero_end">#499864</item>
+        <item name="kb_today_bg">#F9EFEF</item>
+        <item name="kb_today_line">#C55D5F</item>
+        <item name="kb_today_text">#6F3435</item>
+        <item name="kb_accent_cyan">#71CDB8</item>
+        <item name="kb_accent_pink">#BFE6BC</item>
+    </style>
+
+    <!-- 143 · 色相 140° · 深 · 色相 140° -->
+    <style name="ThemeOverlay.Kebiao.Skin143" parent="">
+        <item name="colorPrimary">#1D6C37</item>
+        <item name="colorPrimaryVariant">#154D28</item>
+        <item name="kb_brand">#1D6C37</item>
+        <item name="kb_brand_dark">#154D28</item>
+        <item name="kb_brand_soft">#E8FAEE</item>
+        <item name="kb_brand_soft_2">#CAF4D8</item>
+        <item name="kb_header_start">#0F3E1E</item>
+        <item name="kb_header_mid">#16542B</item>
+        <item name="kb_header_end">#1D6C37</item>
+        <item name="kb_hero_start">#0F3E1E</item>
+        <item name="kb_hero_mid">#16542B</item>
+        <item name="kb_hero_end">#418357</item>
+        <item name="kb_today_bg">#F9EFEF</item>
+        <item name="kb_today_line">#C55D5F</item>
+        <item name="kb_today_text">#6F3435</item>
+        <item name="kb_accent_cyan">#71CDB8</item>
+        <item name="kb_accent_pink">#BFE6BC</item>
+    </style>
+
+    <!-- 144 · 色相 140° · 柔和 · 色相 140° -->
+    <style name="ThemeOverlay.Kebiao.Skin144" parent="">
+        <item name="colorPrimary">#3B8454</item>
+        <item name="colorPrimaryVariant">#2B5F3C</item>
+        <item name="kb_brand">#3B8454</item>
+        <item name="kb_brand_dark">#2B5F3C</item>
+        <item name="kb_brand_soft">#EBF7EF</item>
+        <item name="kb_brand_soft_2">#D1EDDA</item>
+        <item name="kb_header_start">#204B2E</item>
+        <item name="kb_header_mid">#2E6841</item>
+        <item name="kb_header_end">#3B8454</item>
+        <item name="kb_hero_start">#204B2E</item>
+        <item name="kb_hero_mid">#2E6841</item>
+        <item name="kb_hero_end">#5B986F</item>
+        <item name="kb_today_bg">#F9EFEF</item>
+        <item name="kb_today_line">#C55D5F</item>
+        <item name="kb_today_text">#6F3435</item>
+        <item name="kb_accent_cyan">#71CDB8</item>
+        <item name="kb_accent_pink">#BFE6BC</item>
+    </style>
+
+    <!-- 145 · 色相 150° · 标准 · 色相 150° -->
+    <style name="ThemeOverlay.Kebiao.Skin145" parent="">
+        <item name="colorPrimary">#268455</item>
+        <item name="colorPrimaryVariant">#1C5F3D</item>
+        <item name="kb_brand">#268455</item>
+        <item name="kb_brand_dark">#1C5F3D</item>
+        <item name="kb_brand_soft">#E8F9F1</item>
+        <item name="kb_brand_soft_2">#CBF3DF</item>
+        <item name="kb_header_start">#144B30</item>
+        <item name="kb_header_mid">#1D6842</item>
+        <item name="kb_header_end">#268455</item>
+        <item name="kb_hero_start">#144B30</item>
+        <item name="kb_hero_mid">#1D6842</item>
+        <item name="kb_hero_end">#499870</item>
+        <item name="kb_today_bg">#F9EFEE</item>
+        <item name="kb_today_line">#C55D52</item>
+        <item name="kb_today_text">#6F342E</item>
+        <item name="kb_accent_cyan">#71CDC7</item>
+        <item name="kb_accent_pink">#BCE6C0</item>
+    </style>
+
+    <!-- 146 · 色相 150° · 深 · 色相 150° -->
+    <style name="ThemeOverlay.Kebiao.Skin146" parent="">
+        <item name="colorPrimary">#1C6B44</item>
+        <item name="colorPrimaryVariant">#144D31</item>
+        <item name="kb_brand">#1C6B44</item>
+        <item name="kb_brand_dark">#144D31</item>
+        <item name="kb_brand_soft">#E8FAF1</item>
+        <item name="kb_brand_soft_2">#CAF4DF</item>
+        <item name="kb_header_start">#0F3D26</item>
+        <item name="kb_header_mid">#165435</item>
+        <item name="kb_header_end">#1C6B44</item>
+        <item name="kb_hero_start">#0F3D26</item>
+        <item name="kb_hero_mid">#165435</item>
+        <item name="kb_hero_end">#418362</item>
+        <item name="kb_today_bg">#F9EFEE</item>
+        <item name="kb_today_line">#C55D52</item>
+        <item name="kb_today_text">#6F342E</item>
+        <item name="kb_accent_cyan">#71CDC7</item>
+        <item name="kb_accent_pink">#BCE6C0</item>
+    </style>
+
+    <!-- 147 · 色相 150° · 柔和 · 色相 150° -->
+    <style name="ThemeOverlay.Kebiao.Skin147" parent="">
+        <item name="colorPrimary">#3B835F</item>
+        <item name="colorPrimaryVariant">#2A5F45</item>
+        <item name="kb_brand">#3B835F</item>
+        <item name="kb_brand_dark">#2A5F45</item>
+        <item name="kb_brand_soft">#EBF7F1</item>
+        <item name="kb_brand_soft_2">#D1EDDF</item>
+        <item name="kb_header_start">#204B35</item>
+        <item name="kb_header_mid">#2D674A</item>
+        <item name="kb_header_end">#3B835F</item>
+        <item name="kb_hero_start">#204B35</item>
+        <item name="kb_hero_mid">#2D674A</item>
+        <item name="kb_hero_end">#5A9779</item>
+        <item name="kb_today_bg">#F9EFEE</item>
+        <item name="kb_today_line">#C55D52</item>
+        <item name="kb_today_text">#6F342E</item>
+        <item name="kb_accent_cyan">#71CDC7</item>
+        <item name="kb_accent_pink">#BCE6C0</item>
+    </style>
+
+    <!-- 148 · 色相 160° · 标准 · 色相 160° -->
+    <style name="ThemeOverlay.Kebiao.Skin148" parent="">
+        <item name="colorPrimary">#268364</item>
+        <item name="colorPrimaryVariant">#1B5E48</item>
+        <item name="kb_brand">#268364</item>
+        <item name="kb_brand_dark">#1B5E48</item>
+        <item name="kb_brand_soft">#E8F9F4</item>
+        <item name="kb_brand_soft_2">#CBF3E6</item>
+        <item name="kb_header_start">#144B39</item>
+        <item name="kb_header_mid">#1D674E</item>
+        <item name="kb_header_end">#268364</item>
+        <item name="kb_hero_start">#144B39</item>
+        <item name="kb_hero_mid">#1D674E</item>
+        <item name="kb_hero_end">#49977D</item>
+        <item name="kb_today_bg">#F9EFEC</item>
+        <item name="kb_today_line">#C55D45</item>
+        <item name="kb_today_text">#6F3426</item>
+        <item name="kb_accent_cyan">#71C4CD</item>
+        <item name="kb_accent_pink">#BCE6C7</item>
+    </style>
+
+    <!-- 149 · 色相 160° · 深 · 色相 160° -->
+    <style name="ThemeOverlay.Kebiao.Skin149" parent="">
+        <item name="colorPrimary">#1C6A50</item>
+        <item name="colorPrimaryVariant">#144C3A</item>
+        <item name="kb_brand">#1C6A50</item>
+        <item name="kb_brand_dark">#144C3A</item>
+        <item name="kb_brand_soft">#E8FAF4</item>
+        <item name="kb_brand_soft_2">#CAF4E6</item>
+        <item name="kb_header_start">#0E3D2D</item>
+        <item name="kb_header_mid">#15533F</item>
+        <item name="kb_header_end">#1C6A50</item>
+        <item name="kb_hero_start">#0E3D2D</item>
+        <item name="kb_hero_mid">#15533F</item>
+        <item name="kb_hero_end">#40826C</item>
+        <item name="kb_today_bg">#F9EFEC</item>
+        <item name="kb_today_line">#C55D45</item>
+        <item name="kb_today_text">#6F3426</item>
+        <item name="kb_accent_cyan">#71C4CD</item>
+        <item name="kb_accent_pink">#BCE6C7</item>
+    </style>
+
+    <!-- 150 · 色相 160° · 柔和 · 色相 160° -->
+    <style name="ThemeOverlay.Kebiao.Skin150" parent="">
+        <item name="colorPrimary">#3B836B</item>
+        <item name="colorPrimaryVariant">#2A5E4D</item>
+        <item name="kb_brand">#3B836B</item>
+        <item name="kb_brand_dark">#2A5E4D</item>
+        <item name="kb_brand_soft">#EBF7F3</item>
+        <item name="kb_brand_soft_2">#D1EDE4</item>
+        <item name="kb_header_start">#204A3C</item>
+        <item name="kb_header_mid">#2D6653</item>
+        <item name="kb_header_end">#3B836B</item>
+        <item name="kb_hero_start">#204A3C</item>
+        <item name="kb_hero_mid">#2D6653</item>
+        <item name="kb_hero_end">#5A9682</item>
+        <item name="kb_today_bg">#F9EFEC</item>
+        <item name="kb_today_line">#C55D45</item>
+        <item name="kb_today_text">#6F3426</item>
+        <item name="kb_accent_cyan">#71C4CD</item>
+        <item name="kb_accent_pink">#BCE6C7</item>
+    </style>
+
+    <!-- 151 · 色相 170° · 标准 · 色相 170° -->
+    <style name="ThemeOverlay.Kebiao.Skin151" parent="">
+        <item name="colorPrimary">#268273</item>
+        <item name="colorPrimaryVariant">#1B5E52</item>
+        <item name="kb_brand">#268273</item>
+        <item name="kb_brand_dark">#1B5E52</item>
+        <item name="kb_brand_soft">#E8F9F7</item>
+        <item name="kb_brand_soft_2">#CBF3ED</item>
+        <item name="kb_header_start">#144A41</item>
+        <item name="kb_header_mid">#1D665A</item>
+        <item name="kb_header_end">#268273</item>
+        <item name="kb_hero_start">#144A41</item>
+        <item name="kb_hero_mid">#1D665A</item>
+        <item name="kb_hero_end">#489689</item>
+        <item name="kb_today_bg">#F9EFEB</item>
+        <item name="kb_today_line">#C55D37</item>
+        <item name="kb_today_text">#6F341F</item>
+        <item name="kb_accent_cyan">#71B5CD</item>
+        <item name="kb_accent_pink">#BCE6CE</item>
+    </style>
+
+    <!-- 152 · 色相 170° · 深 · 色相 170° -->
+    <style name="ThemeOverlay.Kebiao.Skin152" parent="">
+        <item name="colorPrimary">#1C695C</item>
+        <item name="colorPrimaryVariant">#144C42</item>
+        <item name="kb_brand">#1C695C</item>
+        <item name="kb_brand_dark">#144C42</item>
+        <item name="kb_brand_soft">#E8FAF7</item>
+        <item name="kb_brand_soft_2">#CAF4ED</item>
+        <item name="kb_header_start">#0E3C35</item>
+        <item name="kb_header_mid">#155348</item>
+        <item name="kb_header_end">#1C695C</item>
+        <item name="kb_hero_start">#0E3C35</item>
+        <item name="kb_hero_mid">#155348</item>
+        <item name="kb_hero_end">#408176</item>
+        <item name="kb_today_bg">#F9EFEB</item>
+        <item name="kb_today_line">#C55D37</item>
+        <item name="kb_today_text">#6F341F</item>
+        <item name="kb_accent_cyan">#71B5CD</item>
+        <item name="kb_accent_pink">#BCE6CE</item>
+    </style>
+
+    <!-- 153 · 色相 170° · 柔和 · 色相 170° -->
+    <style name="ThemeOverlay.Kebiao.Skin153" parent="">
+        <item name="colorPrimary">#3A8276</item>
+        <item name="colorPrimaryVariant">#2A5D55</item>
+        <item name="kb_brand">#3A8276</item>
+        <item name="kb_brand_dark">#2A5D55</item>
+        <item name="kb_brand_soft">#EBF7F5</item>
+        <item name="kb_brand_soft_2">#D1EDE8</item>
+        <item name="kb_header_start">#1F4A43</item>
+        <item name="kb_header_mid">#2D665C</item>
+        <item name="kb_header_end">#3A8276</item>
+        <item name="kb_hero_start">#1F4A43</item>
+        <item name="kb_hero_mid">#2D665C</item>
+        <item name="kb_hero_end">#5A968C</item>
+        <item name="kb_today_bg">#F9EFEB</item>
+        <item name="kb_today_line">#C55D37</item>
+        <item name="kb_today_text">#6F341F</item>
+        <item name="kb_accent_cyan">#71B5CD</item>
+        <item name="kb_accent_pink">#BCE6CE</item>
+    </style>
+
+    <!-- 154 · 色相 180° · 标准 · 色相 180° -->
+    <style name="ThemeOverlay.Kebiao.Skin154" parent="">
+        <item name="colorPrimary">#258181</item>
+        <item name="colorPrimaryVariant">#1B5D5D</item>
+        <item name="kb_brand">#258181</item>
+        <item name="kb_brand_dark">#1B5D5D</item>
+        <item name="kb_brand_soft">#E8F9F9</item>
+        <item name="kb_brand_soft_2">#CBF3F3</item>
+        <item name="kb_header_start">#134A4A</item>
+        <item name="kb_header_mid">#1C6565</item>
+        <item name="kb_header_end">#258181</item>
+        <item name="kb_hero_start">#134A4A</item>
+        <item name="kb_hero_mid">#1C6565</item>
+        <item name="kb_hero_end">#489595</item>
+        <item name="kb_today_bg">#F9EFEA</item>
+        <item name="kb_today_line">#C55D2A</item>
+        <item name="kb_today_text">#6F3418</item>
+        <item name="kb_accent_cyan">#71A5CD</item>
+        <item name="kb_accent_pink">#BCE6D5</item>
+    </style>
+
+    <!-- 155 · 色相 180° · 深 · 色相 180° -->
+    <style name="ThemeOverlay.Kebiao.Skin155" parent="">
+        <item name="colorPrimary">#1C6868</item>
+        <item name="colorPrimaryVariant">#144B4B</item>
+        <item name="kb_brand">#1C6868</item>
+        <item name="kb_brand_dark">#144B4B</item>
+        <item name="kb_brand_soft">#E8FAFA</item>
+        <item name="kb_brand_soft_2">#CAF4F4</item>
+        <item name="kb_header_start">#0E3C3C</item>
+        <item name="kb_header_mid">#155252</item>
+        <item name="kb_header_end">#1C6868</item>
+        <item name="kb_hero_start">#0E3C3C</item>
+        <item name="kb_hero_mid">#155252</item>
+        <item name="kb_hero_end">#408080</item>
+        <item name="kb_today_bg">#F9EFEA</item>
+        <item name="kb_today_line">#C55D2A</item>
+        <item name="kb_today_text">#6F3418</item>
+        <item name="kb_accent_cyan">#71A5CD</item>
+        <item name="kb_accent_pink">#BCE6D5</item>
+    </style>
+
+    <!-- 156 · 色相 180° · 柔和 · 色相 180° -->
+    <style name="ThemeOverlay.Kebiao.Skin156" parent="">
+        <item name="colorPrimary">#3A8181</item>
+        <item name="colorPrimaryVariant">#2A5D5D</item>
+        <item name="kb_brand">#3A8181</item>
+        <item name="kb_brand_dark">#2A5D5D</item>
+        <item name="kb_brand_soft">#EBF7F7</item>
+        <item name="kb_brand_soft_2">#D1EDED</item>
+        <item name="kb_header_start">#1F4949</item>
+        <item name="kb_header_mid">#2D6565</item>
+        <item name="kb_header_end">#3A8181</item>
+        <item name="kb_hero_start">#1F4949</item>
+        <item name="kb_hero_mid">#2D6565</item>
+        <item name="kb_hero_end">#599595</item>
+        <item name="kb_today_bg">#F9EFEA</item>
+        <item name="kb_today_line">#C55D2A</item>
+        <item name="kb_today_text">#6F3418</item>
+        <item name="kb_accent_cyan">#71A5CD</item>
+        <item name="kb_accent_pink">#BCE6D5</item>
+    </style>
+
+    <!-- 157 · 色相 190° · 标准 · 色相 190° -->
+    <style name="ThemeOverlay.Kebiao.Skin157" parent="">
+        <item name="colorPrimary">#2A7F90</item>
+        <item name="colorPrimaryVariant">#1E5B67</item>
+        <item name="kb_brand">#2A7F90</item>
+        <item name="kb_brand_dark">#1E5B67</item>
+        <item name="kb_brand_soft">#E8F7F9</item>
+        <item name="kb_brand_soft_2">#CBEDF3</item>
+        <item name="kb_header_start">#164852</item>
+        <item name="kb_header_mid">#206371</item>
+        <item name="kb_header_end">#2A7F90</item>
+        <item name="kb_hero_start">#164852</item>
+        <item name="kb_hero_mid">#206371</item>
+        <item name="kb_hero_end">#4C93A1</item>
+        <item name="kb_today_bg">#F9F0EA</item>
+        <item name="kb_today_line">#C56B2A</item>
+        <item name="kb_today_text">#6F3C18</item>
+        <item name="kb_accent_cyan">#7196CD</item>
+        <item name="kb_accent_pink">#BCE6DC</item>
+    </style>
+
+    <!-- 158 · 色相 190° · 深 · 色相 190° -->
+    <style name="ThemeOverlay.Kebiao.Skin158" parent="">
+        <item name="colorPrimary">#1F6675</item>
+        <item name="colorPrimaryVariant">#164A54</item>
+        <item name="kb_brand">#1F6675</item>
+        <item name="kb_brand_dark">#164A54</item>
+        <item name="kb_brand_soft">#E8F7FA</item>
+        <item name="kb_brand_soft_2">#CAEDF4</item>
+        <item name="kb_header_start">#103A43</item>
+        <item name="kb_header_mid">#18505C</item>
+        <item name="kb_header_end">#1F6675</item>
+        <item name="kb_hero_start">#103A43</item>
+        <item name="kb_hero_mid">#18505C</item>
+        <item name="kb_hero_end">#437F8B</item>
+        <item name="kb_today_bg">#F9F0EA</item>
+        <item name="kb_today_line">#C56B2A</item>
+        <item name="kb_today_text">#6F3C18</item>
+        <item name="kb_accent_cyan">#7196CD</item>
+        <item name="kb_accent_pink">#BCE6DC</item>
+    </style>
+
+    <!-- 159 · 色相 190° · 柔和 · 色相 190° -->
+    <style name="ThemeOverlay.Kebiao.Skin159" parent="">
+        <item name="colorPrimary">#3F7F8C</item>
+        <item name="colorPrimaryVariant">#2D5B65</item>
+        <item name="kb_brand">#3F7F8C</item>
+        <item name="kb_brand_dark">#2D5B65</item>
+        <item name="kb_brand_soft">#EBF5F7</item>
+        <item name="kb_brand_soft_2">#D1E8ED</item>
+        <item name="kb_header_start">#224850</item>
+        <item name="kb_header_mid">#30636E</item>
+        <item name="kb_header_end">#3F7F8C</item>
+        <item name="kb_hero_start">#224850</item>
+        <item name="kb_hero_mid">#30636E</item>
+        <item name="kb_hero_end">#5E939E</item>
+        <item name="kb_today_bg">#F9F0EA</item>
+        <item name="kb_today_line">#C56B2A</item>
+        <item name="kb_today_text">#6F3C18</item>
+        <item name="kb_accent_cyan">#7196CD</item>
+        <item name="kb_accent_pink">#BCE6DC</item>
+    </style>
+
+    <!-- 160 · 色相 200° · 标准 · 色相 200° -->
+    <style name="ThemeOverlay.Kebiao.Skin160" parent="">
+        <item name="colorPrimary">#2F7CA2</item>
+        <item name="colorPrimaryVariant">#225975</item>
+        <item name="kb_brand">#2F7CA2</item>
+        <item name="kb_brand_dark">#225975</item>
+        <item name="kb_brand_soft">#E8F4F9</item>
+        <item name="kb_brand_soft_2">#CBE6F3</item>
+        <item name="kb_header_start">#18465D</item>
+        <item name="kb_header_mid">#24617F</item>
+        <item name="kb_header_end">#2F7CA2</item>
+        <item name="kb_hero_start">#18465D</item>
+        <item name="kb_hero_mid">#24617F</item>
+        <item name="kb_hero_end">#5091B1</item>
+        <item name="kb_today_bg">#F9F2EA</item>
+        <item name="kb_today_line">#C5782A</item>
+        <item name="kb_today_text">#6F4318</item>
+        <item name="kb_accent_cyan">#7187CD</item>
+        <item name="kb_accent_pink">#BCE6E3</item>
+    </style>
+
+    <!-- 161 · 色相 200° · 深 · 色相 200° -->
+    <style name="ThemeOverlay.Kebiao.Skin161" parent="">
+        <item name="colorPrimary">#236484</item>
+        <item name="colorPrimaryVariant">#19485F</item>
+        <item name="kb_brand">#236484</item>
+        <item name="kb_brand_dark">#19485F</item>
+        <item name="kb_brand_soft">#E8F4FA</item>
+        <item name="kb_brand_soft_2">#CAE6F4</item>
+        <item name="kb_header_start">#12394C</item>
+        <item name="kb_header_mid">#1B4E68</item>
+        <item name="kb_header_end">#236484</item>
+        <item name="kb_hero_start">#12394C</item>
+        <item name="kb_hero_mid">#1B4E68</item>
+        <item name="kb_hero_end">#467D98</item>
+        <item name="kb_today_bg">#F9F2EA</item>
+        <item name="kb_today_line">#C5782A</item>
+        <item name="kb_today_text">#6F4318</item>
+        <item name="kb_accent_cyan">#7187CD</item>
+        <item name="kb_accent_pink">#BCE6E3</item>
+    </style>
+
+    <!-- 162 · 色相 200° · 柔和 · 色相 200° -->
+    <style name="ThemeOverlay.Kebiao.Skin162" parent="">
+        <item name="colorPrimary">#457D99</item>
+        <item name="colorPrimaryVariant">#315A6E</item>
+        <item name="kb_brand">#457D99</item>
+        <item name="kb_brand_dark">#315A6E</item>
+        <item name="kb_brand_soft">#EBF3F7</item>
+        <item name="kb_brand_soft_2">#D1E4ED</item>
+        <item name="kb_header_start">#254657</item>
+        <item name="kb_header_mid">#356178</item>
+        <item name="kb_header_end">#457D99</item>
+        <item name="kb_hero_start">#254657</item>
+        <item name="kb_hero_mid">#356178</item>
+        <item name="kb_hero_end">#6291A9</item>
+        <item name="kb_today_bg">#F9F2EA</item>
+        <item name="kb_today_line">#C5782A</item>
+        <item name="kb_today_text">#6F4318</item>
+        <item name="kb_accent_cyan">#7187CD</item>
+        <item name="kb_accent_pink">#BCE6E3</item>
+    </style>
+
+    <!-- 163 · 色相 210° · 标准 · 色相 210° -->
+    <style name="ThemeOverlay.Kebiao.Skin163" parent="">
+        <item name="colorPrimary">#3677B9</item>
+        <item name="colorPrimaryVariant">#275685</item>
+        <item name="kb_brand">#3677B9</item>
+        <item name="kb_brand_dark">#275685</item>
+        <item name="kb_brand_soft">#E8F1F9</item>
+        <item name="kb_brand_soft_2">#CBDFF3</item>
+        <item name="kb_header_start">#1C436A</item>
+        <item name="kb_header_mid">#295D91</item>
+        <item name="kb_header_end">#3677B9</item>
+        <item name="kb_hero_start">#1C436A</item>
+        <item name="kb_hero_mid">#295D91</item>
+        <item name="kb_hero_end">#568DC4</item>
+        <item name="kb_today_bg">#F9F3EA</item>
+        <item name="kb_today_line">#C5852A</item>
+        <item name="kb_today_text">#6F4B18</item>
+        <item name="kb_accent_cyan">#7177CD</item>
+        <item name="kb_accent_pink">#BCE2E6</item>
+    </style>
+
+    <!-- 164 · 色相 210° · 深 · 色相 210° -->
+    <style name="ThemeOverlay.Kebiao.Skin164" parent="">
+        <item name="colorPrimary">#286098</item>
+        <item name="colorPrimaryVariant">#1D456E</item>
+        <item name="kb_brand">#286098</item>
+        <item name="kb_brand_dark">#1D456E</item>
+        <item name="kb_brand_soft">#E8F1FA</item>
+        <item name="kb_brand_soft_2">#CADFF4</item>
+        <item name="kb_header_start">#153657</item>
+        <item name="kb_header_mid">#1F4B78</item>
+        <item name="kb_header_end">#286098</item>
+        <item name="kb_hero_start">#153657</item>
+        <item name="kb_hero_mid">#1F4B78</item>
+        <item name="kb_hero_end">#4B7AA9</item>
+        <item name="kb_today_bg">#F9F3EA</item>
+        <item name="kb_today_line">#C5852A</item>
+        <item name="kb_today_text">#6F4B18</item>
+        <item name="kb_accent_cyan">#7177CD</item>
+        <item name="kb_accent_pink">#BCE2E6</item>
+    </style>
+
+    <!-- 165 · 色相 210° · 柔和 · 色相 210° -->
+    <style name="ThemeOverlay.Kebiao.Skin165" parent="">
+        <item name="colorPrimary">#4B79A7</item>
+        <item name="colorPrimaryVariant">#365779</item>
+        <item name="kb_brand">#4B79A7</item>
+        <item name="kb_brand_dark">#365779</item>
+        <item name="kb_brand_soft">#EBF1F7</item>
+        <item name="kb_brand_soft_2">#D1DFED</item>
+        <item name="kb_header_start">#29445F</item>
+        <item name="kb_header_mid">#3A5F83</item>
+        <item name="kb_header_end">#4B79A7</item>
+        <item name="kb_hero_start">#29445F</item>
+        <item name="kb_hero_mid">#3A5F83</item>
+        <item name="kb_hero_end">#688FB5</item>
+        <item name="kb_today_bg">#F9F3EA</item>
+        <item name="kb_today_line">#C5852A</item>
+        <item name="kb_today_text">#6F4B18</item>
+        <item name="kb_accent_cyan">#7177CD</item>
+        <item name="kb_accent_pink">#BCE2E6</item>
+    </style>
+
+    <!-- 166 · 色相 220° · 标准 · 色相 220° -->
+    <style name="ThemeOverlay.Kebiao.Skin166" parent="">
+        <item name="colorPrimary">#4672C9</item>
+        <item name="colorPrimaryVariant">#2C5098</item>
+        <item name="kb_brand">#4672C9</item>
+        <item name="kb_brand_dark">#2C5098</item>
+        <item name="kb_brand_soft">#E8EEF9</item>
+        <item name="kb_brand_soft_2">#CBD8F3</item>
+        <item name="kb_header_start">#203D78</item>
+        <item name="kb_header_mid">#2F56A5</item>
+        <item name="kb_header_end">#4672C9</item>
+        <item name="kb_hero_start">#203D78</item>
+        <item name="kb_hero_mid">#2F56A5</item>
+        <item name="kb_hero_end">#6489D2</item>
+        <item name="kb_today_bg">#F9F4EA</item>
+        <item name="kb_today_line">#C5932A</item>
+        <item name="kb_today_text">#6F5218</item>
+        <item name="kb_accent_cyan">#7A71CD</item>
+        <item name="kb_accent_pink">#BCDBE6</item>
+    </style>
+
+    <!-- 167 · 色相 220° · 深 · 色相 220° -->
+    <style name="ThemeOverlay.Kebiao.Skin167" parent="">
+        <item name="colorPrimary">#2F5AB1</item>
+        <item name="colorPrimaryVariant">#22417F</item>
+        <item name="kb_brand">#2F5AB1</item>
+        <item name="kb_brand_dark">#22417F</item>
+        <item name="kb_brand_soft">#E8EEFA</item>
+        <item name="kb_brand_soft_2">#CAD8F4</item>
+        <item name="kb_header_start">#183265</item>
+        <item name="kb_header_mid">#24468B</item>
+        <item name="kb_header_end">#2F5AB1</item>
+        <item name="kb_hero_start">#183265</item>
+        <item name="kb_hero_mid">#24468B</item>
+        <item name="kb_hero_end">#5075BD</item>
+        <item name="kb_today_bg">#F9F4EA</item>
+        <item name="kb_today_line">#C5932A</item>
+        <item name="kb_today_text">#6F5218</item>
+        <item name="kb_accent_cyan">#7A71CD</item>
+        <item name="kb_accent_pink">#BCDBE6</item>
+    </style>
+
+    <!-- 168 · 色相 220° · 柔和 · 色相 220° -->
+    <style name="ThemeOverlay.Kebiao.Skin168" parent="">
+        <item name="colorPrimary">#5675B3</item>
+        <item name="colorPrimaryVariant">#3B5484</item>
+        <item name="kb_brand">#5675B3</item>
+        <item name="kb_brand_dark">#3B5484</item>
+        <item name="kb_brand_soft">#EBEFF7</item>
+        <item name="kb_brand_soft_2">#D1DAED</item>
+        <item name="kb_header_start">#2C4068</item>
+        <item name="kb_header_mid">#3F5A90</item>
+        <item name="kb_header_end">#5675B3</item>
+        <item name="kb_hero_start">#2C4068</item>
+        <item name="kb_hero_mid">#3F5A90</item>
+        <item name="kb_hero_end">#718BBF</item>
+        <item name="kb_today_bg">#F9F4EA</item>
+        <item name="kb_today_line">#C5932A</item>
+        <item name="kb_today_text">#6F5218</item>
+        <item name="kb_accent_cyan">#7A71CD</item>
+        <item name="kb_accent_pink">#BCDBE6</item>
+    </style>
+
+    <!-- 169 · 色相 230° · 标准 · 色相 230° -->
+    <style name="ThemeOverlay.Kebiao.Skin169" parent="">
+        <item name="colorPrimary">#596DCF</item>
+        <item name="colorPrimaryVariant">#3044A5</item>
+        <item name="kb_brand">#596DCF</item>
+        <item name="kb_brand_dark">#3044A5</item>
+        <item name="kb_brand_soft">#E8EBF9</item>
+        <item name="kb_brand_soft_2">#CBD2F3</item>
+        <item name="kb_header_start">#233383</item>
+        <item name="kb_header_mid">#3348B4</item>
+        <item name="kb_header_end">#596DCF</item>
+        <item name="kb_hero_start">#233383</item>
+        <item name="kb_hero_mid">#3348B4</item>
+        <item name="kb_hero_end">#7484D7</item>
+        <item name="kb_today_bg">#F9F5EA</item>
+        <item name="kb_today_line">#C5A02A</item>
+        <item name="kb_today_text">#6F5A18</item>
+        <item name="kb_accent_cyan">#8A71CD</item>
+        <item name="kb_accent_pink">#BCD4E6</item>
+    </style>
+
+    <!-- 170 · 色相 230° · 深 · 色相 230° -->
+    <style name="ThemeOverlay.Kebiao.Skin170" parent="">
+        <item name="colorPrimary">#3952CA</item>
+        <item name="colorPrimaryVariant">#273994</item>
+        <item name="kb_brand">#3952CA</item>
+        <item name="kb_brand_dark">#273994</item>
+        <item name="kb_brand_soft">#E8EBFA</item>
+        <item name="kb_brand_soft_2">#CAD1F4</item>
+        <item name="kb_header_start">#1C2B76</item>
+        <item name="kb_header_mid">#293DA1</item>
+        <item name="kb_header_end">#3952CA</item>
+        <item name="kb_hero_start">#1C2B76</item>
+        <item name="kb_hero_mid">#293DA1</item>
+        <item name="kb_hero_end">#596DD3</item>
+        <item name="kb_today_bg">#F9F5EA</item>
+        <item name="kb_today_line">#C5A02A</item>
+        <item name="kb_today_text">#6F5A18</item>
+        <item name="kb_accent_cyan">#8A71CD</item>
+        <item name="kb_accent_pink">#BCD4E6</item>
+    </style>
+
+    <!-- 171 · 色相 230° · 柔和 · 色相 230° -->
+    <style name="ThemeOverlay.Kebiao.Skin171" parent="">
+        <item name="colorPrimary">#6371B9</item>
+        <item name="colorPrimaryVariant">#3F4C8D</item>
+        <item name="kb_brand">#6371B9</item>
+        <item name="kb_brand_dark">#3F4C8D</item>
+        <item name="kb_brand_soft">#EBEDF7</item>
+        <item name="kb_brand_soft_2">#D1D6ED</item>
+        <item name="kb_header_start">#303A70</item>
+        <item name="kb_header_mid">#44529A</item>
+        <item name="kb_header_end">#6371B9</item>
+        <item name="kb_hero_start">#303A70</item>
+        <item name="kb_hero_mid">#44529A</item>
+        <item name="kb_hero_end">#7C88C4</item>
+        <item name="kb_today_bg">#F9F5EA</item>
+        <item name="kb_today_line">#C5A02A</item>
+        <item name="kb_today_text">#6F5A18</item>
+        <item name="kb_accent_cyan">#8A71CD</item>
+        <item name="kb_accent_pink">#BCD4E6</item>
+    </style>
+
+    <!-- 172 · 色相 240° · 标准 · 色相 240° -->
+    <style name="ThemeOverlay.Kebiao.Skin172" parent="">
+        <item name="colorPrimary">#6161D1</item>
+        <item name="colorPrimaryVariant">#3232AB</item>
+        <item name="kb_brand">#6161D1</item>
+        <item name="kb_brand_dark">#3232AB</item>
+        <item name="kb_brand_soft">#E8E8F9</item>
+        <item name="kb_brand_soft_2">#CBCBF3</item>
+        <item name="kb_header_start">#242488</item>
+        <item name="kb_header_mid">#3434BA</item>
+        <item name="kb_header_end">#6161D1</item>
+        <item name="kb_hero_start">#242488</item>
+        <item name="kb_hero_mid">#3434BA</item>
+        <item name="kb_hero_end">#7A7AD8</item>
+        <item name="kb_today_bg">#F9F7EA</item>
+        <item name="kb_today_line">#C5AD2A</item>
+        <item name="kb_today_text">#6F6118</item>
+        <item name="kb_accent_cyan">#9971CD</item>
+        <item name="kb_accent_pink">#BCCDE6</item>
+    </style>
+
+    <!-- 173 · 色相 240° · 深 · 色相 240° -->
+    <style name="ThemeOverlay.Kebiao.Skin173" parent="">
+        <item name="colorPrimary">#4C4CCF</item>
+        <item name="colorPrimaryVariant">#2B2BA1</item>
+        <item name="kb_brand">#4C4CCF</item>
+        <item name="kb_brand_dark">#2B2BA1</item>
+        <item name="kb_brand_soft">#E8E8FA</item>
+        <item name="kb_brand_soft_2">#CACAF4</item>
+        <item name="kb_header_start">#1F1F80</item>
+        <item name="kb_header_mid">#2D2DB0</item>
+        <item name="kb_header_end">#4C4CCF</item>
+        <item name="kb_hero_start">#1F1F80</item>
+        <item name="kb_hero_mid">#2D2DB0</item>
+        <item name="kb_hero_end">#6868D7</item>
+        <item name="kb_today_bg">#F9F7EA</item>
+        <item name="kb_today_line">#C5AD2A</item>
+        <item name="kb_today_text">#6F6118</item>
+        <item name="kb_accent_cyan">#9971CD</item>
+        <item name="kb_accent_pink">#BCCDE6</item>
+    </style>
+
+    <!-- 174 · 色相 240° · 柔和 · 色相 240° -->
+    <style name="ThemeOverlay.Kebiao.Skin174" parent="">
+        <item name="colorPrimary">#6E6EBE</item>
+        <item name="colorPrimaryVariant">#434395</item>
+        <item name="kb_brand">#6E6EBE</item>
+        <item name="kb_brand_dark">#434395</item>
+        <item name="kb_brand_soft">#EBEBF7</item>
+        <item name="kb_brand_soft_2">#D1D1ED</item>
+        <item name="kb_header_start">#323276</item>
+        <item name="kb_header_mid">#4747A2</item>
+        <item name="kb_header_end">#6E6EBE</item>
+        <item name="kb_hero_start">#323276</item>
+        <item name="kb_hero_mid">#4747A2</item>
+        <item name="kb_hero_end">#8585C8</item>
+        <item name="kb_today_bg">#F9F7EA</item>
+        <item name="kb_today_line">#C5AD2A</item>
+        <item name="kb_today_text">#6F6118</item>
+        <item name="kb_accent_cyan">#9971CD</item>
+        <item name="kb_accent_pink">#BCCDE6</item>
+    </style>
+
+    <!-- 175 · 色相 250° · 标准 · 色相 250° -->
+    <style name="ThemeOverlay.Kebiao.Skin175" parent="">
+        <item name="colorPrimary">#7461D1</item>
+        <item name="colorPrimaryVariant">#4632AB</item>
+        <item name="kb_brand">#7461D1</item>
+        <item name="kb_brand_dark">#4632AB</item>
+        <item name="kb_brand_soft">#EBE8F9</item>
+        <item name="kb_brand_soft_2">#D2CBF3</item>
+        <item name="kb_header_start">#342488</item>
+        <item name="kb_header_mid">#4B34BA</item>
+        <item name="kb_header_end">#7461D1</item>
+        <item name="kb_hero_start">#342488</item>
+        <item name="kb_hero_mid">#4B34BA</item>
+        <item name="kb_hero_end">#8A7AD8</item>
+        <item name="kb_today_bg">#F8F7EA</item>
+        <item name="kb_today_line">#B8AD2A</item>
+        <item name="kb_today_text">#676118</item>
+        <item name="kb_accent_cyan">#A871CD</item>
+        <item name="kb_accent_pink">#BCC6E6</item>
+    </style>
+
+    <!-- 176 · 色相 250° · 深 · 色相 250° -->
+    <style name="ThemeOverlay.Kebiao.Skin176" parent="">
+        <item name="colorPrimary">#5D46CE</item>
+        <item name="colorPrimaryVariant">#3D2A9D</item>
+        <item name="kb_brand">#5D46CE</item>
+        <item name="kb_brand_dark">#3D2A9D</item>
+        <item name="kb_brand_soft">#EBE8FA</item>
+        <item name="kb_brand_soft_2">#D1CAF4</item>
+        <item name="kb_header_start">#2E1E7D</item>
+        <item name="kb_header_mid">#412CAB</item>
+        <item name="kb_header_end">#5D46CE</item>
+        <item name="kb_hero_start">#2E1E7D</item>
+        <item name="kb_hero_mid">#412CAB</item>
+        <item name="kb_hero_end">#7764D6</item>
+        <item name="kb_today_bg">#F8F7EA</item>
+        <item name="kb_today_line">#B8AD2A</item>
+        <item name="kb_today_text">#676118</item>
+        <item name="kb_accent_cyan">#A871CD</item>
+        <item name="kb_accent_pink">#BCC6E6</item>
+    </style>
+
+    <!-- 177 · 色相 250° · 柔和 · 色相 250° -->
+    <style name="ThemeOverlay.Kebiao.Skin177" parent="">
+        <item name="colorPrimary">#786BBC</item>
+        <item name="colorPrimaryVariant">#4F4292</item>
+        <item name="kb_brand">#786BBC</item>
+        <item name="kb_brand_dark">#4F4292</item>
+        <item name="kb_brand_soft">#EDEBF7</item>
+        <item name="kb_brand_soft_2">#D6D1ED</item>
+        <item name="kb_header_start">#3C3174</item>
+        <item name="kb_header_mid">#5546A0</item>
+        <item name="kb_header_end">#786BBC</item>
+        <item name="kb_hero_start">#3C3174</item>
+        <item name="kb_hero_mid">#5546A0</item>
+        <item name="kb_hero_end">#8E82C7</item>
+        <item name="kb_today_bg">#F8F7EA</item>
+        <item name="kb_today_line">#B8AD2A</item>
+        <item name="kb_today_text">#676118</item>
+        <item name="kb_accent_cyan">#A871CD</item>
+        <item name="kb_accent_pink">#BCC6E6</item>
+    </style>
+
+    <!-- 178 · 色相 260° · 标准 · 色相 260° -->
+    <style name="ThemeOverlay.Kebiao.Skin178" parent="">
+        <item name="colorPrimary">#845ED0</item>
+        <item name="colorPrimaryVariant">#5931A9</item>
+        <item name="kb_brand">#845ED0</item>
+        <item name="kb_brand_dark">#5931A9</item>
+        <item name="kb_brand_soft">#EEE8F9</item>
+        <item name="kb_brand_soft_2">#D8CBF3</item>
+        <item name="kb_header_start">#442386</item>
+        <item name="kb_header_mid">#6034B8</item>
+        <item name="kb_header_end">#845ED0</item>
+        <item name="kb_hero_start">#442386</item>
+        <item name="kb_hero_mid">#6034B8</item>
+        <item name="kb_hero_end">#9878D8</item>
+        <item name="kb_today_bg">#F7F7EA</item>
+        <item name="kb_today_line">#ABAD2A</item>
+        <item name="kb_today_text">#606118</item>
+        <item name="kb_accent_cyan">#B871CD</item>
+        <item name="kb_accent_pink">#BCBFE6</item>
+    </style>
+
+    <!-- 179 · 色相 260° · 深 · 色相 260° -->
+    <style name="ThemeOverlay.Kebiao.Skin179" parent="">
+        <item name="colorPrimary">#6E3FCC</item>
+        <item name="colorPrimaryVariant">#4D2898</item>
+        <item name="kb_brand">#6E3FCC</item>
+        <item name="kb_brand_dark">#4D2898</item>
+        <item name="kb_brand_soft">#EEE8FA</item>
+        <item name="kb_brand_soft_2">#D8CAF4</item>
+        <item name="kb_header_start">#3B1D78</item>
+        <item name="kb_header_mid">#532AA5</item>
+        <item name="kb_header_end">#6E3FCC</item>
+        <item name="kb_hero_start">#3B1D78</item>
+        <item name="kb_hero_mid">#532AA5</item>
+        <item name="kb_hero_end">#855DD4</item>
+        <item name="kb_today_bg">#F7F7EA</item>
+        <item name="kb_today_line">#ABAD2A</item>
+        <item name="kb_today_text">#606118</item>
+        <item name="kb_accent_cyan">#B871CD</item>
+        <item name="kb_accent_pink">#BCBFE6</item>
+    </style>
+
+    <!-- 180 · 色相 260° · 柔和 · 色相 260° -->
+    <style name="ThemeOverlay.Kebiao.Skin180" parent="">
+        <item name="colorPrimary">#8367BB</item>
+        <item name="colorPrimaryVariant">#5B4190</item>
+        <item name="kb_brand">#8367BB</item>
+        <item name="kb_brand_dark">#5B4190</item>
+        <item name="kb_brand_soft">#EFEBF7</item>
+        <item name="kb_brand_soft_2">#DAD1ED</item>
+        <item name="kb_header_start">#463072</item>
+        <item name="kb_header_mid">#62459D</item>
+        <item name="kb_header_end">#8367BB</item>
+        <item name="kb_hero_start">#463072</item>
+        <item name="kb_hero_mid">#62459D</item>
+        <item name="kb_hero_end">#977FC6</item>
+        <item name="kb_today_bg">#F7F7EA</item>
+        <item name="kb_today_line">#ABAD2A</item>
+        <item name="kb_today_text">#606118</item>
+        <item name="kb_accent_cyan">#B871CD</item>
+        <item name="kb_accent_pink">#BCBFE6</item>
+    </style>
+
+    <!-- 181 · 色相 270° · 标准 · 色相 270° -->
+    <style name="ThemeOverlay.Kebiao.Skin181" parent="">
+        <item name="colorPrimary">#9358CE</item>
+        <item name="colorPrimaryVariant">#6A30A4</item>
+        <item name="kb_brand">#9358CE</item>
+        <item name="kb_brand_dark">#6A30A4</item>
+        <item name="kb_brand_soft">#F1E8F9</item>
+        <item name="kb_brand_soft_2">#DFCBF3</item>
+        <item name="kb_header_start">#522282</item>
+        <item name="kb_header_mid">#7332B3</item>
+        <item name="kb_header_end">#9358CE</item>
+        <item name="kb_hero_start">#522282</item>
+        <item name="kb_hero_mid">#7332B3</item>
+        <item name="kb_hero_end">#A472D6</item>
+        <item name="kb_today_bg">#F5F7EA</item>
+        <item name="kb_today_line">#9EAD2A</item>
+        <item name="kb_today_text">#586118</item>
+        <item name="kb_accent_cyan">#C771CD</item>
+        <item name="kb_accent_pink">#C0BCE6</item>
+    </style>
+
+    <!-- 182 · 色相 270° · 深 · 色相 270° -->
+    <style name="ThemeOverlay.Kebiao.Skin182" parent="">
+        <item name="colorPrimary">#7E35C8</item>
+        <item name="colorPrimaryVariant">#5B2690</item>
+        <item name="kb_brand">#7E35C8</item>
+        <item name="kb_brand_dark">#5B2690</item>
+        <item name="kb_brand_soft">#F1E8FA</item>
+        <item name="kb_brand_soft_2">#DFCAF4</item>
+        <item name="kb_header_start">#471B72</item>
+        <item name="kb_header_mid">#62289D</item>
+        <item name="kb_header_end">#7E35C8</item>
+        <item name="kb_hero_start">#471B72</item>
+        <item name="kb_hero_mid">#62289D</item>
+        <item name="kb_hero_end">#9355D0</item>
+        <item name="kb_today_bg">#F5F7EA</item>
+        <item name="kb_today_line">#9EAD2A</item>
+        <item name="kb_today_text">#586118</item>
+        <item name="kb_accent_cyan">#C771CD</item>
+        <item name="kb_accent_pink">#C0BCE6</item>
+    </style>
+
+    <!-- 183 · 色相 270° · 柔和 · 色相 270° -->
+    <style name="ThemeOverlay.Kebiao.Skin183" parent="">
+        <item name="colorPrimary">#8E63B9</item>
+        <item name="colorPrimaryVariant">#663F8D</item>
+        <item name="kb_brand">#8E63B9</item>
+        <item name="kb_brand_dark">#663F8D</item>
+        <item name="kb_brand_soft">#F1EBF7</item>
+        <item name="kb_brand_soft_2">#DFD1ED</item>
+        <item name="kb_header_start">#4F2F6F</item>
+        <item name="kb_header_mid">#6F4499</item>
+        <item name="kb_header_end">#8E63B9</item>
+        <item name="kb_hero_start">#4F2F6F</item>
+        <item name="kb_hero_mid">#6F4499</item>
+        <item name="kb_hero_end">#A07CC4</item>
+        <item name="kb_today_bg">#F5F7EA</item>
+        <item name="kb_today_line">#9EAD2A</item>
+        <item name="kb_today_text">#586118</item>
+        <item name="kb_accent_cyan">#C771CD</item>
+        <item name="kb_accent_pink">#C0BCE6</item>
+    </style>
+
+    <!-- 184 · 色相 280° · 标准 · 色相 280° -->
+    <style name="ThemeOverlay.Kebiao.Skin184" parent="">
+        <item name="colorPrimary">#A24FCC</item>
+        <item name="colorPrimaryVariant">#782E9E</item>
+        <item name="kb_brand">#A24FCC</item>
+        <item name="kb_brand_dark">#782E9E</item>
+        <item name="kb_brand_soft">#F4E8F9</item>
+        <item name="kb_brand_soft_2">#E6CBF3</item>
+        <item name="kb_header_start">#5E217D</item>
+        <item name="kb_header_mid">#8330AC</item>
+        <item name="kb_header_end">#A24FCC</item>
+        <item name="kb_hero_start">#5E217D</item>
+        <item name="kb_hero_mid">#8330AC</item>
+        <item name="kb_hero_end">#B16BD4</item>
+        <item name="kb_today_bg">#F4F7EA</item>
+        <item name="kb_today_line">#90AD2A</item>
+        <item name="kb_today_text">#516118</item>
+        <item name="kb_accent_cyan">#CD71C4</item>
+        <item name="kb_accent_pink">#C7BCE6</item>
+    </style>
+
+    <!-- 185 · 色相 280° · 深 · 色相 280° -->
+    <style name="ThemeOverlay.Kebiao.Skin185" parent="">
+        <item name="colorPrimary">#8B31B8</item>
+        <item name="colorPrimaryVariant">#642385</item>
+        <item name="kb_brand">#8B31B8</item>
+        <item name="kb_brand_dark">#642385</item>
+        <item name="kb_brand_soft">#F4E8FA</item>
+        <item name="kb_brand_soft_2">#E6CAF4</item>
+        <item name="kb_header_start">#4F1969</item>
+        <item name="kb_header_mid">#6D2591</item>
+        <item name="kb_header_end">#8B31B8</item>
+        <item name="kb_hero_start">#4F1969</item>
+        <item name="kb_hero_mid">#6D2591</item>
+        <item name="kb_hero_end">#9E52C3</item>
+        <item name="kb_today_bg">#F4F7EA</item>
+        <item name="kb_today_line">#90AD2A</item>
+        <item name="kb_today_text">#516118</item>
+        <item name="kb_accent_cyan">#CD71C4</item>
+        <item name="kb_accent_pink">#C7BCE6</item>
+    </style>
+
+    <!-- 186 · 色相 280° · 柔和 · 色相 280° -->
+    <style name="ThemeOverlay.Kebiao.Skin186" parent="">
+        <item name="colorPrimary">#995EB6</item>
+        <item name="colorPrimaryVariant">#703E89</item>
+        <item name="kb_brand">#995EB6</item>
+        <item name="kb_brand_dark">#703E89</item>
+        <item name="kb_brand_soft">#F3EBF7</item>
+        <item name="kb_brand_soft_2">#E4D1ED</item>
+        <item name="kb_header_start">#582E6C</item>
+        <item name="kb_header_mid">#7A4295</item>
+        <item name="kb_header_end">#995EB6</item>
+        <item name="kb_hero_start">#582E6C</item>
+        <item name="kb_hero_mid">#7A4295</item>
+        <item name="kb_hero_end">#A977C2</item>
+        <item name="kb_today_bg">#F4F7EA</item>
+        <item name="kb_today_line">#90AD2A</item>
+        <item name="kb_today_text">#516118</item>
+        <item name="kb_accent_cyan">#CD71C4</item>
+        <item name="kb_accent_pink">#C7BCE6</item>
+    </style>
+
+    <!-- 187 · 色相 290° · 标准 · 色相 290° -->
+    <style name="ThemeOverlay.Kebiao.Skin187" parent="">
+        <item name="colorPrimary">#B242C8</item>
+        <item name="colorPrimaryVariant">#832B95</item>
+        <item name="kb_brand">#B242C8</item>
+        <item name="kb_brand_dark">#832B95</item>
+        <item name="kb_brand_soft">#F7E8F9</item>
+        <item name="kb_brand_soft_2">#EDCBF3</item>
+        <item name="kb_header_start">#681F76</item>
+        <item name="kb_header_mid">#8F2EA2</item>
+        <item name="kb_header_end">#B242C8</item>
+        <item name="kb_hero_start">#681F76</item>
+        <item name="kb_hero_mid">#8F2EA2</item>
+        <item name="kb_hero_end">#BE61D1</item>
+        <item name="kb_today_bg">#F3F7EA</item>
+        <item name="kb_today_line">#83AD2A</item>
+        <item name="kb_today_text">#496118</item>
+        <item name="kb_accent_cyan">#CD71B5</item>
+        <item name="kb_accent_pink">#CEBCE6</item>
+    </style>
+
+    <!-- 188 · 色相 290° · 深 · 色相 290° -->
+    <style name="ThemeOverlay.Kebiao.Skin188" parent="">
+        <item name="colorPrimary">#952DAA</item>
+        <item name="colorPrimaryVariant">#6B207A</item>
+        <item name="kb_brand">#952DAA</item>
+        <item name="kb_brand_dark">#6B207A</item>
+        <item name="kb_brand_soft">#F7E8FA</item>
+        <item name="kb_brand_soft_2">#EDCAF4</item>
+        <item name="kb_header_start">#551761</item>
+        <item name="kb_header_mid">#752285</item>
+        <item name="kb_header_end">#952DAA</item>
+        <item name="kb_hero_start">#551761</item>
+        <item name="kb_hero_mid">#752285</item>
+        <item name="kb_hero_end">#A64FB7</item>
+        <item name="kb_today_bg">#F3F7EA</item>
+        <item name="kb_today_line">#83AD2A</item>
+        <item name="kb_today_text">#496118</item>
+        <item name="kb_accent_cyan">#CD71B5</item>
+        <item name="kb_accent_pink">#CEBCE6</item>
+    </style>
+
+    <!-- 189 · 色相 290° · 柔和 · 色相 290° -->
+    <style name="ThemeOverlay.Kebiao.Skin189" parent="">
+        <item name="colorPrimary">#A457B4</item>
+        <item name="colorPrimaryVariant">#783C85</item>
+        <item name="kb_brand">#A457B4</item>
+        <item name="kb_brand_dark">#783C85</item>
+        <item name="kb_brand_soft">#F5EBF7</item>
+        <item name="kb_brand_soft_2">#E8D1ED</item>
+        <item name="kb_header_start">#5F2D69</item>
+        <item name="kb_header_mid">#834090</item>
+        <item name="kb_header_end">#A457B4</item>
+        <item name="kb_hero_start">#5F2D69</item>
+        <item name="kb_hero_mid">#834090</item>
+        <item name="kb_hero_end">#B372C0</item>
+        <item name="kb_today_bg">#F3F7EA</item>
+        <item name="kb_today_line">#83AD2A</item>
+        <item name="kb_today_text">#496118</item>
+        <item name="kb_accent_cyan">#CD71B5</item>
+        <item name="kb_accent_pink">#CEBCE6</item>
+    </style>
+
+    <!-- 190 · 色相 300° · 标准 · 色相 300° -->
+    <style name="ThemeOverlay.Kebiao.Skin190" parent="">
+        <item name="colorPrimary">#BF37BF</item>
+        <item name="colorPrimaryVariant">#892889</item>
+        <item name="kb_brand">#BF37BF</item>
+        <item name="kb_brand_dark">#892889</item>
+        <item name="kb_brand_soft">#F9E8F9</item>
+        <item name="kb_brand_soft_2">#F3CBF3</item>
+        <item name="kb_header_start">#6D1D6D</item>
+        <item name="kb_header_mid">#962A96</item>
+        <item name="kb_header_end">#BF37BF</item>
+        <item name="kb_hero_start">#6D1D6D</item>
+        <item name="kb_hero_mid">#962A96</item>
+        <item name="kb_hero_end">#C957C9</item>
+        <item name="kb_today_bg">#F1F7EA</item>
+        <item name="kb_today_line">#76AD2A</item>
+        <item name="kb_today_text">#426118</item>
+        <item name="kb_accent_cyan">#CD71A5</item>
+        <item name="kb_accent_pink">#D5BCE6</item>
+    </style>
+
+    <!-- 191 · 色相 300° · 深 · 色相 300° -->
+    <style name="ThemeOverlay.Kebiao.Skin191" parent="">
+        <item name="colorPrimary">#9C2A9C</item>
+        <item name="colorPrimaryVariant">#711E71</item>
+        <item name="kb_brand">#9C2A9C</item>
+        <item name="kb_brand_dark">#711E71</item>
+        <item name="kb_brand_soft">#FAE8FA</item>
+        <item name="kb_brand_soft_2">#F4CAF4</item>
+        <item name="kb_header_start">#5A155A</item>
+        <item name="kb_header_mid">#7B207B</item>
+        <item name="kb_header_end">#9C2A9C</item>
+        <item name="kb_hero_start">#5A155A</item>
+        <item name="kb_hero_mid">#7B207B</item>
+        <item name="kb_hero_end">#AC4CAC</item>
+        <item name="kb_today_bg">#F1F7EA</item>
+        <item name="kb_today_line">#76AD2A</item>
+        <item name="kb_today_text">#426118</item>
+        <item name="kb_accent_cyan">#CD71A5</item>
+        <item name="kb_accent_pink">#D5BCE6</item>
+    </style>
+
+    <!-- 192 · 色相 300° · 柔和 · 色相 300° -->
+    <style name="ThemeOverlay.Kebiao.Skin192" parent="">
+        <item name="colorPrimary">#B050B0</item>
+        <item name="colorPrimaryVariant">#7F397F</item>
+        <item name="kb_brand">#B050B0</item>
+        <item name="kb_brand_dark">#7F397F</item>
+        <item name="kb_brand_soft">#F7EBF7</item>
+        <item name="kb_brand_soft_2">#EDD1ED</item>
+        <item name="kb_header_start">#642B64</item>
+        <item name="kb_header_mid">#8A3D8A</item>
+        <item name="kb_header_end">#B050B0</item>
+        <item name="kb_hero_start">#642B64</item>
+        <item name="kb_hero_mid">#8A3D8A</item>
+        <item name="kb_hero_end">#BD6CBD</item>
+        <item name="kb_today_bg">#F1F7EA</item>
+        <item name="kb_today_line">#76AD2A</item>
+        <item name="kb_today_text">#426118</item>
+        <item name="kb_accent_cyan">#CD71A5</item>
+        <item name="kb_accent_pink">#D5BCE6</item>
+    </style>
+
+    <!-- 193 · 色相 310° · 标准 · 色相 310° -->
+    <style name="ThemeOverlay.Kebiao.Skin193" parent="">
+        <item name="colorPrimary">#C439AC</item>
+        <item name="colorPrimaryVariant">#8D297C</item>
+        <item name="kb_brand">#C439AC</item>
+        <item name="kb_brand_dark">#8D297C</item>
+        <item name="kb_brand_soft">#F9E8F7</item>
+        <item name="kb_brand_soft_2">#F3CBED</item>
+        <item name="kb_header_start">#701D62</item>
+        <item name="kb_header_mid">#9A2B87</item>
+        <item name="kb_header_end">#C439AC</item>
+        <item name="kb_hero_start">#701D62</item>
+        <item name="kb_hero_mid">#9A2B87</item>
+        <item name="kb_hero_end">#CD58BA</item>
+        <item name="kb_today_bg">#F1F7EB</item>
+        <item name="kb_today_line">#76AD37</item>
+        <item name="kb_today_text">#42611F</item>
+        <item name="kb_accent_cyan">#CD7196</item>
+        <item name="kb_accent_pink">#DCBCE6</item>
+    </style>
+
+    <!-- 194 · 色相 310° · 深 · 色相 310° -->
+    <style name="ThemeOverlay.Kebiao.Skin194" parent="">
+        <item name="colorPrimary">#A12B8D</item>
+        <item name="colorPrimaryVariant">#741F65</item>
+        <item name="kb_brand">#A12B8D</item>
+        <item name="kb_brand_dark">#741F65</item>
+        <item name="kb_brand_soft">#FAE8F7</item>
+        <item name="kb_brand_soft_2">#F4CAED</item>
+        <item name="kb_header_start">#5C1650</item>
+        <item name="kb_header_mid">#7E206F</item>
+        <item name="kb_header_end">#A12B8D</item>
+        <item name="kb_hero_start">#5C1650</item>
+        <item name="kb_hero_mid">#7E206F</item>
+        <item name="kb_hero_end">#B04D9F</item>
+        <item name="kb_today_bg">#F1F7EB</item>
+        <item name="kb_today_line">#76AD37</item>
+        <item name="kb_today_text">#42611F</item>
+        <item name="kb_accent_cyan">#CD7196</item>
+        <item name="kb_accent_pink">#DCBCE6</item>
+    </style>
+
+    <!-- 195 · 色相 310° · 柔和 · 色相 310° -->
+    <style name="ThemeOverlay.Kebiao.Skin195" parent="">
+        <item name="colorPrimary">#B152A2</item>
+        <item name="colorPrimaryVariant">#813A75</item>
+        <item name="kb_brand">#B152A2</item>
+        <item name="kb_brand_dark">#813A75</item>
+        <item name="kb_brand_soft">#F7EBF5</item>
+        <item name="kb_brand_soft_2">#EDD1E8</item>
+        <item name="kb_header_start">#662B5C</item>
+        <item name="kb_header_mid">#8D3E7F</item>
+        <item name="kb_header_end">#B152A2</item>
+        <item name="kb_hero_start">#662B5C</item>
+        <item name="kb_hero_mid">#8D3E7F</item>
+        <item name="kb_hero_end">#BE6EB1</item>
+        <item name="kb_today_bg">#F1F7EB</item>
+        <item name="kb_today_line">#76AD37</item>
+        <item name="kb_today_text">#42611F</item>
+        <item name="kb_accent_cyan">#CD7196</item>
+        <item name="kb_accent_pink">#DCBCE6</item>
+    </style>
+
+    <!-- 196 · 色相 320° · 标准 · 色相 320° -->
+    <style name="ThemeOverlay.Kebiao.Skin196" parent="">
+        <item name="colorPrimary">#C63C98</item>
+        <item name="colorPrimaryVariant">#902A6E</item>
+        <item name="kb_brand">#C63C98</item>
+        <item name="kb_brand_dark">#902A6E</item>
+        <item name="kb_brand_soft">#F9E8F4</item>
+        <item name="kb_brand_soft_2">#F3CBE6</item>
+        <item name="kb_header_start">#731E56</item>
+        <item name="kb_header_mid">#9D2C78</item>
+        <item name="kb_header_end">#C63C98</item>
+        <item name="kb_hero_start">#731E56</item>
+        <item name="kb_hero_mid">#9D2C78</item>
+        <item name="kb_hero_end">#CF5BA9</item>
+        <item name="kb_today_bg">#F1F7EC</item>
+        <item name="kb_today_line">#76AD45</item>
+        <item name="kb_today_text">#426126</item>
+        <item name="kb_accent_cyan">#CD7187</item>
+        <item name="kb_accent_pink">#E3BCE6</item>
+    </style>
+
+    <!-- 197 · 色相 320° · 深 · 色相 320° -->
+    <style name="ThemeOverlay.Kebiao.Skin197" parent="">
+        <item name="colorPrimary">#A42C7C</item>
+        <item name="colorPrimaryVariant">#761F59</item>
+        <item name="kb_brand">#A42C7C</item>
+        <item name="kb_brand_dark">#761F59</item>
+        <item name="kb_brand_soft">#FAE8F4</item>
+        <item name="kb_brand_soft_2">#F4CAE6</item>
+        <item name="kb_header_start">#5E1646</item>
+        <item name="kb_header_mid">#812161</item>
+        <item name="kb_header_end">#A42C7C</item>
+        <item name="kb_hero_start">#5E1646</item>
+        <item name="kb_hero_mid">#812161</item>
+        <item name="kb_hero_end">#B34D91</item>
+        <item name="kb_today_bg">#F1F7EC</item>
+        <item name="kb_today_line">#76AD45</item>
+        <item name="kb_today_text">#426126</item>
+        <item name="kb_accent_cyan">#CD7187</item>
+        <item name="kb_accent_pink">#E3BCE6</item>
+    </style>
+
+    <!-- 198 · 色相 320° · 柔和 · 色相 320° -->
+    <style name="ThemeOverlay.Kebiao.Skin198" parent="">
+        <item name="colorPrimary">#B25593</item>
+        <item name="colorPrimaryVariant">#833B6B</item>
+        <item name="kb_brand">#B25593</item>
+        <item name="kb_brand_dark">#833B6B</item>
+        <item name="kb_brand_soft">#F7EBF3</item>
+        <item name="kb_brand_soft_2">#EDD1E4</item>
+        <item name="kb_header_start">#672C54</item>
+        <item name="kb_header_mid">#8E3F74</item>
+        <item name="kb_header_end">#B25593</item>
+        <item name="kb_hero_start">#672C54</item>
+        <item name="kb_hero_mid">#8E3F74</item>
+        <item name="kb_hero_end">#BF70A4</item>
+        <item name="kb_today_bg">#F1F7EC</item>
+        <item name="kb_today_line">#76AD45</item>
+        <item name="kb_today_text">#426126</item>
+        <item name="kb_accent_cyan">#CD7187</item>
+        <item name="kb_accent_pink">#E3BCE6</item>
+    </style>
+
+    <!-- 199 · 色相 330° · 标准 · 色相 330° -->
+    <style name="ThemeOverlay.Kebiao.Skin199" parent="">
+        <item name="colorPrimary">#C84084</item>
+        <item name="colorPrimaryVariant">#932B5F</item>
+        <item name="kb_brand">#C84084</item>
+        <item name="kb_brand_dark">#932B5F</item>
+        <item name="kb_brand_soft">#F9E8F1</item>
+        <item name="kb_brand_soft_2">#F3CBDF</item>
+        <item name="kb_header_start">#751F4A</item>
+        <item name="kb_header_mid">#A12D67</item>
+        <item name="kb_header_end">#C84084</item>
+        <item name="kb_hero_start">#751F4A</item>
+        <item name="kb_hero_mid">#A12D67</item>
+        <item name="kb_hero_end">#D05F98</item>
+        <item name="kb_today_bg">#F1F7EE</item>
+        <item name="kb_today_line">#76AD52</item>
+        <item name="kb_today_text">#42612E</item>
+        <item name="kb_accent_cyan">#CD7177</item>
+        <item name="kb_accent_pink">#E6BCE2</item>
+    </style>
+
+    <!-- 200 · 色相 330° · 深 · 色相 330° -->
+    <style name="ThemeOverlay.Kebiao.Skin200" parent="">
+        <item name="colorPrimary">#A82D6A</item>
+        <item name="colorPrimaryVariant">#79204C</item>
+        <item name="kb_brand">#A82D6A</item>
+        <item name="kb_brand_dark">#79204C</item>
+        <item name="kb_brand_soft">#FAE8F1</item>
+        <item name="kb_brand_soft_2">#F4CADF</item>
+        <item name="kb_header_start">#60173B</item>
+        <item name="kb_header_mid">#842253</item>
+        <item name="kb_header_end">#A82D6A</item>
+        <item name="kb_hero_start">#60173B</item>
+        <item name="kb_hero_mid">#842253</item>
+        <item name="kb_hero_end">#B64E82</item>
+        <item name="kb_today_bg">#F1F7EE</item>
+        <item name="kb_today_line">#76AD52</item>
+        <item name="kb_today_text">#42612E</item>
+        <item name="kb_accent_cyan">#CD7177</item>
+        <item name="kb_accent_pink">#E6BCE2</item>
+    </style>
+
+    <!-- 201 · 色相 330° · 柔和 · 色相 330° -->
+    <style name="ThemeOverlay.Kebiao.Skin201" parent="">
+        <item name="colorPrimary">#B35785</item>
+        <item name="colorPrimaryVariant">#843B60</item>
+        <item name="kb_brand">#B35785</item>
+        <item name="kb_brand_dark">#843B60</item>
+        <item name="kb_brand_soft">#F7EBF1</item>
+        <item name="kb_brand_soft_2">#EDD1DF</item>
+        <item name="kb_header_start">#682C4A</item>
+        <item name="kb_header_mid">#904068</item>
+        <item name="kb_header_end">#B35785</item>
+        <item name="kb_hero_start">#682C4A</item>
+        <item name="kb_hero_mid">#904068</item>
+        <item name="kb_hero_end">#BF7299</item>
+        <item name="kb_today_bg">#F1F7EE</item>
+        <item name="kb_today_line">#76AD52</item>
+        <item name="kb_today_text">#42612E</item>
+        <item name="kb_accent_cyan">#CD7177</item>
+        <item name="kb_accent_pink">#E6BCE2</item>
+    </style>
+
+    <!-- 202 · 色相 340° · 标准 · 色相 340° -->
+    <style name="ThemeOverlay.Kebiao.Skin202" parent="">
+        <item name="colorPrimary">#C94370</item>
+        <item name="colorPrimaryVariant">#962B4F</item>
+        <item name="kb_brand">#C94370</item>
+        <item name="kb_brand_dark">#962B4F</item>
+        <item name="kb_brand_soft">#F9E8EE</item>
+        <item name="kb_brand_soft_2">#F3CBD8</item>
+        <item name="kb_header_start">#771F3C</item>
+        <item name="kb_header_mid">#A32E55</item>
+        <item name="kb_header_end">#C94370</item>
+        <item name="kb_hero_start">#771F3C</item>
+        <item name="kb_hero_mid">#A32E55</item>
+        <item name="kb_hero_end">#D16187</item>
+        <item name="kb_today_bg">#F1F7EF</item>
+        <item name="kb_today_line">#76AD5F</item>
+        <item name="kb_today_text">#426135</item>
+        <item name="kb_accent_cyan">#CD7A71</item>
+        <item name="kb_accent_pink">#E6BCDB</item>
+    </style>
+
+    <!-- 203 · 色相 340° · 深 · 色相 340° -->
+    <style name="ThemeOverlay.Kebiao.Skin203" parent="">
+        <item name="colorPrimary">#AA2D57</item>
+        <item name="colorPrimaryVariant">#7B213F</item>
+        <item name="kb_brand">#AA2D57</item>
+        <item name="kb_brand_dark">#7B213F</item>
+        <item name="kb_brand_soft">#FAE8EE</item>
+        <item name="kb_brand_soft_2">#F4CAD8</item>
+        <item name="kb_header_start">#611730</item>
+        <item name="kb_header_mid">#862243</item>
+        <item name="kb_header_end">#AA2D57</item>
+        <item name="kb_hero_start">#611730</item>
+        <item name="kb_hero_mid">#862243</item>
+        <item name="kb_hero_end">#B84F72</item>
+        <item name="kb_today_bg">#F1F7EF</item>
+        <item name="kb_today_line">#76AD5F</item>
+        <item name="kb_today_text">#426135</item>
+        <item name="kb_accent_cyan">#CD7A71</item>
+        <item name="kb_accent_pink">#E6BCDB</item>
+    </style>
+
+    <!-- 204 · 色相 340° · 柔和 · 色相 340° -->
+    <style name="ThemeOverlay.Kebiao.Skin204" parent="">
+        <item name="colorPrimary">#B45877</item>
+        <item name="colorPrimaryVariant">#853C54</item>
+        <item name="kb_brand">#B45877</item>
+        <item name="kb_brand_dark">#853C54</item>
+        <item name="kb_brand_soft">#F7EBEF</item>
+        <item name="kb_brand_soft_2">#EDD1DA</item>
+        <item name="kb_header_start">#692D41</item>
+        <item name="kb_header_mid">#91405B</item>
+        <item name="kb_header_end">#B45877</item>
+        <item name="kb_hero_start">#692D41</item>
+        <item name="kb_hero_mid">#91405B</item>
+        <item name="kb_hero_end">#C0738D</item>
+        <item name="kb_today_bg">#F1F7EF</item>
+        <item name="kb_today_line">#76AD5F</item>
+        <item name="kb_today_text">#426135</item>
+        <item name="kb_accent_cyan">#CD7A71</item>
+        <item name="kb_accent_pink">#E6BCDB</item>
+    </style>
+
+    <!-- 205 · 色相 350° · 标准 · 色相 350° -->
+    <style name="ThemeOverlay.Kebiao.Skin205" parent="">
+        <item name="colorPrimary">#C9465C</item>
+        <item name="colorPrimaryVariant">#972C3E</item>
+        <item name="kb_brand">#C9465C</item>
+        <item name="kb_brand_dark">#972C3E</item>
+        <item name="kb_brand_soft">#F9E8EB</item>
+        <item name="kb_brand_soft_2">#F3CBD2</item>
+        <item name="kb_header_start">#78202E</item>
+        <item name="kb_header_mid">#A52E42</item>
+        <item name="kb_header_end">#C9465C</item>
+        <item name="kb_hero_start">#78202E</item>
+        <item name="kb_hero_mid">#A52E42</item>
+        <item name="kb_hero_end">#D26376</item>
+        <item name="kb_today_bg">#F1F7F0</item>
+        <item name="kb_today_line">#76AD6D</item>
+        <item name="kb_today_text">#42613D</item>
+        <item name="kb_accent_cyan">#CD8A71</item>
+        <item name="kb_accent_pink">#E6BCD4</item>
+    </style>
+
+    <!-- 206 · 色相 350° · 深 · 色相 350° -->
+    <style name="ThemeOverlay.Kebiao.Skin206" parent="">
+        <item name="colorPrimary">#AC2E43</item>
+        <item name="colorPrimaryVariant">#7C2130</item>
+        <item name="kb_brand">#AC2E43</item>
+        <item name="kb_brand_dark">#7C2130</item>
+        <item name="kb_brand_soft">#FAE8EB</item>
+        <item name="kb_brand_soft_2">#F4CAD1</item>
+        <item name="kb_header_start">#631824</item>
+        <item name="kb_header_mid">#872334</item>
+        <item name="kb_header_end">#AC2E43</item>
+        <item name="kb_hero_start">#631824</item>
+        <item name="kb_hero_mid">#872334</item>
+        <item name="kb_hero_end">#BA4F61</item>
+        <item name="kb_today_bg">#F1F7F0</item>
+        <item name="kb_today_line">#76AD6D</item>
+        <item name="kb_today_text">#42613D</item>
+        <item name="kb_accent_cyan">#CD8A71</item>
+        <item name="kb_accent_pink">#E6BCD4</item>
+    </style>
+
+    <!-- 207 · 色相 350° · 柔和 · 色相 350° -->
+    <style name="ThemeOverlay.Kebiao.Skin207" parent="">
+        <item name="colorPrimary">#B55A69</item>
+        <item name="colorPrimaryVariant">#863C49</item>
+        <item name="kb_brand">#B55A69</item>
+        <item name="kb_brand_dark">#863C49</item>
+        <item name="kb_brand_soft">#F7EBED</item>
+        <item name="kb_brand_soft_2">#EDD1D6</item>
+        <item name="kb_header_start">#6A2D37</item>
+        <item name="kb_header_mid">#92414E</item>
+        <item name="kb_header_end">#B55A69</item>
+        <item name="kb_hero_start">#6A2D37</item>
+        <item name="kb_hero_mid">#92414E</item>
+        <item name="kb_hero_end">#C17481</item>
+        <item name="kb_today_bg">#F1F7F0</item>
+        <item name="kb_today_line">#76AD6D</item>
+        <item name="kb_today_text">#42613D</item>
+        <item name="kb_accent_cyan">#CD8A71</item>
+        <item name="kb_accent_pink">#E6BCD4</item>
+    </style>
+
+</resources>
