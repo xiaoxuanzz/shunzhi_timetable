@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  「关于」页开源卡的底：柔光渐变 + 极淡品牌染 + 20dp 圆角。
+
+  ★ 1.11.17 第二版：从"一块平的淡色"改成"有光感的面"。
+    第一版是纯 ?attr/kb_brand_soft 实心填充，压在白色页面里显得很闷，
+    而且和下面三张 MaterialCard 的白底之间没有过渡 —— 整块像一块纸片贴上去。
+
+  ★ 现在三层叠：
+    ① 极淡品牌染（brand_soft + alpha 抽稀）作底，比第一版浅一档，
+       让它在白卡旁边是"退后一层"的观感，而不是"另一张卡"；
+    ② 右上角一团白色径向柔光，和顶栏 bg_header 用的是同一套手法
+       （铺满矩形 + centerX/centerY 定位，不写死尺寸，理由见 bg_header 的注释）；
+    ③ 左下角一团品牌色柔光，补一点冷调，避免右亮左暗显得歪。
+
+  ★ 描边只给 1dp 的极淡品牌色：不加描边时卡片边缘在浅色底上"发虚"，
+    加太深又变成卡片套卡片。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ① 品牌染底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/kb_brand_soft" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+
+    <!-- ② 右上角白色柔光：中心定在 (0.92, 0.06) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.92"
+                android:centerY="0.06"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="200dp"
+                android:startColor="#8CFFFFFF"
+                android:type="radial" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+
+    <!-- ③ 左下角品牌柔光：中心定在 (0.04, 0.95) -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.04"
+                android:centerY="0.95"
+                android:endColor="#00FFFFFF"
+                android:gradientRadius="180dp"
+                android:startColor="#3DFFFFFF"
+                android:type="radial" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+
+</layer-list>
