@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主按钮背景三态：禁用（浅品牌底）/ 按下（压 8% 黑）/ 常态（品牌渐变）。
+
+  ★ 为什么按钮不是 MaterialButton：UI 要的是 ?attr/kb_brand → ?attr/kb_brand_dark
+    的**渐变**，而 MaterialButton 的 backgroundTint 只吃 ColorStateList（单色），
+    外部 setBackground 又会被 MaterialButtonHelper 覆盖。
+    所以 layout 里用 TextView 自绘：背景走本选择器，状态由 View 的 enabled/pressed
+    自动驱动（View.setEnabled 会 refreshDrawableState，不需要代码碰背景）。
+
+  ★ 禁用态不靠 alpha：渐变压暗后看着仍然"能按"，用户会反复戳。
+    换成品牌浅底 + 中性描边，一眼就是"暂时不可用"（下载 / 校验期间）。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:drawable="@drawable/bg_upd_btn_off" />
+    <item android:state_pressed="true" android:drawable="@drawable/bg_upd_btn_pressed" />
+    <item android:drawable="@drawable/bg_upd_btn_on" />
+</selector>
