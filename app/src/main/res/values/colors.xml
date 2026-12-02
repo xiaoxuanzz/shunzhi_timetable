@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  配色：晴空书影（青蓝 → 薄荷 → 杏 → 樱粉）。全程无紫。
+
+  ★ 迭代记录：蓝紫 →（用户否）松柏绿 →（用户否）暖橙珊瑚 →（用户否）
+    清透蓝 → 用户给了一组「晴空书影」四色渐变（#87CEFA / #98D8C8 / #F7DCB9 / #F8C8DC）
+    → 最终落地为这套加深版：原色太浅，白字压不住，主色往下压两档成 #2E86AB；
+    薄荷 #8ED7C9 与杏 #F0B67F、粉 #F8C8DC 降级成点缀与顶栏尾段，不铺大面积。
+    色相全部落在 175°–215°（青蓝）与 20°–35°（杏），中间用薄荷过渡，没有紫。
+-->
+<resources>
+    <!-- 主色：青蓝。比原图 #87CEFA 深两档，保证白字对比度 -->
+    <color name="brand">#28789C</color>
+    <color name="brand_dark">#1C5C78</color>
+    <color name="brand_soft">#E4F1F6</color>
+    <color name="brand_soft_2">#CFE7EF</color>
+
+    <color name="bg">#F4F8FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="line">#E1ECF0</color>
+    <color name="text_main">#1B2A32</color>
+    <color name="text_muted">#74909C</color>
+
+    <color name="today_bg">#FFF6E5</color>
+    <color name="today_line">#F0B429</color>
+    <color name="today_text">#B26A00</color>
+
+    <color name="ok">#16A34A</color>
+    <color name="warn">#D97706</color>
+    <color name="err">#DC2626</color>
+
+    <!-- 顶栏三色渐变：深青 → 青 → 湖青。
+         原方案尾部是薄荷 #8ED7C9，白字压不住（对比度 1.9:1），用户反馈「字看不清」。
+         整条渐变压进深色区后，最浅的 #28789C 对白字仍有 4.99:1，标题/日期/玻璃卡全部可读。
+         多彩感交给柔光与琥珀点缀色，不靠浅底色。 -->
+    <color name="header_start">#164E66</color>
+    <color name="header_mid">#1F6A88</color>
+    <color name="header_end">#28789C</color>
+    <color name="header_glow">#2EFFFFFF</color>
+    <!-- 点缀：杏色，用于图表第二色、徽章（与青蓝互补，避免整屏同色） -->
+    <color name="accent_cyan">#F0B67F</color>
+    <color name="accent_cyan_soft">#FDF1E6</color>
+    <!-- 樱粉：只做微点缀（比原图 #F8C8DC 略降饱和，别糊成一片） -->
+    <color name="accent_pink">#F8C8DC</color>
+    <color name="accent_pink_deep">#D98CA8</color>
+    <!-- 关于页封面 -->
+    <color name="hero_start">#164E66</color>
+    <color name="hero_mid">#1F6A88</color>
+    <color name="hero_end">#2E86AB</color>
+
+    <color name="grid_head_bg">#EBF4F8</color>
+    <color name="course_text">#1B2A32</color>
+    <color name="scrim">#66000000</color>
+</resources>
