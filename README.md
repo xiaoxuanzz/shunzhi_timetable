@@ -27,17 +27,6 @@
 | 自选配色 | 18 套精选配色 + 自定义渐变调色板（双色 / 三色，色相 · 饱和度 · 明度三滑块），选择结果存本地 |
 | 应用内更新 | 检查新版本、下载 APK、**强制更新**（旧版本不保留可用状态）；安装前校验版本号与签名 |
 
-### 开源版已移除
-
-以下功能在完整版中存在，**开源版已把相关代码整体删除**（不是隐藏入口，是真的不在仓库里）。这是取舍，不是缺失：
-
-| 已移除 | 移除原因 |
-|---|---|
-| 开发者调试模式 | 调试面板包含接口抓取、协议字段打印、手动重放等内部工具，只在特定校内环境下有意义，公开后只剩攻击面；且它靠一个内置口令解锁，口令材料（PBKDF2 盐与派生值）一旦公开等于口令公开 |
-| 宿舍热水器蓝牙控制 | 依赖逆向得到的厂商私有 BLE 指令集与设备侧固件行为，无法在通用环境复现与验证，也无法保证不同批次设备的安全性 |
-| 活动签到 / 签退 | 涉及真实考勤状态写入，服务端状态判定存在延迟与不一致（历史版本多次在此处打补丁）；考勤属于学校强业务，不适合由第三方客户端代劳 |
-
-> 说明：对应的源文件（`ui/DevDebugActivity`、`ui/HotWaterActivity`、`hotwater/` 整个包，以及它们的布局与 drawable）、`AndroidManifest.xml` 里的组件注册，还有只为它们服务的**蓝牙与定位权限声明**（`BLUETOOTH`、`BLUETOOTH_ADMIN`、`ACCESS_FINE_LOCATION`、`BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT`）都已一并删除。安装这个版本时，系统不会向你索要任何蓝牙或定位权限。
 
 ---
 
@@ -212,7 +201,7 @@ shunzhi_timetable/
 | `REQUEST_INSTALL_PACKAGES` | 应用内更新下载完 APK 后拉起系统安装器（Android 8+ 按应用授权） | 更新包能下载但无法安装，只能手动去文件管理器装 |
 | `WRITE_EXTERNAL_STORAGE`（`maxSdkVersion=28`） | 校园地图 osmdroid 将瓦片缓存写入应用外部私有目录，仅 Android 9 及以下需要 | Android 9 及以下设备瓦片无法落盘，每次进图都要重新下载 |
 
-**没有蓝牙与定位权限**：开源版把宿舍热水器模块整体删除了，`BLUETOOTH`、`BLUETOOTH_ADMIN`、`ACCESS_FINE_LOCATION`、`BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT` 五条声明与对应的 `<uses-feature android:name="android.hardware.bluetooth_le">` 也一并移除。安装时系统不会就此向你索要任何授权。
+权限清单只有以上九条，不涉及蓝牙、通讯录、短信、相机、麦克风或后台定位。
 
 ---
 
@@ -279,10 +268,14 @@ Copyright (c) 2026 xiaoxuanzz
 - [osmdroid](https://github.com/osmdroid/osmdroid) — 开源地图渲染
 - [shields.io](https://shields.io/) — README 徽章
 
-## 联系方式
+## 联系作者
 
 - 仓库：[github.com/xiaoxuanzz/shunzhi_timetable](https://github.com/xiaoxuanzz/shunzhi_timetable)
 - 问题反馈：[Issues](https://github.com/xiaoxuanzz/shunzhi_timetable/issues)
-- 作者：xiaoxuanzz
+- GitHub：[@xiaoxuanzz](https://github.com/xiaoxuanzz)
+- B 站：[space.bilibili.com/521205099](https://space.bilibili.com/521205099)
+- 邮箱：zhuoxuan2008@163.com
+
+有问题优先提 Issue（这样别人也能搜到答案）；想法、建议或者想聊聊这个项目，欢迎在 B 站私信或视频下留言。
 
 提交 Issue 时请附上机型和 Android 版本，**不要贴出学号、密码、Cookie 或任何令牌内容**。
