@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 关于弹窗里的「开源框架」卡片底。
+
+     刻意不走 MaterialCardView 的默认外观（纯白 + 灰色细边 + 2dp 阴影），
+     那套在白底弹窗里几乎看不出边界。这里用 layer-list 叠三层：
+       1) 纯白底（card）—— 保证正文文字不压在彩色上
+       2) 一层 ?attr/kb_brand_soft 微染（alpha 0.55，实际观感约 12% 品牌色）
+          —— 卡片和弹窗白底之间有一道极淡的青，边界靠色差而不是阴影
+       3) 1dp ?attr/kb_brand_soft_2 描边 —— 比 @color/line 更偏品牌色
+
+     全部品牌色走 ?attr/kb_*，换肤（Skin.apply 的 ThemeOverlay）才会生效；
+     写死 @color/brand 在运行时改不动。 --> 
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item android:alpha="0.55">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/kb_brand_soft" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="1dp"
+                android:color="?attr/kb_brand_soft_2" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>
