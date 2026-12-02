@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  今日课程卡：只放"今天有哪些课"。
+  高度按**学校一天最多 6 个大节**固定下来（6 × 54dp），
+  这样不管今天 1 节还是 6 节，卡片大小都不变、主页布局不会跳。
+  上课/下课/下一节/地点那组提示已经挪到主页顶部（见 activity_main.xml 的 homeStatus*）。
+-->
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/todayCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/line"
+    app:strokeWidth="1dp"
+    app:rippleColor="#142E86AB">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                style="@style/Kebiao.SectionLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/today_label" />
+
+            <TextView
+                android:id="@+id/todayWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 高度跟着课程条数走（每行 54dp）。
+
+             ★ 这里原来是固定 324dp（6 个大节的高度），本意是"卡片大小不变、
+               主页布局不跳"。但绝大多数日子只有 2–3 节课，于是每张卡片下面都
+               挂着半张白纸，首页第一屏被白占掉一大截 —— 用户反馈的"顶栏太大、
+               一屏什么都看不到"有一半是这张卡贡献的。改成按内容收缩，
+               行高由 item_today_slot 自己的 54dp 保证，条数少就越短。 -->
+        <LinearLayout
+            android:id="@+id/todaySlots"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
