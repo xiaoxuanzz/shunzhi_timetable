@@ -1,0 +1,42 @@
+# ── 构建产物 ─────────────────────────────────────────────
+# 这些目录由 Gradle 生成，体积大且与机器/时间戳相关，绝不该进仓库。
+# app/build 在一次完整构建后能到 100MB+，推上去会让 clone 变得毫无意义。
+build/
+app/build/
+*.apk
+*.aab
+*.dex
+*.class
+
+# ── Gradle ───────────────────────────────────────────────
+.gradle/
+local.properties
+
+# ── IDE ──────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# ── 签名与密钥（最要紧的一条）────────────────────────────
+# keystore.properties 里是 storePassword / keyPassword 明文，
+# *.jks / *.keystore 是签名私钥本体。任何一个进仓库，
+# 别人就能以你的名义给这个包名签发更新 —— 那是供应链级别的风险。
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# ── 本机日志与临时文件 ────────────────────────────────────
+*.log
+*.hprof
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ── 系统垃圾 ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
