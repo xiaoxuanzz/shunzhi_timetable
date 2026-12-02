@@ -1,0 +1,27 @@
+// 顺职课表 Android 工程 —— 仓库配置
+//
+// 注意：这台机器访问不了 dl.google.com / services.gradle.org 之外的 Google Maven，
+// 所以仓库顺序是「国内镜像优先、官方兜底」。换到能直连 Google 的机器上也能正常构建。
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "ShunzhiKeBiao"
+include ':app'
