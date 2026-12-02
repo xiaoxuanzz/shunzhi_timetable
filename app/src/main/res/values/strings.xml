@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">顺职课表</string>
+    <string name="app_full">顺德职业技术学院 · 课表</string>
+
+    <!-- 首页 / 底部导航 -->
+    <string name="home_title">顺职课表</string>
+    <string name="home_title_more">更多功能</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_more">更多</string>
+    <string name="section_home">常 用</string>
+    <string name="section_more">更 多 功 能</string>
+    <string name="card_schedule">课表查询</string>
+    <string name="card_schedule_desc">按周次查看课程安排，支持网格与每日两种视图</string>
+    <string name="card_remind">上课提醒</string>
+    <string name="card_remind_desc">上课前一小时通知课程、时间与课室</string>
+    <string name="card_campus">校区功能指引</string>
+    <string name="card_campus_desc">上课地点编号对照，不再找不到楼</string>
+    <string name="card_campus_map">校园地图</string>
+    <string name="card_campus_map_desc">教学楼、食堂、宿舍等 75 个地点，支持分类与搜索</string>
+    <string name="card_account">登录与账号</string>
+    <string name="card_account_desc">统一认证登录状态、令牌有效期、退出登录</string>
+    <string name="card_about">关于与帮助</string>
+    <string name="card_about_desc">数据来源、常见问题、隐私说明</string>
+    <string name="card_settings">设置与日志</string>
+    <string name="card_settings_desc">提醒状态一览，导出运行日志用于排查问题</string>
+
+    <!-- 设置 -->
+    <string name="set_title">设置与日志</string>
+    <string name="set_open_reminder">前往提醒设置</string>
+    <string name="set_log_desc">每一次通知发送、闹钟唤醒、登录与同步都会记在这里，方便定位"为什么没收到提醒"。日志只存在本机，导出前会自动脱敏（不含令牌、Cookie、密码）。</string>
+    <string name="set_export">导出并分享日志</string>
+    <string name="set_view">查看日志</string>
+    <string name="set_clear">清空日志</string>
+    <string name="set_privacy">隐私：本应用不收集、不上传任何个人数据；课表与登录令牌全部加密存储在本机应用私有目录，不进入系统备份与云同步。</string>
+    <string name="set_exported_ok">日志已生成，选择分享方式即可</string>
+    <string name="set_export_fail">导出失败：%1$s</string>
+    <string name="set_cleared">日志已清空</string>
+
+    <string name="today_label">今日课程</string>
+    <string name="today_none">今天没有课，好好休息</string>
+    <string name="today_now_badge">正在上</string>
+    <string name="today_more">还有 %1$d 节…</string>
+    <string name="today_another_day">明天第一节课 %1$s · %2$s</string>
+    <string name="today_next">下一节 %1$s · %2$s</string>
+    <string name="today_now">正在上课 · %1$s</string>
+    <string name="today_count">今天 %1$d 节课</string>
+    <string name="week_n">第 %1$d 周</string>
+    <string name="week_courses">%1$d 门课</string>
+
+    <!-- 课表页 -->
+    <string name="sch_grid">网格</string>
+    <string name="sch_day">按天</string>
+    <string name="sch_week">周次</string>
+    <string name="sch_term">学期</string>
+    <string name="sch_refresh">重新拉取</string>
+    <string name="sch_loading">加载中…</string>
+    <string name="sch_empty_week">第 %1$d 周没有课程安排</string>
+    <string name="sch_empty_day">这天没有课</string>
+    <string name="sch_off_week">本周不上</string>
+    <string name="sch_teacher">教师</string>
+    <string name="sch_room">地点</string>
+    <string name="sch_weeks">周次</string>
+    <string name="sch_section">%1$d-%2$d节</string>
+    <string name="sch_updated">更新于 %1$s</string>
+    <string name="sch_now_week">回到本周</string>
+    <string name="sch_detail">课程详情</string>
+    <!-- 课程详情底部弹窗 -->
+    <string name="dt_time">时间</string>
+    <string name="dt_date">日期</string>
+    <string name="dt_close">关闭</string>
+    <string name="dt_empty">—</string>
+    <string name="dt_weeks_all">每周都有</string>
+    <string name="dt_weeks_range">第 %1$s 周</string>
+    <string name="dt_weeks_many">共 %1$d 周</string>
+    <string name="dt_where_is">不知道在哪？点我去地图找「%1$s」</string>
+
+    <!-- 提醒页 -->
+    <string name="rem_title">上课提醒</string>
+    <string name="rem_switch">上课前一小时提醒</string>
+    <string name="rem_switch_desc">每节课开始前 60 分钟发送通知</string>
+    <string name="rem_progress">上课中提醒</string>
+    <string name="rem_progress_desc">上课期间每 30 分钟提醒一次「还有多久下课」，普通通知不常驻</string>
+    <string name="rem_need_perm">需要开启通知权限</string>
+    <string name="rem_need_perm_desc">没有通知权限就收不到上课提醒，App 也无法正常使用提醒功能。点下面按钮去系统里打开。</string>
+    <string name="rem_grant">开启通知权限</string>
+    <string name="rem_exact">精确闹钟权限</string>
+    <string name="rem_exact_desc">Android 12 起需要单独授权"闹钟和提醒"，否则提醒时间会不准</string>
+    <string name="rem_exact_grant">去授权</string>
+    <string name="rem_battery">忽略电池优化</string>
+    <string name="rem_battery_desc">国产系统会杀后台进程。虽然提醒用的是系统闹钟（不依赖进程存活），但加入白名单能显著降低漏提醒的概率。</string>
+    <string name="rem_battery_grant">去设置</string>
+    <string name="rem_ok">提醒已就绪：未来 14 天共排 %1$d 条</string>
+    <string name="rem_preview">最近几条提醒</string>
+    <string name="rem_preview_empty">暂时没有待提醒的课程</string>
+    <string name="rem_channel">通知渠道</string>
+    <string name="rem_channel_desc">若系统里把"上课提醒"渠道单独关了，也收不到通知</string>
+    <string name="rem_channel_open">打开系统通知设置</string>
+
+    <!-- 校区指引 -->
+    <string name="campus_title">上课地点功能区编号</string>
+    <string name="campus_lead">课表里的教室前面那串编号就是功能区号，对照下面就知道去哪栋楼。</string>
+    <string name="campus_special">特殊前缀</string>
+    <string name="campus_3b">3-B-*** 表示信息中心副楼</string>
+    <string name="campus_ac">AC-*** 表示亚琛中心</string>
+    <string name="campus_tip_title">怎么看课表里的地点</string>
+    <string name="campus_tip_body">示例：教室写成 5-302，就是教学区 3 楼 302；写成 3-B-101，就是信息中心副楼 101；写成 AC-205，就是亚琛中心 205。第一节课前建议提前 10 分钟到，跨区换教室要留更长时间。</string>
+
+    <!-- 账号 -->
+    <string name="acc_title">登录与账号</string>
+    <string name="acc_state">登录状态</string>
+    <string name="acc_login">登录顺职大统一认证</string>
+    <string name="acc_logout">退出登录</string>
+    <string name="acc_logout_desc">清除本机保存的令牌和课表缓存</string>
+    <string name="set_logout_desc">退出后将清除所有登录凭据和课表缓存，下次使用需要重新登录。如果你的课表显示异常，可以尝试退出后重新登录。</string>
+    <string name="acc_token_left">令牌有效期</string>
+    <string name="acc_renew">现在续期</string>
+    <string name="acc_renew_ok">已续期，新的有效期约 %1$s</string>
+    <string name="acc_forever">只要不卸载、不在别处改密码，就不用重新登录。</string>
+    <string name="acc_forever_desc">App 保存了统一认证的会话凭据，课表令牌到期时会自动换新的，你不需要做任何事。</string>
+
+    <!-- 登录页 -->
+    <string name="login_title">统一认证登录</string>
+    <string name="login_sub">在学校的登录页正常登录，App 自动截获令牌。你的密码只在官网页面输入，本应用接触不到。</string>
+    <string name="login_tab_web">官网登录（推荐）</string>
+    <string name="login_tab_pwd">学号密码</string>
+    <string name="login_tab_manual">手动粘贴</string>
+    <string name="login_clear">清除登录记录</string>
+    <string name="login_clear_desc">登录报"验证码失效"或反复登不上时用，会清掉本机保存的会话与密码</string>
+    <string name="login_clear_title">清除登录记录？</string>
+    <string name="login_clear_body">将清除本机保存的全部登录凭据：统一认证会话、课表令牌、记住的学号密码。\n\n清除后需要重新输入学号密码登录一次。适用于旧会话残留导致"验证码失效"、反复登录不上的情况。</string>
+    <string name="login_clear_done">登录记录已清除，请重新登录</string>
+    <string name="login_captcha_hint">学校要求输入验证码（多次失败或风控触发）。看不清可点右侧按钮换一张。</string>
+    <string name="login_captcha_refresh">换一张验证码</string>
+    <string name="login_open">打开官网登录页</string>
+    <string name="login_waiting">请在上面页面完成登录，成功后会自动返回…</string>
+    <string name="login_retry">还没抓到？点这里再试一次</string>
+    <string name="login_username">学号</string>
+    <string name="login_password">密码</string>
+    <string name="login_captcha">验证码</string>
+    <string name="login_submit">登录</string>
+    <string name="login_paste_hint">粘贴登录后地址栏里带 token= 的完整链接，或只粘贴令牌</string>
+    <string name="login_paste_howto">怎么拿到 Token：用浏览器打开学校统一认证并登录，进入移动教务后，
+        在浏览器地址栏找到带 token= 的那条跳转地址（或在开发者工具 Network 里找
+        curriculum 请求的 Token 头），整条复制进来即可。</string>
+    <string name="gate_title">需要先开启通知权限</string>
+    <string name="gate_body">本应用的核心功能是上课前一小时的通知提醒，没有通知权限就无法工作，
+        因此必须先允许通知才能继续使用。\n\n点「去开启」后，在系统页面里把「允许发送通知」打开，
+        返回本应用会自动继续。</string>
+    <string name="gate_open">去开启通知权限</string>
+    <string name="gate_quit">退出应用</string>
+    <string name="gate_done">通知权限已开启，请登录</string>
+    <string name="login_paste_save">用这个保存</string>
+    <string name="login_back">暂不登录，先看看</string>
+    <string name="login_sec_note">安全说明</string>
+    <string name="login_sec_body">令牌用 Android Keystore 硬件级密钥加密后存本机，不写入任何日志、不导出明文；访问学校接口时锁定证书指纹，抓包工具无法中间人截取。</string>
+
+    
+    <!-- 权限检查 -->
+    <string name="card_perm">权限检查</string>
+    <string name="card_perm_desc">检查通知、闹钟、电池优化等必备权限状态，一键跳转设置</string>
+<!-- 通用 -->
+    <string name="ok">好</string>
+    <string name="cancel">取消</string>
+    <string name="close">关闭</string>
+    <string name="retry">重试</string>
+    <string name="mon">周一</string>
+    <string name="tue">周二</string>
+    <string name="wed">周三</string>
+    <string name="thu">周四</string>
+    <string name="fri">周五</string>
+    <string name="sat">周六</string>
+    <string name="sun">周日</string>
+    <string name="notif_channel_alert">上课提醒</string>
+    <string name="notif_channel_live">今日课程</string>
+    <string name="notif_channel_system">系统与登录</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_more">更多</string>
+    <string name="login_remember">记住密码（之后自动登录）</string>
+    <string name="login_remember_note">密码只保存在本机加密区，不会上传；只有你改了密码才会失效。</string>
+
+    <!-- 校园地图 -->
+    <string name="map_title">校园地图</string>
+    <string name="map_badge">地图</string>
+    <string name="map_layer">切换地图样式</string>
+    <string name="map_locate">回到校园中心</string>
+    <string name="map_search_hint">搜索教学楼、食堂、宿舍…</string>
+    <string name="map_hint">高德瓦片 · 仅供参考</string>
+    <string name="map_cat_all">全部</string>
+    <string name="map_empty_result">没有匹配的地点</string>
+    <string name="map_nav">到这去（外部导航）</string>
+    <string name="map_copy">复制坐标</string>
+    <string name="map_copied">坐标已复制</string>
+
+    <!-- 应用内更新 -->
+    <string name="card_update">检查更新</string>
+    <string name="card_update_desc">查看当前版本，有新版本时一键下载安装</string>
+    <string name="upd_title">检查更新</string>
+    <string name="upd_tap_check">点下方「检查更新」查看是否有新版本</string>
+    <string name="upd_check">检查更新</string>
+    <string name="upd_checking">正在检查…</string>
+    <string name="upd_now">立即更新</string>
+    <string name="upd_auto">自动检查更新</string>
+    <string name="upd_auto_desc">进入主页与每次刷新时检查，有新版才提示</string>
+    <string name="upd_source_edit">修改更新地址</string>
+    <string name="upd_note">安装包会先校验签名与本机一致才交给系统安装，数据（登录状态、课表缓存、提醒设置）全部保留。若系统提示「应用未安装」，多半是版本号没有递增，请重新打包。</string>
+    <string name="upd_is_latest">已是最新版本</string>
+    <string name="upd_found">发现新版本 %1$s</string>
+    <string name="upd_found_body">当前版本 %1$s，最新版本 %2$s（%3$s）</string>
+    <string name="upd_later">暂不更新</string>
+    <string name="upd_remind_1h">1 小时后再提醒</string>
+    <string name="upd_remind_1d">1 天后再提醒</string>
+    <string name="upd_remind_3d">3 天后再提醒</string>
+    <string name="upd_remind_7d">7 天后再提醒</string>
+    <string name="upd_remind_forever">不再提醒此版本</string>
+    <string name="upd_install_denied">需要先允许「安装未知应用」才能更新</string>
+    <string name="upd_install_denied_body">系统会跳到授权页，找到「顺职课表」打开开关，然后返回这里重新点「立即更新」。</string>
+    <string name="upd_go_grant">去授权</string>
+    <string name="upd_downloading">正在下载 %1$d%%（%2$s / %3$s）</string>
+    <string name="upd_verifying">正在校验安装包…</string>
+    <string name="upd_install_now">下载完成，正在打开安装器…</string>
+    <string name="upd_download_fail">下载失败：%1$s</string>
+    <string name="upd_cancel">取消</string>
+    <string name="upd_cancelled">已取消下载</string>
+    <string name="upd_no_installer">没有找到可用的安装器</string>
+    <string name="upd_hub_title">修改更新地址</string>
+    <string name="upd_hub_hint">直接粘贴后台给的更新链接，例如 https://update.xiaoxuanzz.top/index.php?route=api/kebiao/latest</string>
+    <string name="upd_hub_tip">粘贴整条链接即可，结尾的 /latest、/check 会自动去掉，项目标识也会从链接里读出来。</string>
+    <string name="upd_hub_bad">地址必须以 http:// 或 https:// 开头</string>
+    <string name="upd_hub_saved">更新地址已保存</string>
+    <string name="upd_slug_title">项目标识（slug）</string>
+    <string name="upd_slug_hint">UpdateHub 后台里的项目 slug，例如 kebiao</string>
+    <!-- 热水控制 -->
+
+    <!-- 开发者口令窗 -->
+    <string name="today_badge_now">正在上</string>
+    <string name="today_badge_next">下一节</string>
+    <string name="today_badge_next_in">%1$d 分钟后</string>
+    <string name="today_badge_done">已结束</string>
+</resources>
+
+
