@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  仅 debug 构建存在的组件：release 包里不会包含这些 Activity/Receiver，
+  也不会包含 src/debug/java 下的任何代码。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity
+            android:name=".debug.DebugSeedActivity"
+            android:exported="true" />
+
+        <!-- 开源版：热水控制页已整体移除，这里原本的 exported 覆盖声明一并删掉 -->
+
+        <!-- debug 专用：让 adb 能直接触发排程/通知，验证通知链路 -->
+        <receiver
+            android:name=".debug.DebugCommandReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_SEED" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_SEED_FULL" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_NOTIFY" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_ALARM" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_ONEHOUR" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_FIRE" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_LOGIN" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_UPDATE_CHECK" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_UPDATE_RESET" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_UPDATE_NOTIFY" />
+                <action android:name="cn.edu.sdpt.kebiao.DEBUG_DOWNLOAD_NOW" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
