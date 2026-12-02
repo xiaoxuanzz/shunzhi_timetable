@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 幽灵按钮底：浅灰实心，用于自定义区的「预览」（非主色，避免两个实心按钮抢注意力）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#F0F4F6" />
+    <corners android:radius="14dp" />
+</shape>
